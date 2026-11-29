@@ -1,0 +1,13 @@
+{
+  "status": "completed",
+  "point_count": 310024,
+  "section_count": 12,
+  "source_hashes_verified_before_after": true,
+  "object_ids_and_source_rows_match": true,
+  "native_and_aligned_midpoints_unchanged": true,
+  "feature_order_verified": true,
+  "all_four_box_corners_transformed": true,
+  "fixed_transforms_unchanged": true,
+  "raw_sources_modified": false,
+  "elapsed_seconds": 4.112
+}

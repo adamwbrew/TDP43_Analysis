@@ -134,6 +134,28 @@ class CoreExplorerBuildTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "separate from strict PDF"):
                 load_exploratory(root)
 
+    def test_historical_strict_method_is_not_selectable_or_a_startup_fallback(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root, _ = self.fixture(directory)
+            historical = root / 'outputs/core_view/payload.json'
+            historical.parent.mkdir(parents=True)
+            historical.write_text(json.dumps({'status': 'ready', 'grid': {'historical': True},
+                                             'arms': {}, 'views': {}}))
+            with patch('scripts.build_comet_core_explorer.get_plotlyjs', return_value='/* inline Plotly */'):
+                result = build(root)
+            html = Path(result['path']).read_text()
+            self.assertNotIn('id="analysis-mode"', html)
+            self.assertNotIn('<option value="strict">', html)
+            self.assertEqual(result['status'], 'blocked', 'Missing current results must not select historical results')
+            self.assertEqual(result['strict_pdf_status'], 'ready', 'Historical provenance is still recorded honestly')
+            node = shutil.which('node')
+            if node:
+                start = html.index("'use strict';const DATA=")
+                bootstrap = html[start:html.index('function esc(', start)]
+                program = "const vm=require('vm');const d={core:{status:'ready',grid:{historical:true}},saved_alignment:{}};const c={document:{getElementById:()=>({textContent:JSON.stringify(d)})}};vm.createContext(c);vm.runInContext("+json.dumps(bootstrap+"globalThis.result={mode,current:C};")+",c);if(c.result.mode!=='exploratory'||c.result.current.grid)throw Error('Historical fallback remains');"
+                checked = subprocess.run([node, '-e', program], text=True, capture_output=True, timeout=10)
+                self.assertEqual(checked.returncode, 0, checked.stdout + checked.stderr)
+
     def test_mode_bootstrap_targets_exist_in_real_initial_html_or_earlier_markup(self):
         # Inspect the real template's DOM, not a getElementById stub that invents
         # missing elements. This catches null textContent assignments on startup.

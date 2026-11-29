@@ -1,0 +1,68 @@
+{
+  "schema_version": "comet-adaptive-zoom-browser-validation-v1",
+  "local_date": "2026-11-29",
+  "timezone": "America/New_York",
+  "tested_via": "Local HTTP app; installed copies checked separately by hashes",
+  "main_zoom_observed_widths": [
+    100,
+    25,
+    2,
+    1
+  ],
+  "main_five_unit_example": {
+    "HK1_objects": 77,
+    "PFKP_objects": 83,
+    "sampled": false
+  },
+  "one_unit_export": {
+    "bin_width": 1,
+    "exact_points": 12,
+    "exported_boxes": 12,
+    "csv_rows": 9212,
+    "png_dimensions": [
+      8000,
+      8126
+    ],
+    "comparison_values_match_condition_means": true
+  },
+  "exact_object_readout": {
+    "section": "21F_Hk1",
+    "object_id": 152756,
+    "source_row": 152758,
+    "native_x": 35432.5,
+    "native_y": 35823.5,
+    "area": 0.482944,
+    "PLA_intensity": 0.073894,
+    "ChAT_flag": 1
+  },
+  "atlas_zoom_observed_widths": [
+    100,
+    25,
+    1
+  ],
+  "atlas_analysis_window_statistics_unchanged_during_zoom": true,
+  "main_whole_field_reset_verified": true,
+  "atlas_reset_preserves_analysis_roi_verified": true,
+  "final_browser_console_errors": [],
+  "plotly_modebar_reset_replacement": "Original whole-field/current-analysis-window callbacks; main reset deferred until Plotly button bookkeeping completes",
+  "geometry_validation": {
+    "status": "completed",
+    "point_count": 310024,
+    "section_count": 12,
+    "source_hashes_verified_before_after": true,
+    "object_ids_and_source_rows_match": true,
+    "native_and_aligned_midpoints_unchanged": true,
+    "feature_order_verified": true,
+    "all_four_box_corners_transformed": true,
+    "fixed_transforms_unchanged": true,
+    "raw_sources_modified": false,
+    "elapsed_seconds": 4.112
+  },
+  "tests": 201,
+  "test_log": "outputs/test_log_adaptive_zoom_2026-11-29.txt",
+  "scientific_engine_one_unit_parity": "outputs/protocols/deep_zoom_engine_parity_2026-11-29.json",
+  "raw_sources_modified": false,
+  "historical_whole_field_results_recomputed": false,
+  "notebook": "Executed numerical cells/outputs retained; methods markdown updated only",
+  "published": false
+}

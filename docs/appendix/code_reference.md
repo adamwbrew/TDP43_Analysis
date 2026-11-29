@@ -1,25 +1,34 @@
 # Code reference: from source exports to the offline Explorer
 
-This appendix describes the source files inspected on 19 November 2026. It covers every Python, JavaScript and HTML source in `scripts/`, and every Python module in `comet_spatial/`. Generated HTML, notebooks and numerical snapshots are outputs or evidence; edit their builders when changing the implementation. File links below open the source rather than the large built app.
+This appendix retains the baseline source inspection from 19 November 2026 and includes the 29 November multi-marker, zoom, interface and app-distribution additions. It covers every Python, JavaScript and HTML source in `scripts/`, and every Python module in `comet_spatial/`. Generated HTML, notebooks and numerical snapshots are outputs or evidence; edit their builders when changing the implementation. File links below open the source rather than the large built app.
 
-The project has several generations of analysis. The current report uses twelve selected completed sections, the saved transforms, the agreed three-section empty-count-bin rule, nineteen spatial measurements, three condition comparisons and finer local exploration. Earlier native-export exploration, the older observed-support denominator and the original strict tissue-mask contract remain separately auditable. A historical script or saved document can correctly describe its own stage while disagreeing with the current analysis.
+The project has several generations of analysis. The current report uses twelve selected completed sections, the saved transforms, the agreed three-section empty-count-bin rule, the preserved nineteen-measurement view plus a 32-calculation fifteen-panel atlas, three condition comparisons and finer local exploration. Earlier native-export exploration, the older observed-support denominator and the original strict tissue-mask contract remain separately auditable. A historical script or saved document can correctly describe its own stage while disagreeing with the current analysis.
 
 ## 1. The execution boundaries
 
 | Operation | Runs where | Inputs needed | What it changes |
 |---|---|---|---|
-| Open `outputs/app/index.html` | Browser, offline | The one saved HTML file | Browser state and requested downloads; no repository files or raw CSVs |
+| Open the extracted `index.html` | Browser, offline | `COMET_Explorer.zip`, extracted once, or an existing local full HTML | Browser state and requested downloads; no repository files or raw CSVs |
 | Change measurement, comparison or detail width | Browser | Embedded counts, full PLA points and matched attributes | Recomputes selected section/bin statistics in memory; preserves source coordinates and saved baseline |
-| Rebuild the app | Python | Saved payloads, feature cache, templates and Plotly | Replaces the assembled HTML and context-geometry presentation artifact |
+| Rebuild the app | Python | Saved payloads, feature cache, templates and Plotly | Replaces the assembled local HTML and context-geometry presentation artifact |
+| Refresh app distribution | Python packaging only | Completed full `index.html` | Rebuilds `COMET_Explorer.zip` and its verification information; does not recount data |
 | Derive the current report from saved counts | Python/Jupyter | Validated multiresolution predecessor and matching features | Creates new dated calculation/mean runs, figures and tables; updates selected-run pointers |
 | Recount raw exports | Python | The exact source CSVs, manifest and authorization | Creates a new validated exploratory counting snapshot |
 | Run the strict PDF method | Python | Its own complete accepted-input manifest, centroids and existing masks | Produces a separate strict numerical run if preflight passes |
 
-Opening the standalone app requires neither Python nor the raw files. Python is needed to regenerate notebook outputs or repository artifacts. Node.js is needed for the independent Python/browser engine comparison, not for ordinary viewing.
+Opening the extracted standalone app requires neither Python nor the raw files. The Mac launcher verifies/extracts it with built-in tools if missing; the optional Python server can also restore it. The app archive contains derived measurements and coordinates, while ignored raw input folders are not bundled. Python is needed to regenerate notebook outputs or repository artifacts. Node.js is needed for the independent Python/browser engine comparison, not for ordinary viewing.
 
 All `scripts/*.py` files have an `if __name__ == '__main__'` entry point. Importing a script defines its functions rather than invoking that entry point. Several imports set local cache paths or the noninteractive Matplotlib backend; that is different from executing the analysis. Package modules are imported infrastructure; `native_atlas.py` additionally exposes a CLI.
 
 ## 2. Current build and evidence flow
+
+![Current multi-marker analysis and four app views](diagrams/current_analysis_flow.svg)
+
+This current overview follows the fifteen-panel data foundation through 32 section-bin measurements, equal section weighting and the four app views. The [calculation chapter](calculations.md) and [multi-marker extension](multimarker_extension.md) supply equations and missing-value rules.
+
+![Current app packaging and publication flow](diagrams/distribution_flow.svg)
+
+The current route adds a compact public app ZIP after the full HTML build, with verified extraction before viewing. Code and selected derived caches/results are included; raw source inputs remain local. The retained Mermaid/SVG pair below explains the baseline ChAT calculation branch; the [multi-marker extension](multimarker_extension.md) adds the broader linked data foundation.
 
 ```mermaid
 flowchart TD
@@ -58,7 +67,7 @@ The strict branch does not invent masks or replace the later authorized explorat
 
 `build()` writes the current source of `TDP43_COMET_analysis.ipynb`; `measurement_cells()` supplies its calculation-functions explanation and executable report cell. The first analysis cell calls `build_section_mean_maps`, mean-figure and review-figure builders. With `TDP43_RECOUNT_RAW=1`, it first calls the exploratory and multiresolution raw counting functions. Otherwise it reuses validated saved counts.
 
-Later cells independently check means, differences, support and point totals, inspect preserved alignment evidence, call `build_measurement_report`, rebuild the app through `build_comet_core_report`, and update `outputs/validation.json`. The generated notebook currently has eight nonempty code cells. Source generation clears saved execution outputs; execution is a separate step. The generated cells assume repository-root execution and existing predecessor/policy artifacts.
+Later cells independently check means, differences, support and point totals, inspect preserved alignment evidence, call `build_measurement_report`, rebuild the app through `build_comet_core_report`, and update `outputs/validation.json`. `multimarker_cells()` adds the fifteen-panel intake/32-calculation report and its validation, and `zoom_detail_cell()` describes current viewing controls. The current saved report has eleven executed code cells. Source generation clears saved execution outputs; execution is a separate step. The generated cells assume repository-root execution and existing predecessor/policy artifacts.
 
 ### [build_notebook.py](../../scripts/build_notebook.py)
 
@@ -116,7 +125,19 @@ This is the current standalone-app assembler. `load_exploratory()` checks the hi
 
 `build()` loads the strict payload or a blocked substitute, saved alignment audit, selected cohort and scientist questions. It checks original alignment-image SHA-256, only asserts verified replay when the image/hash/validation evidence agrees, and verifies the twelve-section source matches. It loads or immutably extends matched attributes, records the actual feature-payload hash separately from the predecessor-count hash, derives fixed context geometry and only embeds review figures whose source hash matches the selected spatial payload.
 
-It embeds JSON, Plotly, templates and browser modules into `outputs/app/index.html`; JSON `<` characters are escaped before insertion. Missing optional evidence produces an unavailable or blocked display rather than fabricated maps. Invalid existing hashes or incomplete numerical validation raise errors. This builder does not recount source CSVs, but extending an older validated feature cache can create a new nearest-neighbor cache and update its pointer.
+It embeds JSON, Plotly, templates and browser modules into `outputs/app/index.html`; JSON `<` characters are escaped before insertion. Missing optional evidence produces an unavailable or blocked display rather than fabricated maps. Invalid existing hashes or incomplete numerical validation raise errors. The full local HTML is kept outside Git; run `build_app_bundle.py` afterward to refresh its compressed distribution. This builder does not recount source CSVs, but extending an older validated feature cache can create a new nearest-neighbor cache and update its pointer.
+
+### [build_app_bundle.py](../../scripts/build_app_bundle.py)
+
+This is a packaging step after `build_comet_core_explorer.py`, not a scientific calculation. `build_bundle()` streams the completed full HTML into a deterministic one-file `outputs/app/COMET_Explorer.zip`. It verifies the original/decompressed HTML hashes and rejects a changed source or oversized archive before atomically replacing the archive and manifest. The archive carries the same embedded derived data and code as the local app; it does not collect raw CSV folders, source microscopy files or extra notebook/cache directories.
+
+`bundle_manifest.json` records `schema_version`, archive/HTML names, byte sizes, SHA-256 values, the single `entries` member and `raw_source_files_included: false`. That last field means no original source files are collected; it does not claim the embedded derived measurements are absent.
+
+`ensure_app_html()` leaves an existing regular HTML untouched. If it is missing, it checks the archive/manifest, permits only the regular `index.html` member, streams to a temporary file, checks its hash and installs it without overwriting a concurrently created file. The explicit `--refresh` route is for a new Git download when an older local HTML already exists: it verifies the replacement and backs up the old expanded app. Default launches do not silently replace a local app. Refresh the archive after each app build; refresh an extracted copy after pulling a new archive.
+
+### [build_publication_diagrams.py](../../scripts/build_publication_diagrams.py)
+
+`build()` draws the current fifteen-panel analysis overview and the raw-input/public-derived-data distribution boundary. `canvas()`, `box()` and `arrow()` assemble labeled Matplotlib geometry; `save()` writes scalable SVGs under `docs/appendix/diagrams/` and PNG review previews separately. Running the script refreshes documentation figures only. It does not read source measurements, change calculations or publish files. The retained baseline scientific diagrams are not replaced.
 
 ### [build_repository_appendix.py](../../scripts/build_repository_appendix.py)
 
@@ -184,6 +205,8 @@ It covers all nineteen measurements plus an additional large-count cutoff varian
 
 ## 5. Browser application and interaction flow
 
+The retained diagram below records the nineteen-measurement branch. The current app adds a fourth marker-atlas tab and the modules described after the diagram. Its essential controls stay visible; style, export and methods controls open on demand. Hover/click data go into tables below the images. The Light/Dark switch changes presentation only; scientific palettes, values and missingness are retained.
+
 ```mermaid
 flowchart TD
     OPEN[Open saved HTML] --> LOAD[Embedded JSON + Plotly + independent modules]
@@ -212,7 +235,7 @@ flowchart TD
 
 ### [comet_core_explorer.html](../../scripts/comet_core_explorer.html)
 
-The main HTML/CSS/controller template supplies the three tabs, export controls, explanatory text and fixed placeholders replaced by the builder. It parses embedded `DATA`, selects the finest available default global grid and retains `C` as the baseline count payload. `showTab()`, `available()`, `reasons()` and `requirements()` manage availability without manufacturing unavailable arrays. `mapLayout()` preserves aspect and recorded screen direction; `colorDisplayScale()` creates shared linear display limits and counts saturation without capping values.
+The core HTML/CSS/controller template supplies the three preserved visual-family tabs and placeholders extended by the fourth marker-atlas tab. It parses embedded `DATA` and separates the Differences-selected `C`/`resolution` from `finestCurrent`/`finestResolution` used by alignment and support. The sole manual bin control is in the Differences measurement row; Auto selects supported detail, while fixed widths stay local to that tab. `showTab()`, `available()`, `reasons()` and `requirements()` manage availability without manufacturing unavailable arrays. `mapLayout()` preserves aspect and recorded screen direction; `colorDisplayScale()` creates shared linear display limits and counts saturation without capping values.
 
 `renderDifferences()` delegates current metrics to the measurement-controls module; `renderCoverage()` and `renderAlignment()` allow specialized renderers to replace the saved-data fallbacks. `setUpAlignment()`, `layerControls()`, `nativeGuidePoint()` and `appendSavedGuides()` preserve original section visibility, anchors, cues, source statuses and reference-image evidence. Historical surface/camera fallback code remains in the source, but the current detailed alignment renderer enforces the requested flat two-dimensional view.
 
@@ -224,9 +247,9 @@ This fragment is embedded inside the core controller after its source globals. `
 
 `measurementMeta()`, `metricUnits()` and `applyMeasurementText()` keep active marker/cutoff/empty-bin rules visible; section-share subtraction uses percentage points. `hoverMatrix()` prepares section lookups once per arm and uses a cached number formatter. `validMetricN()` reports sections defining the selected statistic separately from raw observed N. `metricDomainMatrix()` preserves nulls and eligibility; an available one-condition mean remains inspectable even when its comparison is undefined.
 
-`observedFootprintTraces()` adds a pale background before metric tiles and an unsimplified SVG `scatter` boundary after them. Its fixed finest-grid holes and boundary are independent of the selected statistic; no missing values are filled. `detailAnalysis()` calls the local-grid module, caches two requests and selects a coarser listed width with an explicit notice if the window would exceed 400 cells per axis.
+`observedFootprintTraces()` adds a pale background before metric tiles and an unsimplified SVG `scatter` boundary after them. Its fixed finest-grid holes and boundary are independent of the selected statistic; no missing values are filled. `detailAnalysis()` follows the single Differences bin selector. Auto picks the finest supported local width within 400 cells per axis, calls the local-grid module and caches two requests. Fixed choices reuse/crop the corresponding saved grid; boundary-bin statistics cover their complete saved bins, while displayed dots are selected inside the window.
 
-`selectedExportOptions()` distinguishes whole field, existing-global-bin zoom and recomputed fine-window data, preserving actual bin width, scientific units and separate feature/count source hashes. `exportMeasurementImage()` uses current `PNG_EXPORT_WIDTH=8000`, serializes exports to one in-flight allocation, reports progress/errors and names PNGs `_8000px` and SVGs `_vector`. `downloadMeasurementTable()` exports exact selected numerical values, bounds, per-section values, measurement N, observed N, missing reasons and policy; nulls become empty CSV fields. The fine-detail navigation button scrolls/focuses controls without changing selections.
+`selectedExportOptions()` distinguishes whole field, the actual current viewport grid and the detailed window, preserving actual bin width, scientific units and separate feature/count source hashes. `exportMeasurementImage()` uses current `PNG_EXPORT_WIDTH=8000`, serializes exports to one in-flight allocation, reports progress/errors and names PNGs `_8000px` and SVGs `_vector`. `downloadMeasurementTable()` exports exact selected numerical values, bounds, per-section values, measurement N, observed N, missing reasons and policy; nulls become empty CSV fields. The fine-detail navigation button scrolls/focuses controls without changing selections. `mainZoomObserved()` records intermediate gestures but waits for the final event before calculating new bins; `renderMeasurementDifferences()` retains graph nodes with `Plotly.react`. This avoids changing the coordinate frame beneath an active drag. `mainInspectionSelection()` routes actual bin/object values and source metadata into persistent below-image tables.
 
 ### [comet_measurements.js](../../scripts/comet_measurements.js)
 
@@ -238,7 +261,7 @@ This DOM-independent engine exports `COMET_MEASUREMENTS` in browsers and `module
 
 ### [comet_detail_grid.js](../../scripts/comet_detail_grid.js)
 
-`COMET_DETAIL_GRID.calculate()` builds a genuinely new local grid from full cached coordinates. `detailGrid()` snaps requested limits to 10/25/50/100-unit edges and rejects invalid or over-400-by-400 shapes. `uniqueBySection()` and `selectedRecord()` reject duplicate identities and misindexed attribute vectors. Every object within the snapped extent contributes once; the visible viewport remains the requested window.
+`COMET_DETAIL_GRID.calculate()` builds a genuinely new local grid from full cached coordinates. `detailGrid()` snaps requested limits to 1/2/5/10/25/50/100-unit edges and rejects invalid or over-400-by-400 shapes. `uniqueBySection()` and `selectedRecord()` reject duplicate identities and misindexed attribute vectors. Point selection uses the declared window and edge policy, including half-open local boundaries for adaptive views; each retained object contributes once. The visible viewport remains the requested window.
 
 It removes coarse ChAT/support arrays rather than mislabeling them as fine measurements, preserves the original full-section PLA total for section-share normalization and slices already computed same-section nearest-neighbor distances. It never recomputes neighbors using only the ROI. `projectedDomain()` assigns the unchanged 100-unit observed display domain by fine-cell center; that remains uncertain object-based context. The standard engine then computes the selected local statistic. No interpolation or alignment fitting occurs.
 
@@ -250,7 +273,7 @@ It removes coarse ChAT/support arrays rather than mislabeling them as fine measu
 
 ### [comet_plot_lifecycle.js](../../scripts/comet_plot_lifecycle.js)
 
-`createPlotLifecycle(env)` wraps Plotly operations while leaving measurements, colors and coordinates untouched. `withPanel()` temporarily stages hidden tabs offscreen at a measurable width; `dimensions()` rejects zero drawing areas. `render()` serializes per-plot work and uses version counters to discard obsolete renders. `fit()` restores explicit axis ranges after sizing, solving plots that otherwise appear only after a zoom/resize.
+`createPlotLifecycle(env)` wraps Plotly operations while leaving measurements, scientific palettes and coordinates untouched. Theme preparation changes UI paper/labels; `prepareLayout()`/`prepareData()` are applied again during hydration so an inactive view opens in the current theme. `withPanel()` temporarily stages hidden tabs offscreen at a measurable width; `dimensions()` rejects zero drawing areas. `render()` serializes per-plot work and uses version counters to discard obsolete renders. `fit()` restores explicit axis ranges after sizing, solving plots that otherwise appear only after a zoom/resize.
 
 `boot()` waits for fonts/images and pending work, eagerly warms alignment and support views, then activates the visible tab. `suspend()` captures a loaded preview and purges inactive WebGL resources; `hydrate()` restores traces, ranges and saved event handlers when the view becomes active. `purgeTree()` cleans plots before controller HTML replacement. `ResizeObserver`, `whenIdle()`, promise tracking and readiness/error messages coordinate later interactions. A hidden preview does not replace source data or imply new analysis; it limits simultaneous browser graphics resources.
 
@@ -260,13 +283,27 @@ Pure geometry helpers include `forwardPoint()`, `inversePoint()`, `binIndex()`, 
 
 `joinRows()` links historical snapshot sections to the selected current source identities; `pointCoordinates()` uses original native or saved aligned vectors. `ranges()` crops only the viewport to observed-object extent. `heatTrace()` and `pointTrace()` show exact raw-count context and all selected source points on common ranges, independent of the chosen measurement on the comparison tab.
 
-`detailedAlignment()` schedules rendering through the lifecycle and exposes `app.alignmentReady` for warm-up. `renderAlignmentNow()` forces flat review; `renderDetail()` builds the six-section atlas or a larger single-section ROI. Saved anchors/cues remain unchanged, point hover retains object IDs/source rows/native coordinates, and overlay blending is explicitly not a condition mean. Generation guards avoid stale asynchronous results. Native/saved frame changes display existing geometry and do not fit new registration or invent physical depth.
+`detailedAlignment()` schedules rendering through the lifecycle and exposes `app.alignmentReady` for warm-up. `renderAlignmentNow()` forces flat review; `renderDetail()` builds the six-section atlas or a larger single-section ROI. Saved anchors/cues remain unchanged, below-image inspection retains object IDs/source rows/native coordinates, and overlay blending is explicitly not a condition mean. Generation guards avoid stale asynchronous results. `payload()`/`sourceResolution()` use the finest saved review grid, independent of a coarse Differences setting. Native/saved frame changes display existing geometry and do not fit new registration or invent physical depth.
 
 ### [comet_support_detail.js](../../scripts/comet_support_detail.js)
 
-This installs `app.supportRenderer` for the observed-support tab. `nMatrix()` reads the baseline raw PLA/ChAT observed-section arrays; `matrixMembership()` names which sections contain detections and their exact counts. `renderOverview()` draws four categorical N=0/1/2/3 maps or a larger selected-arm pair. `bindOverview()` links numerical viewports with recursion protection.
+This installs `app.supportRenderer` for the observed-support tab. `nMatrix()` reads the finest saved raw PLA/ChAT observed-section arrays, independently of the Differences setting; `matrixMembership()` names which sections contain detections and their exact counts. `renderOverview()` draws four categorical N=0/1/2/3 maps or a larger selected-arm pair. `bindOverview()` links numerical viewports with recursion protection.
 
 `setWindow()`, `pointsInWindow()`, `crop()`, `gridShapes()` and `renderDetail()` connect a selected bin to its six-section membership table and every cached PLA midpoint in the surrounding window. Optional raw PLA, raw ChAT and support tiles remain baseline diagnostics, not silently substituted selected metrics. The shared context outline is labeled arm-wide object context rather than an individual section's tissue boundary. Click handlers ignore traces without bin data; cached membership and point slices are invalidated by their relevant resolution/window keys.
+
+### Current extension modules
+
+| File | General purpose and important boundary |
+|---|---|
+| [multimarker_data.py](../../comet_spatial/multimarker_data.py) and [build_multimarker_data.py](../../scripts/build_multimarker_data.py) | Verify/stream numerical panels, select completed counterparts, link exact unique PLA attributes and save compact shared-coordinate and partner-summary caches. Ambiguous joint matches remain excluded rather than guessed. |
+| [multimarker_measurements.py](../../comet_spatial/multimarker_measurements.py), [comet_multimarker_engine.js](../../scripts/comet_multimarker_engine.js) and [registry](../../metadata/multimarker_calculations.json) | Python/browser implementations of the same 32 definitions, section-first averaging, undefined cases, region calculations and selected-marker combinations. |
+| [comet_multimarker_ui.js](../../scripts/comet_multimarker_ui.js) and [template](../../scripts/comet_multimarker_explorer.html) | Four-tab atlas extension, actual marker flags, linked maps, section/region tables, combinations and downloads. It always chooses supported automatic detail; partner summaries retain their measured grid. |
+| [comet_adaptive_zoom.js](../../scripts/comet_adaptive_zoom.js) and [comet_crisp_maps.js](../../scripts/comet_crisp_maps.js) | Plan bounded finer bins and draw exact visible SVG cells without interpolation. Gesture completion controls recalculation; tables retain source-level inspection rather than blocking the map with a tooltip. |
+| [build_multimarker_report.py](../../scripts/build_multimarker_report.py) and [validate_multimarker_regression.py](../../scripts/validate_multimarker_regression.py) | Save section/condition tables, representative figure atlases, selected spatial summaries and provenance; check the preserved ChAT calculations against the multi-marker engine rather than forcing historical values. |
+| [object_geometry.py](../../comet_spatial/object_geometry.py) and [build_object_geometry.py](../../scripts/build_object_geometry.py) | Verify source rows and transform actual exported box corners without changing the saved midpoint positions or fitting alignment. Boxes are rectangles, not segmentation contours. |
+| [comet_ui_theme.js](../../scripts/comet_ui_theme.js) and [stylesheet](../../scripts/comet_ui_theme.css) | Accessible persistent Light/Dark switch and compact interface styling. Plotly paper/labels and UI surfaces change; measurement arrays, scientific palettes, limits and missing-value backgrounds do not. |
+
+The [multi-marker code/data appendix](multimarker_extension.md) gives the detailed additional calculations and linkage audit. The [complete file catalog](file_catalog.md) lists every selected source file and its named entry points.
 
 ## 6. Historical/native presentation files
 
@@ -306,7 +343,7 @@ This is a specialized historical presentation utility. If the section is absent,
 
 ### [serve_app.py](../../scripts/serve_app.py)
 
-`app_directory()` finds the saved app independent of the shell's working directory. `main()` starts a standard-library `ThreadingHTTPServer` bound only to `127.0.0.1`, normally port 8050, and optionally opens the browser. `port_number()` validates the argument. `AppRequestHandler.send_head()` prevents symlink escapes outside `outputs/app`; directory listing is disabled.
+`app_directory()` finds the saved app independent of the shell's working directory. If the full HTML is missing, the viewer verifies the expected app bundle and restores its single `index.html` before serving; raw inputs and analysis dependencies are unnecessary. `main()` starts a standard-library `ThreadingHTTPServer` bound only to `127.0.0.1`, normally port 8050, and optionally opens the browser. `port_number()` validates the argument. `AppRequestHandler.send_head()` prevents symlink escapes outside `outputs/app`; directory listing is disabled.
 
 Missing app files and occupied ports produce actionable messages. This launcher serves saved artifacts only; it does not recompute data and needs no scientific Python dependencies.
 
@@ -329,7 +366,7 @@ Missing app files and occupied ports produce actionable messages. This launcher 
 
 ## 8. Change and rerun order
 
-For a presentation-only current app change, edit the appropriate source template/module, run relevant checks, then invoke `build_comet_core_explorer.build()`. Existing valid cached measurements can be embedded without a raw recount. Test the resulting HTML in a browser because a syntactically correct module does not guarantee visible charts, loaded tabs or correct downloads.
+For a presentation-only current app change, edit the appropriate source template/module, run relevant checks, then invoke `build_comet_core_explorer.build()`. Existing valid cached measurements can be embedded without a raw recount. Then run `python scripts/build_app_bundle.py` so the tracked archive agrees with the new local HTML. Test the resulting HTML in a browser because a syntactically correct module does not guarantee visible charts, loaded tabs or correct downloads.
 
 For a current scientific report change, regenerate with `build_current_notebook.py` or the delegating `build_notebook.py`, then execute through `execute_notebook.py`. That execution derives current mean and measurement snapshots, regenerates figures and rebuilds the app. Retain the previous notebook if its saved outputs must remain independently reviewable. Raw recount is optional only when the validated predecessor is intentionally reused; missing first-time feature extraction still requires raw inputs.
 
@@ -337,7 +374,8 @@ For a new or relocated raw source folder, verify/configure paths before recounti
 
 The following overwrite boundaries deserve attention:
 
-- `outputs/app/index.html` is rebuilt by the core Explorer builder, including when reached indirectly through `build_comet_core_report` or `build_report`.
+- `outputs/app/COMET_Explorer.zip` and its verification information are refreshed by `build_app_bundle.py`; this is the app distribution tracked in Git.
+- The untracked local `outputs/app/index.html` is rebuilt by the core Explorer builder, including when reached indirectly through `build_comet_core_report` or `build_report`.
 - Current and explicitly invoked historical main-notebook generators share the main notebook destination. The native generator uses a separate supporting notebook, but executing that notebook writes shared validation/report artifacts.
 - Workflow figures and several manifests are presentation outputs replaced by their builders. Dated numerical run directories preserve preceding calculations, while `latest_run.json` intentionally changes the selected run.
 - `refresh_review_notebook.py` is a narrow historical utility, not a replacement for current structural regeneration and full execution validation.

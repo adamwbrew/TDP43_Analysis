@@ -1,0 +1,13 @@
+{
+  "tests": 188,
+  "test_status": "passed",
+  "notebook_code_cells": 11,
+  "notebook_png_outputs": 14,
+  "legacy_19_calculation_regression": "outputs/protocols/multimarker_legacy_regression_2026-11-29.json",
+  "browser_validation": "outputs/protocols/multimarker_browser_validation_2026-11-29.json",
+  "catalog_files_documented": 544,
+  "catalog_links_verified": 1416,
+  "execution_workspace": "/Users/adambrewer/Documents/ChatGPT/TDP43_Analysis",
+  "installed_workspace": "/Users/adambrewer/Desktop/Coding/TDP43_Analysis",
+  "publication_performed": false
+}

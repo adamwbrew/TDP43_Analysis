@@ -27,7 +27,7 @@ function svg(options){
  const parts=[`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${number(H)}" viewBox="0 0 ${W} ${number(H)}" role="img" aria-label="${xml(measurementLabel+' '+comparisonLabel+' '+arm)}">`,
  `<title>${xml(measurementLabel+' · '+comparisonLabel+' · TDP43–'+arm)}</title>`,
  `<desc>Exact calculated grid tiles. Undefined bins remain undefined. The optional outline follows detected-object bins, not verified tissue. No smoothing, resampling or physical calibration.</desc>`,
- `<metadata>${xml(JSON.stringify({...options.metadata,arm,measurementLabel,comparisonLabel,units,bin_width:options.binWidth,viewport:v,color_limits:[zmin,zmax],context_visible:contextVisible,coverage_verified:false,vector_tiles:true}))}</metadata>`,
+ `<metadata>${xml(JSON.stringify({...options.metadata,arm,measurementLabel,comparisonLabel,units,bin_width:options.binWidth,viewport:v,color_limits:[zmin,zmax],context_visible:contextVisible,coverage_verified:false,vector_tiles:true,object_points_supplied:(options.objectPoints||[]).length,exported_boxes_supplied:(options.objectBoxes||[]).length,point_glyphs_are_symbolic:true,object_point_style:options.objectPointStyle||'filled',point_opacity:options.pointOpacity??0.85,boxes_are_segmentation_contours:false}))}</metadata>`,
  `<rect width="100%" height="100%" fill="#ffffff"/>`,
  `<g font-family="Arial, sans-serif" fill="#19354a"><text x="70" y="55" font-size="32" font-weight="bold">${xml(measurementLabel)}</text><text x="70" y="99" font-size="25">${xml('TDP43–'+arm+' · '+comparisonLabel)}</text><text x="70" y="138" font-size="20" fill="#567183">${xml((options.binWidth?options.binWidth+'-unit bins · ':'')+'equal section-level means · '+units)}</text><text x="70" y="172" font-size="19" fill="#567183">${xml(options.metadata?.averaging_policy||'Defined-section N and exact values are retained in the bin CSV.')}</text></g>`,
  `<defs><clipPath id="map-window"><rect x="${left}" y="${top}" width="${number(mapWidth)}" height="${number(mapHeight)}"/></clipPath><linearGradient id="colorbar" x1="0" y1="1" x2="0" y2="0">${palette.map(([p,c])=>`<stop offset="${p}" stop-color="${xml(c)}"/>`).join('')}</linearGradient></defs>`,
@@ -55,6 +55,33 @@ function svg(options){
    parts.push(rect(xe[x],xe[x+1],ye[y],ye[y+1],color(value,zmin,zmax,palette)));
   }
  }parts.push('</g>');
+ // SVG geometry stays sharp at arbitrary zoom. Marker radius is a display
+ // glyph, whereas rectangle extrema are actual exported bounding boxes.
+ let objectPointCount=0,objectBoxCount=0;
+ const objectColor=(value,fallback)=>/^#[0-9a-f]{6}$/i.test(value||'')?value:fallback;
+ const pointRadius=options.pointRadius===undefined?2:Number(options.pointRadius);
+ if(!finite(pointRadius)||pointRadius<=0)throw Error('Object point radius must be positive and finite');
+ const pointOpacity=options.pointOpacity===undefined?0.85:Number(options.pointOpacity),openPoints=options.objectPointStyle==='open';
+ if(!finite(pointOpacity)||pointOpacity<0||pointOpacity>1)throw Error('Object point opacity must be between zero and one');
+ if(options.objectBoxes?.length){
+  parts.push('<g id="exported-object-bounding-boxes" fill="none" stroke-width="0.85">');
+  for(const box of options.objectBoxes){
+   if(![box.xmin,box.xmax,box.ymin,box.ymax].every(finite)||box.xmax<box.xmin||box.ymax<box.ymin)throw Error('Finite ordered exported object bounds are required');
+   if(box.xmax<v.xmin||box.xmin>v.xmax||box.ymax<v.ymin||box.ymin>v.ymax)continue;
+   objectBoxCount++;
+   parts.push(`<rect x="${number(X(box.xmin))}" y="${number(Y(box.ymin))}" width="${number((box.xmax-box.xmin)*scale)}" height="${number((box.ymax-box.ymin)*scale)}" stroke="${objectColor(box.color,'#294d67')}" data-section-id="${xml(box.section_id??box.metadata?.section_id)}" data-object-id="${xml(box.object_id??box.metadata?.object_id??box.metadata?.canonical_object_id)}"><title>${xml('Exported bounding box, not segmentation contour · '+JSON.stringify(box.metadata||box))}</title></rect>`);
+  }parts.push('</g>');
+ }
+ if(options.objectPoints?.length){
+  parts.push('<g id="exact-pla-midpoint-objects">');
+  for(const point of options.objectPoints){
+   if(![point.x,point.y].every(finite))throw Error('Finite exact object midpoint coordinates are required');
+   if(point.x<v.xmin||point.x>v.xmax||point.y<v.ymin||point.y>v.ymax)continue;
+   objectPointCount++;
+   const c=objectColor(point.color,'#294d67'),paint=openPoints?`fill="none" stroke="${c}" stroke-width="0.9" stroke-opacity="${pointOpacity}"`:`fill="${c}" fill-opacity="${pointOpacity}"`;
+   parts.push(`<circle cx="${number(X(point.x))}" cy="${number(Y(point.y))}" r="${number(pointRadius)}" ${paint} data-section-id="${xml(point.section_id??point.metadata?.section_id)}" data-object-id="${xml(point.object_id??point.metadata?.object_id??point.metadata?.canonical_object_id)}"><title>${xml('PLA midpoint proxy, symbolic dot · '+JSON.stringify(point.metadata||point))}</title></circle>`);
+  }parts.push('</g>');
+ }
  if(contextVisible&&context?.x?.length){
   let path='',move=true;for(let i=0;i<context.x.length;i++){
    if(!finite(context.x[i])||!finite(context.y[i])){move=true;continue;}
@@ -68,7 +95,7 @@ function svg(options){
  for(const t of [0,.25,.5,.75,1])parts.push(`<text x="${number(barX+40)}" y="${number(barY+barH*(1-t)+7)}" font-family="Arial" font-size="20" fill="#466a83">${xml(Number((zmin+t*(zmax-zmin)).toPrecision(5)))}</text>`);
  parts.push(`<text x="70" y="${number(top+mapHeight+46)}" font-family="Arial" font-size="20" fill="#567183">${xml(defined.toLocaleString('en-US')+' defined tiles in this view · '+saturated.toLocaleString('en-US')+' display-saturated; exact values unchanged')}</text>`,
  `<text x="70" y="${number(top+mapHeight+82)}" font-family="Arial" font-size="19" fill="#567183">${xml(contextVisible?'Pale footprint + outline = detected-object context; not a tissue boundary.':'Object-footprint context hidden. Gray = undefined or outside the observed domain.')}</text>`,
- `<text x="70" y="${number(top+mapHeight+118)}" font-family="Arial" font-size="19" fill="#567183">Tissue coverage uncertain · spacing uses exported coordinate units · no spatial interpolation</text></svg>`);
+ `<text x="70" y="${number(top+mapHeight+118)}" font-family="Arial" font-size="19" fill="#567183">${xml(objectPointCount||objectBoxCount?objectPointCount+' exact midpoint glyphs · '+objectBoxCount+' exported boxes (not contours) · coverage uncertain':'Tissue coverage uncertain · spacing uses exported coordinate units · no spatial interpolation')}</text></svg>`);
  return parts.join('');
 }
 async function download(options){

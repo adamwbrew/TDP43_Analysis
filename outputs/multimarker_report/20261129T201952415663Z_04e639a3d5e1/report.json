@@ -1,0 +1,95 @@
+{
+  "schema_version": "comet-multimarker-report-v1",
+  "source": {
+    "run_directory": "/Users/adambrewer/Documents/ChatGPT/TDP43_Analysis/outputs/multimarker/20261129T200703511341Z_f0da19053fbe",
+    "payload_file": "dataset.json.gz",
+    "schema_version": "comet-multimarker-v1",
+    "payload_sha256": "f0da19053fbe2b1e352558c7e960238369f88d3852b7eee36a349855b021f414",
+    "uncompressed_sha256": "63c8dccfbbffdc1a571f7056c6490c450cdbae3debf2f743f7ac35f05320666f",
+    "compressed_bytes": 56656073,
+    "uncompressed_bytes": 235362821,
+    "validation": {
+      "status": "completed",
+      "source_hashes_verified_before_after": true,
+      "historical_chAT_hash_anchors_verified": true,
+      "exact_measured_PLA_population_all_selected": true,
+      "native_aligned_coordinates_unchanged": true,
+      "fixed_transforms_unchanged": true,
+      "canonical_pla_count": 310024,
+      "uniquely_linked_pla_count": 310008,
+      "ambiguous_pla_rows": 16,
+      "raw_export_count": 182,
+      "selected_export_count": 180,
+      "raw_rows_including_repeat_candidates": 46244788,
+      "selected_export_rows": 45863675,
+      "raw_inputs_modified": false,
+      "elapsed_seconds": 102.633,
+      "overlap_percent_validation_passed": true
+    }
+  },
+  "signature": "04e639a3d5e19c545cf40f92ee7b7c04e421cb7690f13ee7e29c1c2863c86362",
+  "code_sha256": {
+    "comet_spatial/multimarker_measurements.py": "e3257ecf19a4658af6428516cdf335652e44bf0330c2baddc2b1b838eb196bb0",
+    "scripts/build_multimarker_report.py": "8e69ba250a8714375882017bf6a47fc00f9dbbae9ddba49dc9458a9e32ff10e6"
+  },
+  "validation": {
+    "source_bundle_verified": true,
+    "source_validation": {
+      "status": "completed",
+      "source_hashes_verified_before_after": true,
+      "historical_chAT_hash_anchors_verified": true,
+      "exact_measured_PLA_population_all_selected": true,
+      "native_aligned_coordinates_unchanged": true,
+      "fixed_transforms_unchanged": true,
+      "canonical_pla_count": 310024,
+      "uniquely_linked_pla_count": 310008,
+      "ambiguous_pla_rows": 16,
+      "raw_export_count": 182,
+      "selected_export_count": 180,
+      "raw_rows_including_repeat_candidates": 46244788,
+      "selected_export_rows": 45863675,
+      "raw_inputs_modified": false,
+      "elapsed_seconds": 102.633,
+      "overlap_percent_validation_passed": true
+    },
+    "section_summary_rows": 540,
+    "condition_summary_rows": 90,
+    "biological_animals_per_condition": 3,
+    "arms_separate": true,
+    "coverage_verified": false,
+    "no_pseudocount": true,
+    "figure_png_width": 8000,
+    "figure_dpi": 600,
+    "elapsed_seconds": 50.33
+  },
+  "figures": [
+    {
+      "id": "multimarker_atlas_hk1",
+      "png": "figures/multimarker_atlas_hk1.png",
+      "svg": "figures/multimarker_atlas_hk1.svg",
+      "pixel_dimensions": [
+        8000,
+        8200
+      ],
+      "dpi": 600,
+      "sha256": "f5eb5a4e30db4772b158a38e9f4562f65fba89ca964bb01aa9491b7da91cbfc3",
+      "caption": "Three selected markers, separate HK1 arm. Shared linear display caps; saturated bins counted. Exact100-unit numerical bins, footprint context and uncertain coverage."
+    },
+    {
+      "id": "multimarker_atlas_pfkp",
+      "png": "figures/multimarker_atlas_pfkp.png",
+      "svg": "figures/multimarker_atlas_pfkp.svg",
+      "pixel_dimensions": [
+        8000,
+        8200
+      ],
+      "dpi": 600,
+      "sha256": "6733b0f50e4809d7f29c592c98ba0c063b426afb930993bc408fab1e362f45cb",
+      "caption": "Three selected markers, separate PFKP arm. Shared linear display caps; saturated bins counted. Exact100-unit numerical bins, footprint context and uncertain coverage."
+    }
+  ],
+  "summary_table": "tables/section_marker_summary.csv",
+  "condition_table": "tables/condition_marker_summary.csv",
+  "combination_table": "tables/chat_ptdp43_combination.json",
+  "interpretation": "Descriptive spatial associations across the same six animals. No cell identity, binding, significance or causal effect established."
+}

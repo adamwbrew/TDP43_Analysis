@@ -1,0 +1,63 @@
+{
+  "status": "passed",
+  "raw_directories_absent": true,
+  "count_loader_selected_copied_local_run": true,
+  "cached_raw_count_predecessor_local": true,
+  "feature_vectors_verified": 310024,
+  "geometry_points_verified": 310024,
+  "multimarker_sections": 12,
+  "multimarker_panels": 15,
+  "note": "Data run dirs were read-only symlinks into this task's selected immutable snapshots; pointerfiles retainedoriginalabsoluteprovenance, butloadersselectedthetempcheckoutlocalpaths first.",
+  "browser": {
+    "started": "2026-11-29T23:52:14.036Z",
+    "source": "Verified ZIP extracted in clean publication checkout; no raw input directories",
+    "errors": [],
+    "tabs": [
+      {
+        "label": "Exploratory differences",
+        "visible": true,
+        "visiblePlots": 4,
+        "emptyPlots": []
+      },
+      {
+        "label": "Alignment review",
+        "visible": true,
+        "visiblePlots": 2,
+        "emptyPlots": []
+      },
+      {
+        "label": "Observed support",
+        "visible": true,
+        "visiblePlots": 10,
+        "emptyPlots": []
+      },
+      {
+        "label": "Multi-marker atlas",
+        "visible": true,
+        "visiblePlots": 10,
+        "emptyPlots": []
+      }
+    ],
+    "readiness": "All 2D views loaded \u00b7 ready to inspect",
+    "darkSwitch": "true",
+    "persistedDark": "true",
+    "viewportOverflow": false,
+    "status": "passed",
+    "finished": "2026-11-29T23:52:44.306Z"
+  },
+  "app_bundle": {
+    "schema_version": "comet-offline-app-bundle-v1",
+    "archive": "COMET_Explorer.zip",
+    "archive_sha256": "a44a6b302385dbbb1a66d448d4ab9baac85f0a634a78aab64ad1a19360a3a06e",
+    "archive_bytes": 79034340,
+    "html": "index.html",
+    "html_sha256": "83a041ba431c0f15138eaf6633e0b89dd91eab5287fd63b181fc0a6b9d30c78b",
+    "html_bytes": 169340945,
+    "entries": [
+      "index.html"
+    ],
+    "raw_source_files_included": false
+  },
+  "app_extracted_in_clean_publication_checkout": true,
+  "raw_source_directories_in_clean_checkout": false
+}

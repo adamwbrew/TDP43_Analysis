@@ -1,14 +1,17 @@
 # COMET repository appendix
 
-This appendix explains how the repository turns HALO object tables into the current spatial measurements, scientific report and interactive Explorer. It is written for scientists who want to understand the calculations and for collaborators who need to find or change the code. The current analysis has **19 section-level measurements**, **three condition comparisons**, **three animals per condition**, and separate TDP43–HK1 and TDP43–PFKP arms. The same six animals occur in both arms.
+This appendix explains how the repository turns HALO object tables into the current spatial measurements, scientific report and interactive Explorer. It is written for scientists who want to understand the calculations and for collaborators who need to find or change the code. The preserved ChAT comparison has **19 section-level measurements**. The new **Multi-marker atlas** extends the catalog to **32 measurements across 15 numerical panels**, with **three condition comparisons**, **three animals per condition**, and separate TDP43–HK1 and TDP43–PFKP arms. The same six animals occur in both arms.
 
 The [complete file catalog](file_catalog.md) gives every selected repository file its own entry, including source code, tests, metadata, notebooks, tables and individual rendered figures. The other chapters explain what that file list means and how the pieces connect. Scientific outputs describe detected objects and their measured attributes; they do not supply original fluorescence pixels, validated tissue coverage, physical calibration or additional animals.
 
 ## Reading routes
 
+For the automatic fine-bin and object-geometry zoom extension, read [Zooming into measured spatial detail](../zoom_detail.md). Its [policy record](../../metadata/adaptive_zoom_policy.json) distinguishes measured numerical detail from optical resolution; the original whole-field calculations remain unchanged.
+
 | What you want to understand | Start here |
 |---|---|
 | The full path from raw files to app visuals | The diagram and worked trace below |
+| The new 15-panel intake, exact PLA linkage, additional formulas and fourth app tab | [Multi-marker extension](multimarker_extension.md) |
 | Every measurement, its equation, units, denominator and missing-value rule | [Calculations and interpretation](calculations.md) |
 | What each Python/JavaScript/template file does and which functions call it | [Code reference](code_reference.md) |
 | Root files, notebooks, dependencies, metadata, documents and individual tests | [Repository guide](repository_guide.md) |
@@ -16,11 +19,23 @@ The [complete file catalog](file_catalog.md) gives every selected repository fil
 | A machine-readable record of all file paths, source entry points and data fields | [File inventory](file_inventory.json) |
 | Opening or rerunning the app | [Main README](../../README.md) |
 
+## Downloading the current app and keeping raw inputs local
+
+Follow the [root viewing instructions](../../README.md#open-the-app--no-installation): extract the repository ZIP, then extract [`outputs/app/COMET_Explorer.zip`](../../outputs/app/COMET_Explorer.zip) and open its `index.html`. The Mac launcher handles verified extraction and opens the HTML directly. The optional local server can also restore a missing app from the bundle. After a later `git pull`, the explicit refresh command in the root README verifies, backs up and replaces an older extracted HTML; normal launches preserve it. Neither viewing route runs scientific calculations.
+
+![Current app build, distribution and viewing workflow](diagrams/distribution_flow.svg)
+
+This is the current publication route: code and selected **derived** caches/results are public; source CSVs, source download archives and microscopy inputs stay in ignored local folders. The app archive deliberately contains derived object measurements and coordinates. Its compressed packaging preserves the full fifteen-marker, 32-calculation app, the light/dark switch and the single Differences-only bin setting.
+
 ## From raw exports to visuals
+
+![Current fifteen-panel analysis and the four app views](diagrams/current_analysis_flow.svg)
+
+This current overview covers the 32-measurement catalog and additional marker/linkage branches. The eight-stage diagram below explains the preserved ChAT pipeline. The [multi-marker extension](multimarker_extension.md#from-downloaded-exports-to-linked-maps) adds the verified 182-export intake, 180 completed panel-section counterparts, shared PLA identities, sparse partner grids and joint-marker eligibility. Its additional panels reuse the same animals and fixed placement; they do not add biological replication.
 
 ![Eight-stage path from HALO exports to the COMET spatial Explorer](diagrams/data_to_visuals.svg)
 
-The diagram is a scalable SVG, so the text and arrows remain sharp when enlarged. The individual chapters also contain Mermaid flow diagrams that GitHub can render directly. The numbered stages mean:
+This retained baseline diagram describes the preserved ChAT calculation path, rather than the complete current packaging route above. The diagram is a scalable SVG, so the text and arrows remain sharp when enlarged. The individual chapters also contain Mermaid flow diagrams that GitHub can render directly. The numbered stages mean:
 
 1. **Keep the source and the experiment connected.** Raw CSV files contain object measurements. Explicit metadata supplies animal, condition, physical section, PLA arm and source relationships. A name that resembles an animal ID does not independently establish that identity.
 2. **Check the cohort before counting.** The selected study has twelve completed exports. Interrupted job 4978 is retained as audit history and superseded by completed job 5403. Historical copies, reruns, rows and repeated appearances of the same animal do not create biological replication.
@@ -68,6 +83,8 @@ These are three ways to compare the same condition means. They are not three ind
 
 ## Offline building and browser interaction are different stages
 
+The retained diagram below shows the local calculation/browser boundary. The current Git-download route inserts app bundling and extraction between building and opening; use the [current distribution diagram](diagrams/distribution_flow.svg) for those steps.
+
 ```mermaid
 flowchart TD
     A[Authorized raw CSVs and explicit section metadata] --> B[Python source checks and fixed object placement]
@@ -87,15 +104,17 @@ flowchart TD
 
 [Open this flow diagram as scalable SVG](diagrams/overview_flow_1.svg)
 
-**Opening the saved app** needs no Python, raw CSVs, former-project folder or internet. The optional Python server only serves `outputs/app` locally; it does not run the analysis. **A full raw recount** needs the original authorized inputs and matching hashes. **A cached notebook rerun** needs the selected count and attribute caches but does not need the original CSVs. These routes and the exact commands are in the [repository guide](repository_guide.md#viewing-rerunning-and-validation-boundaries) and [main README](../../README.md).
+**Opening the extracted saved app** needs no Python, raw CSVs, former-project folder or internet. `build_app_bundle.py` refreshes the published archive after an app build. The Mac launcher or optional Python server can verify and extract that archive if the local HTML is missing. The server only serves `outputs/app` locally; it does not run the analysis. **A full raw recount** needs the original authorized inputs and matching hashes. **A cached notebook rerun** needs the selected count and attribute caches but does not need the original CSVs. These routes and the exact commands are in the [repository guide](repository_guide.md#viewing-rerunning-and-validation-boundaries) and [main README](../../README.md).
 
-The 8,000-pixel PNG setting is now fixed to keep downloads simple. More export pixels would change the saved image dimensions, not the measurements or on-screen detail. For genuinely smaller calculated bins, use **Open fine detail → Spatial detail: calculated bin width**. Its 100/50/25/10-unit choices recompute local bin membership from the original positions. Smaller bins often contain fewer objects and fewer defined section values; apparent sharpness is not extra biological certainty.
+The 8,000-pixel PNG setting is now fixed to keep downloads simple. More export pixels would change the saved image dimensions, not the measurements or on-screen detail. For genuinely smaller calculated bins, use **Finest available · automatic** in the Exploratory differences measurement controls, then zoom or choose **Inspect a window**. It can recompute down to 1 export unit within the grid budget. Fixed 100/250/500/1,000-unit settings apply only to Differences and its detailed window/exports. Alignment and support keep their finest saved grid; the atlas always chooses supported automatic detail. Smaller bins often contain fewer objects and fewer defined section values; apparent sharpness is not extra biological certainty.
 
 ## Current results and historical material
 
 | Layer | Role in this repository |
 |---|---|
 | Current twelve-section comparison | Nineteen measurements, defined-section condition means and three contrasts; counts retain the scientist-directed empty-zero rule |
+| 29 November multi-marker and interface update | Fifteen panels, 32-measurement catalog, fourth atlas tab, linked windows/combinations, persistent light/dark switch, below-map data tables and a single Differences-only bin control; the original three visual families remain available |
+| Current Git distribution | Complete app ZIP with verification information; launchers extract locally. Raw input folders remain ignored; selected derived results remain public |
 | 14 November policy | Explicit authorization for three-section count averages, reused alignment and uncertain tissue coverage |
 | 17 November calculation instructions | Original thirteen measurement definitions and three comparison formulas |
 | 19 November extensions and later export cleanup | Six extra descriptive measurements, persistent footprint, finer local calculations and fixed 8K PNG downloads |
@@ -123,4 +142,4 @@ python scripts/build_repository_appendix.py --check
 
 From a source staging folder with a separate Git checkout, add `--repository /path/to/TDP43_Analysis`. A downloaded ZIP can use the included machine-readable inventory. The utility reads file structure/headers, source entry points and notebook output counts; it does not execute analysis or modify raw data. Update the prose when a method changes, then regenerate the catalog and check its links before the next publication.
 
-The six SVG copies of Mermaid flows are rendered snapshots of their corresponding code blocks. If a Mermaid block changes, rerender that SVG with a compatible [Mermaid renderer](https://mermaid.js.org/config/usage.html) and refresh its source/output hashes in `diagrams/diagram_manifest.json`. The catalog check detects stale copies; regenerating the catalog alone does not redraw those six diagrams. The numbered overview SVG is drawn directly by the Python appendix utility.
+The six older SVG copies of Mermaid flows are dated baseline snapshots, not the current distribution diagram. They are rendered snapshots of their corresponding code blocks. If a Mermaid block changes, rerender that SVG with a compatible [Mermaid renderer](https://mermaid.js.org/config/usage.html) and refresh its source/output hashes in `diagrams/diagram_manifest.json`. The catalog check detects stale copies; regenerating the catalog alone does not redraw those six diagrams. The numbered overview SVG is drawn directly by the Python appendix utility.

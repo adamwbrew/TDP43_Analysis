@@ -128,7 +128,11 @@ console.log(JSON.stringify({csv:captured,filename,baselineIntact:JSON.stringify(
         self.assertEqual(len(parser.options["measurement-function"]),13)
         self.assertEqual(parser.options["comparison-function"],["absolute_difference","percent_change","log2_fold_change"])
         self.assertEqual(parser.options["measurement-marker"],["chat"])
-        self.assertEqual(parser.options["focus-bin-width"],["100","50","25","10"])
+        self.assertEqual(parser.options["grid-resolution"],["auto","100","250","500","1000"])
+        self.assertNotIn("focus-bin-width",parser.ids)
+        self.assertNotIn("automatic-main-detail",parser.ids)
+        self.assertLess(template.index('id="difference-measurements"'),template.index('id="grid-resolution"'))
+        self.assertLess(template.index('id="grid-resolution"'),template.index('id="panel-alignment"'))
         self.assertNotIn("measurement-export-width",parser.ids)
         self.assertEqual(parser.options["measurement-export-region"],["whole","zoom","detail"])
         for identifier in ["area-cutoff","apply-area-cutoff","custom-color-limit","apply-color-limit","measurement-error",
@@ -138,7 +142,7 @@ console.log(JSON.stringify({csv:captured,filename,baselineIntact:JSON.stringify(
         self.assertIn('PNG: 8,000 pixels wide. SVG: scalable vector.', template)
         self.assertIn('Current map zoom · existing bins', template)
         self.assertIn('Fine detailed window · recomputed bins', template)
-        self.assertIn('Spatial detail: calculated bin width', template)
+        self.assertIn('Finest available · automatic', template)
         self.assertLess(template.index("__MEASUREMENT_ENGINE_JS__"),template.index("'use strict';const DATA="))
         self.assertLess(template.index("__MEASUREMENT_CONTROLS_JS__"),template.index("initializeMeasurements();"))
 
@@ -168,21 +172,21 @@ measurementId='section_pla_share';assert.equal(metricUnits(),'% of section PLA')
 comparisonId='percent_change';assert.equal(metricUnits(true),'%');
 assert.equal(Q('export-hk1-png').disabled,false);assert.equal(typeof Q('export-pfkp-svg').onclick,'function');
 let scrolls=0,focuses=0;Q('focus-workspace').hidden=false;Q('focus-workspace').scrollIntoView=()=>scrolls++;
-Q('focus-bin-width').value='50';Q('focus-bin-width').focus=()=>focuses++;
+Q('grid-resolution').value='auto';Q('focus-arm').focus=()=>focuses++;
 Q('open-fine-detail').onclick();assert.equal(scrolls,1);assert.equal(focuses,1);
-assert.equal(Q('focus-bin-width').value,'50','opening detail preserves the selected scientific bin width');
+assert.equal(Q('grid-resolution').value,'auto','opening detail preserves the sole bin-width choice');
 assert.equal(measurementId,'section_pla_share','navigation does not change the selected statistic');
 """)
 
     def test_detail_rebin_is_bounded_cached_and_exports_its_actual_grid_and_provenance(self):
         self.run_node(r"""
-const nodes={'focus-bin-width':{value:'10'},'mean-view':{value:'difference'},'measurement-export-region':{value:'detail'},'signed-range':{value:'full'},'show-object-context':{checked:true}},Q=id=>nodes[id];
+const nodes={'grid-resolution':{value:'auto'},'mean-view':{value:'difference'},'measurement-export-region':{value:'detail'},'signed-range':{value:'full'},'show-object-context':{checked:true}},Q=id=>nodes[id];
 let focusWindow={xmin:0,xmax:8000,ymin:0,ymax:8000},sharedViewport=null,calls=[];
 MR.resolutions={'100':C};DATA.measurement_feature_payload_sha256='features-hash';DATA.measurement_features.source_count_payload_sha256='count-hash';
 window.COMET_DETAIL_GRID={calculate(options){calls.push(options);return {grid:{x_edges:[0,25,50],y_edges:[0,25,50]},calculation:measurementResult()};}};
 const colorDisplayScale=()=>({zmin:-2,zmax:2});
 let detail=detailAnalysis();assert.equal(detail.binWidth,25,'8k window needs automatic bound rather than huge10-unit allocation');
-assert(detail.note.includes('adjusted'));assert.equal(nodes['focus-bin-width'].value,'25');
+assert(detail.note.includes('Finest available'));assert.equal(nodes['grid-resolution'].value,'auto');
 detailAnalysis();assert.equal(calls.length,1,'same region calculation reused');
 measurementId='mean_pla_area';detailAnalysis();assert.equal(calls.length,2,'different statistic recalculates');
 assert.equal(calls[0].base,C);assert.equal(calls[0].points,MR.pla_points);assert.equal(calls[0].binWidth,25);
@@ -190,6 +194,14 @@ const exported=selectedExportOptions('HK1');assert.deepEqual(exported.grid.x_edg
 assert.equal(exported.z[0][1],null,'export preserves undefined comparison');
 assert.equal(exported.metadata.source_features_sha256,'features-hash');assert.equal(exported.metadata.source_count_payload_sha256,'count-hash');
 assert.equal(exported.metadata.tissue_coverage_verified,false);assert.equal(exported.viewport.xmax,8000);
+const callsBeforeFixed=calls.length;
+for(const choice of ['100','250','500','1000']){
+ nodes['grid-resolution'].value=choice;resolution=choice;
+ const fixed=detailAnalysis();assert.strictEqual(fixed.grid,C.grid);assert.equal(fixed.binWidth,Number(choice));assert(fixed.note.includes('whole saved bin'));
+ const figure=selectedExportOptions('HK1');assert.strictEqual(figure.grid,C.grid);assert.equal(figure.binWidth,Number(choice));assert.equal(figure.z[0][1],null);
+}
+assert.equal(calls.length,callsBeforeFixed,'fixed saved grids never trigger hidden fine rebinning');
+nodes['grid-resolution'].value='auto';resolution='100';focusWindow={xmin:0,xmax:50,ymin:0,ymax:50};assert.equal(detailAnalysis().binWidth,1,'small windows select the finest supported unit');
 focusWindow={xmin:0,xmax:100000,ymin:0,ymax:100000};assert.throws(()=>detailAnalysis(),/too large/);
 assert.equal(JSON.stringify(C),baseline);assert.equal(JSON.stringify(DATA.measurement_features.sections),JSON.stringify(JSON.parse(featuresBefore).sections));
 """)

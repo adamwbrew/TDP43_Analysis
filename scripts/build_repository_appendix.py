@@ -24,12 +24,12 @@ PURPOSES={
  '.DS_Store':'Existing tracked macOS Finder display metadata. It contains no analysis code; unrelated local changes are excluded from this update.',
  '.gitignore':'Selects publishable code/results while excluding raw inputs, instruction PDFs, environments and unselected generated runs.',
  '.gitattributes':'Preserves scientific CSV bytes, marks binary artifacts and identifies generated output files for Git review.',
- 'README.md':'The starting instructions for viewing, rerunning and understanding the current nineteen-measurement Explorer.',
- 'Launch_COMET_Explorer.command':'Mac double-click launcher: locates this checkout and starts the local Python viewer server; opens saved HTML directly if Python is unavailable.',
+ 'README.md':'Viewing and rerun instructions for the preserved nineteen-measurement views and the fifteen-marker, thirty-two-calculation extension.',
+ 'Launch_COMET_Explorer.command':'Mac launcher validates and unpacks the saved app when needed, opens it offline without Python, and optionally refreshes it with a backup or starts the local server.',
  'pyproject.toml':'Python package metadata and core/report dependency groups; it does not contain scientific measurements.',
  'requirements.txt':'Compatible dependency version ranges for the complete scientific reporting environment.',
  'requirements-lock.txt':'Exact recorded dependency versions, with a macOS-only marker for appnope; supports environment reproduction.',
- 'TDP43_COMET_analysis.ipynb':'Current main scientific report: eight executed code cells, nineteen metric definitions, saved results and interpretation.',
+ 'TDP43_COMET_analysis.ipynb':'Executed main scientific report: preserved nineteen-metric baseline, multi-marker results, calculation definitions, saved figures, provenance and interpretation.',
  'TDP43_native_supporting_analysis.ipynb':'Historical eight-export native-coordinate supporting report. Saved outputs are background; its rerun has a different scope and shared-output side effects.',
  'comet_spatial/__init__.py':'Declares the reusable Python analysis package.',
  'comet_spatial/core.py':'Shared grid, fixed-transform, mask-containment, count-binning and condition-comparison primitives, including the separate strict method.',
@@ -112,6 +112,51 @@ PURPOSES={
  'docs/appendix/diagrams/data_to_visuals.svg':'Scalable overview from original exports and verified metadata through calculations to scientific/app visuals.',
 }
 
+MULTIMARKER_FILES={
+ 'scripts/build_app_bundle.py':'Packages the complete offline HTML as a deterministic, hash-verified ZIP below the Git file limit; safely extracts and explicitly refreshes generated HTML with backups.',
+ 'scripts/build_publication_diagrams.py':'Regenerates the current analysis and public-distribution SVG diagrams without running scientific calculations.',
+ 'tests/test_app_bundle.py':'Checks exact-byte ZIP packaging, exclusion of raw/archive extras, safe extraction, size/hash validation, refresh backups and standard-library-only use.',
+ 'tests/test_mac_bundle_launcher.py':'Runs the Mac launcher with real archive/hash tools and a harmless browser stub; checks paths with spaces, first extraction, refresh backups and rejection of altered packages.',
+ 'tests/test_repository_data_policy.py':'Checks actual Git ignore rules for raw exports, microscopy files and archives while allowing the intentionally public derived-app ZIP.',
+ 'outputs/app/COMET_Explorer.zip':'Public portable app bundle containing only the complete index.html; compressed for Git while retaining all intentional derived measurements and figures.',
+ 'outputs/app/bundle_manifest.json':'Expected app/archive hashes, sizes and single allowed entry for validated offline extraction; not a raw input manifest.',
+ 'docs/appendix/diagrams/current_analysis_flow.svg':'Current fifteen-panel, thirty-two-measurement workflow from local raw exports through section-level calculations to app views.',
+ 'docs/appendix/diagrams/distribution_flow.svg':'Current delivery workflow distinguishing private raw inputs from public code, selected derived results and the compressed portable app.',
+
+ 'scripts/comet_ui_theme.js':'Accessible persistent light/dark interface switch and Plotly presentation updates; source measurements, scientific colour scales and map geometry are unchanged.',
+ 'scripts/comet_ui_theme.css':'Theme tokens, compact controls and progressive disclosure styling for the main views, inspection tables and narrow windows.',
+ 'tests/test_ui_theme.py':'Checks explicit/system preferences, denied storage, switch accessibility, source-array preservation and zoom-safe Plotly presentation updates.',
+ 'tests/test_finest_review_grids.py':'Checks finest-grid isolation, retained source points, measurable plot containers, progressive disclosure and suppression of internal fitting as user zoom.',
+ 'metadata/ui_presentation_policy.json':'Records the user-authorized interface hierarchy, local theme preference, unchanged scientific palettes and single Differences-only bin control.',
+ 'scripts/comet_crisp_maps.js':'Draws existing heatmap cells as exact screen-space SVG paths at close scales and provides below-image measurement tables for alignment, support and detail views; never changes scientific arrays.',
+ 'tests/test_crisp_maps.py':'Checks exact vector cell edges, reversed axes, missing-versus-zero cells, colour mapping and preservation of source measurements during inspection.',
+ 'comet_spatial/object_geometry.py':'Verifies all canonical PLA source rows and transforms actual exported bounding-box corners into a portable, immutable geometry cache.',
+ 'scripts/build_object_geometry.py':'CLI for extracting actual exported object boxes without changing points, alignment or historical measurement caches.',
+ 'scripts/comet_adaptive_zoom.js':'Pure viewport-to-bin planner and cancelable scheduler for genuine progressively finer calculations and close-range object views.',
+ 'tests/test_object_geometry.py':'Verifies source identity, transformed box geometry, canonical point order and rejection of corrupted geometry caches.',
+ 'tests/test_adaptive_zoom.py':'Checks actual fine rebinning, viewport cancellation, exact unsampled object/box overlays and visible-grid exports for the main difference maps.',
+ 'tests/test_multimarker_zoom.py':'Checks progressive atlas resolution, analysis-window independence and exact box reconstruction from measured dimensions.',
+ 'metadata/adaptive_zoom_policy.json':'Recorded automatic bin widths, biological averaging, display-only contrast, true source geometry and partner-detail limits.',
+ 'docs/zoom_detail.md':'Viewing instructions and scientific interpretation of adaptive map zoom, exact object glyphs, exported boxes and fine-grid downloads.',
+ 'comet_spatial/multimarker_data.py':'Streams all marker CSVs, validates hashes and exact PLA matching, retains repeat/collision audits, and writes the compressed shared-coordinate dataset with sparse partner summaries.',
+ 'comet_spatial/multimarker_measurements.py':'Python thirty-two-metric section/bin/window engine, condition comparisons, joint-marker eligibility, native-coordinate windows and single-animal sensitivity.',
+ 'scripts/comet_multimarker_engine.js':'Browser implementation of the shared calculation registry; parity-tested against Python including missingness, windows, sparse partners and marker combinations.',
+ 'scripts/comet_multimarker_ui.js':'Multi-marker gallery, linked viewports, coordinate-window inspection, combination controls, availability/provenance and fixed 8K/vector downloads.',
+ 'scripts/comet_multimarker_explorer.html':'Additional atlas tab and controls, scoped visual styling and scientific reading instructions; measured data are supplied separately by the builder.',
+ 'metadata/multimarker_calculations.json':'Shared executable catalog of thirty-two formulas, units, required populations, empty-bin rules and condition comparisons.',
+ 'metadata/multimarker_data_dictionary.json':'All twenty raw fields, section identities, shared PLA and sparse partner cache fields, units, denominators and unknown-value meanings.',
+ 'metadata/multimarker_analysis_policy.json':'Dated multi-marker scope, sample counts, repeat/linkage selection, half-open windows, missingness, fixed alignment and no-publication policy.',
+ 'scripts/build_multimarker_data.py':'CLI for immutable, source-verified marker intake; does not change historical caches or source files.',
+ 'scripts/build_multimarker_report.py':'Saves section and condition summaries, selected spatial matrices/bin tables and 8,000-pixel figure atlases with source and code hashes.',
+ 'scripts/validate_multimarker_regression.py':'Checks all nineteen legacy ChAT results and defined-section counts against the extended engine on the actual selected 100-unit data.',
+ 'tests/test_multimarker_data.py':'Synthetic checks of exact linkage, duplicate-key quarantine, measured subset multiplicity, unknown flags, overlap denominators and sparse partner conservation.',
+ 'tests/test_multimarker_measurements.py':'Python/browser parity and independent arithmetic checks across all thirty-two metrics, three comparisons, native windows, eligibility and sensitivity.',
+ 'tests/test_multimarker_build.py':'Offline portable/sidecar payload equivalence, source-cache checksum rejection, tab integration and no remote script dependencies.',
+ 'tests/test_multimarker_ui_lifecycle.py':'Deferred-render race checks: only the newest request commits, stale failures stay suppressed and replaced plot nodes are not bound.',
+ 'docs/multimarker_explorer.md':'Scientist-facing guide to the new atlas, worked formulas, input relationships, limitations and raw-data-to-app workflow.',
+}
+PURPOSES.update(MULTIMARKER_FILES)
+
 
 def paths_for(root, repository):
     command=['git','-C',str(repository),'ls-files','--cached','--others','--exclude-standard','--deduplicate','-z']
@@ -124,6 +169,7 @@ def paths_for(root, repository):
         if not inventory.is_file():raise RuntimeError('Git file listing unavailable and no published inventory exists')
         paths={r['path'] for r in json.loads(inventory.read_text())['files']}
     paths|={p.relative_to(root).as_posix() for p in (root/APPENDIX).rglob('*') if p.is_file()}
+    paths|={p for p in MULTIMARKER_FILES if (root/p).is_file()}
     paths|={str(APPENDIX/'file_catalog.md'),str(APPENDIX/'file_inventory.json'),'scripts/build_repository_appendix.py'}
     return sorted(paths)
 
@@ -144,7 +190,7 @@ def symbols(path):
 
 def artifact_purpose(rel):
     name=Path(rel).name;stem=Path(rel).stem
-    if rel=='outputs/app/index.html':return 'The current self-contained offline nineteen-measurement Explorer: embedded data, Plotly and app code; open this file to view results.'
+    if rel=='outputs/app/index.html':return 'Current self-contained offline Explorer: preserved three views and fifteen-marker atlas with compressed measured data, Plotly and browser code; open locally to inspect results.'
     if rel=='outputs/app/native_explorer.html':return 'Historical self-contained native supporting app for the original eight-export intake; different data/summary scope.'
     if rel=='outputs/validation.json':return 'Latest combined analysis/software verification, with current update records; detailed dated evidence is kept in protocols.'
     if rel=='outputs/publication_manifest.json':return 'Selected repository publication inventory and validation record; earlier publication records remain dated in protocols.'
@@ -152,6 +198,37 @@ def artifact_purpose(rel):
         if name=='instructions_extracted.json':return 'Recorded text/page extraction from the original scientist instructions; not an executable or independent assignment authority.'
         return 'Dated audit/provenance record for '+stem.replace('_',' ')+'. Its timestamp fixes the code/inputs/settings/checks it describes; later updates do not retroactively alter it.'
     if name=='latest_run.json':return 'Small pointer selecting the active immutable run in '+str(Path(rel).parent)+'. Loaders prefer the copied local run directory before recorded absolute paths.'
+    if rel.startswith('outputs/multimarker/'):
+        roles={
+          'dataset.json.gz':'Compressed multi-marker analysis cache: one canonical PLA coordinate/feature population per section, panel-specific association/overlap arrays, separately retained ambiguous single-panel rows, sparse 100-unit partner-object summaries, fixed transforms and source provenance. This is derived measured data, not the original CSVs or microscopy pixels.',
+          'registry.json':'Export-by-export registry for the fifteen numerical panels: source paths/hashes, jobs, actual source-image/region evidence, animal/condition/arm mapping, selected versus repeat status, class counts, exact PLA linkage and overlap-validation evidence.',
+          'data_availability.csv':'One row per selected panel-section counterpart, identifying marker, section, animal, condition, PLA arm and job, with PLA/partner counts and uniquely linked versus ambiguous PLA counts. Panels and export jobs do not add animals.',
+          'validation.json':'Intake checks for source hashes before/after extraction, canonical ChAT anchors, exact measured PLA population across completed panels, fixed/native coordinates, repeat selection, unique-linkage exclusions and exported overlap-percentage interpretation.',
+          'independent_count_validation.json':'Comparison with the independent full-export scan: checks selected panel-section marker-positive PLA counts and partner-object counts, including conservation of uniquely linked plus separately retained ambiguous single-panel rows.',
+          'section_association_summary.csv':'Per-panel, per-physical-section PLA counts and marker-positive PLA percentages alongside separate partner-object counts and reverse PLA-associated partner percentages. The two fractions have different denominators; these rows are section summaries, not additional biological replicates.'}
+        if name in roles:return roles[name]
+    if rel.startswith('outputs/object_geometry/'):
+        roles={
+          'geometry.json.gz':'Compressed exported PLA bounding-box extrema in native and aligned coordinates, indexed to the canonical source-object order. Contains source/point-order hashes and unchanged-transform provenance for exact box overlays; boxes are not segmentation contours or fluorescence images.',
+          'validation.json':'Geometry extraction checks: original source hashes before/after reading, source row/object identity and order, conserved canonical PLA totals, transformed box corners, unchanged midpoints and frozen alignment matrices.'}
+        if name in roles:return roles[name]
+    if rel.startswith('outputs/multimarker_report/'):
+        roles={
+          'report.json':'Selected multi-marker report provenance, source/cache and code hashes, calculation signature, numerical validation, table paths and figure settings/hashes. Interpretation remains exploratory with three animals per condition and uncertain coverage.',
+          'calculation_registry.json':'Immutable snapshot of the thirty-two measurement definitions used by this report, including populations, formulas, units, required fields, denominators and empty-bin rules.',
+          'section_marker_summary.csv':'Section-level values, numerators/denominators, PLA eligibility and unknown counts for marker-associated PLA fraction, mean exported overlap percentage and area-weighted overlap across the fifteen panels.',
+          'condition_marker_summary.csv':'Equal-weight means of defined section summaries for each marker, selected association/overlap statistic and PLA arm, with Running minus Homecage and the number of defined sections in each condition.',
+          'chat_ptdp43_combination.json':'Worked joint-marker example requiring both ChAT and pTDP43 flags on uniquely linked PLA. Includes section/condition values, eligible and excluded populations, selected-marker intersections, native coordinate-window bounds, distributions and descriptive leave-one-animal-out sensitivity.'}
+        if name in roles:return roles[name]
+        match=re.fullmatch(r'([a-z0-9]+)_(hk1|pfkp)_100(?:_bins\.csv\.gz|\.npz)',name)
+        if match:
+            marker,arm=match.groups();label={'chat':'ChAT','gfap':'GFAP','ptdp43':'pTDP43'}.get(marker,marker)
+            if name.endswith('.npz'):
+                return 'Compressed 100-unit '+label+'-associated PLA count grid for TDP43–'+arm.upper()+': Homecage/Running section means and defined-section N, signed comparison values/status, display eligibility and exact grid edges. This is a saved selected-marker example, not the complete interactive atlas.'
+            return 'Complete 100-unit '+label+'-associated PLA bin table for TDP43–'+arm.upper()+': bin bounds, both equally weighted three-section condition means, Running minus Homecage and defined-section N. Exact values remain available independently of figure display caps.'
+        if re.fullmatch(r'multimarker_atlas_(hk1|pfkp)\.(png|svg)',name):
+            arm=name.split('_')[-1].split('.')[0].upper()
+            return 'Saved TDP43–'+arm+' atlas showing ChAT, GFAP and pTDP43-associated PLA counts as Homecage mean, Running mean and signed difference on 100-unit bins. Shared linear display caps and saturated-bin counts are disclosed; the footprint is detected-object context. PNG is 8,000 pixels wide at 600 DPI; this Matplotlib SVG retains rasterized heatmap/footprint layers with scalable labels and lines.'
     if rel.startswith('outputs/calculation_functions/'):
         if name=='report.json':return 'Definitions, settings, per-arm/resolution comparison summaries, figure manifest and validation for this metric run.'
         if name=='summary.csv':return 'One row per measurement × comparison × arm × global grid; documents defined/missing counts, ranges and metric N.'
@@ -309,7 +386,7 @@ def check_links(root,repository=None):
     return checked,errors
 
 
-def build(root=ROOT,repository=None,check=False):
+def build(root=ROOT,repository=None,check=False,link_fallback=None):
     root=Path(root).resolve();repository=Path(repository).resolve() if repository else root
     out=root/APPENDIX;out.mkdir(parents=True,exist_ok=True)
     (out/'diagrams').mkdir(exist_ok=True)
@@ -325,7 +402,7 @@ def build(root=ROOT,repository=None,check=False):
         data={'schema_version':'repository-appendix-file-inventory-v1','scope':'Git-tracked and deliberately selected publishable project files, plus this appendix. Excludes Git internal database, ignored raw inputs, environments and temporary/unselected runs.','count':len(records),'files':records}
         (out/'file_inventory.json').write_text(json.dumps(data,indent=2,ensure_ascii=False)+'\n')
         (out/'file_catalog.md').write_text(render_catalog(records))
-    checked,errors=check_links(root,repository)
+    checked,errors=check_links(root,Path(link_fallback).resolve() if link_fallback else repository)
     manifest=out/'diagrams/diagram_manifest.json'
     if manifest.is_file():
         for item in json.loads(manifest.read_text()).get('diagrams',[]):
@@ -338,5 +415,7 @@ def build(root=ROOT,repository=None,check=False):
 
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--repository',type=Path);parser.add_argument('--check',action='store_true');args=parser.parse_args()
-    print(json.dumps(build(repository=args.repository,check=args.check),indent=2))
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--repository',type=Path);parser.add_argument('--check',action='store_true')
+    parser.add_argument('--link-fallback',type=Path,help='Read-only original workspace for links omitted from a copied workspace; does not change the selected-file list')
+    args=parser.parse_args()
+    print(json.dumps(build(repository=args.repository,check=args.check,link_fallback=args.link_fallback),indent=2))

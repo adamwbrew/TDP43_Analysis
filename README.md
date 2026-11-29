@@ -1,18 +1,30 @@
 # COMET spatial PLA Explorer
 
-Explore **19 spatial measurements** using **Running − Homecage**, **percent change**, or **log2 fold change**, alongside the saved **2D alignment** and **observed-section support**. TDP43–HK1 and TDP43–PFKP stay separate. The default remains PLA count and Running − Homecage.
+Explore **15 numerical marker panels** and a **32-measurement catalog** using **Running − Homecage**, **percent change**, or **log2 fold change**. The new **Multi-marker atlas** is a fourth tab alongside the preserved condition differences, **2D alignment** and **observed-section support**. TDP43–HK1 and TDP43–PFKP stay separate. The original default remains PLA count and Running − Homecage.
 
-The offline app contains saved measurements and object detail. The scientific notebook, selected caches, numerical tables and **600-DPI PNG/SVG figures** support rerunning and review. **Viewing needs no Python, installation, raw CSVs or internet connection.**
+The offline app contains saved measurements and object detail. The scientific notebook, selected caches, numerical tables and **600-DPI PNG/SVG figures** support rerunning and review. **Opening the extracted `index.html` needs no Python, installation, raw CSVs or internet connection.** The repository distributes that complete app as **`outputs/app/COMET_Explorer.zip`**; extraction restores the same self-contained HTML, including the multi-marker data and current interface.
 
 ## Open the app — no installation
 
-1. On this repository’s GitHub page, choose **Code → Download ZIP**. Unzip the download. You can also use an ordinary `git clone`.
-2. Open the unzipped folder, then **`outputs` → `app` → `index.html`** in Chrome, Edge, Firefox or Safari.
-3. Wait for **“All 2D views loaded · ready to inspect.”** Open any of the three tabs. No zoom adjustment is needed to initialize the plots.
+**Already working in the local project?** Open the existing `outputs/app/index.html` directly, or double-click the Mac launcher. Extraction is needed only when that local HTML is missing or when you deliberately refresh it after a Git update.
 
-GitHub’s file preview does not run the app. Download and open the HTML locally. Keep it as an `.html` file. This is a large file because it includes the plots, saved measurements and full object-detail cache; allow the initial load to finish.
+1. Download the repository with **Code → Download ZIP** and extract that outer ZIP, or use `git clone`.
+2. Open **`outputs` → `app` → `COMET_Explorer.zip`** and extract it. Open the resulting **`index.html`** in a current Chrome, Edge, Firefox or Safari. If extracting manually, place `index.html` beside the app ZIP; opening the extracted HTML directly also works.
+3. Wait for **“All 2D views loaded · ready to inspect.”** The atlas has its own loading/ready message while its measured-data bundle is decoded and its maps initialize. Open any of the four tabs; no zoom adjustment is needed to initialize the plots.
 
-**Mac shortcut:** double-click **[Launch_COMET_Explorer.command](Launch_COMET_Explorer.command)** in the downloaded folder. If macOS asks which application opens the command, use Terminal; opening `outputs/app/index.html` directly is always an alternative.
+**Mac shortcut:** double-click **[Launch_COMET_Explorer.command](Launch_COMET_Explorer.command)** in the extracted project. It verifies and extracts the app when needed, then opens the full HTML directly; Python is unnecessary for this default route. If macOS asks which application opens the command, use Terminal. Manual extraction and opening the HTML remain alternatives.
+
+Use the **Light/Dark switch** in the upper right; your preference is remembered in this browser. The main measurement controls stay visible. Open **Display options**, **Export figures**, or **Methods, saved figures and data** when needed. Details remain in tables below each map. Scientific colour scales keep the same meaning in both themes.
+
+GitHub’s file preview does not run the app. The app ZIP is about **75 MiB**; its expanded HTML is about **161 MiB** because it includes saved plots and the compressed multi-marker measurements. Extraction changes packaging, not detail or calculations. Allow the initial load to finish. The browser decompresses the data locally; it does not send the measurements to a service.
+
+**Updating an existing checkout:** after `git pull`, refresh an older extracted app with:
+
+```bash
+python3 scripts/build_app_bundle.py --refresh
+```
+
+This verifies the downloaded archive, backs up the existing expanded HTML and restores the new copy. It uses only Python’s standard library. On Mac, `./Launch_COMET_Explorer.command --refresh-app` provides the built-in-tools route. You can instead extract the new app ZIP manually and replace your previous extracted `index.html`. Ordinary launches preserve an existing local HTML.
 
 **Optional local server**, using Python already installed on your computer:
 
@@ -20,21 +32,32 @@ GitHub’s file preview does not run the app. Download and open the HTML locally
 python3 scripts/serve_app.py
 ```
 
-This opens **http://127.0.0.1:8050/** automatically. Keep the terminal open; press **Ctrl+C** to stop it. Only the saved app folder is served, on your computer. If that port is occupied, use `python3 scripts/serve_app.py --port 8051`. No analysis dependencies or raw data are needed.
+The server verifies and extracts the bundled app if `index.html` is missing, then opens **http://127.0.0.1:8050/** automatically. Keep the terminal open; press **Ctrl+C** to stop it. Only the saved app folder is served, on your computer. If that port is occupied, use `python3 scripts/serve_app.py --port 8051`. No analysis dependencies or raw data are needed.
+
+For an **optional locally built smaller HTML edition**, keep `outputs/app/index-local.html` and `outputs/app/multimarker_data.json.gz` together, start the same server, then open **http://127.0.0.1:8050/index-local.html**. These two files are generated by the app builder rather than required Git-download files. This edition loads the gzip sidecar from that local server instead of embedding it in HTML. It does not reduce the underlying measurements or calculated detail. Opening `index-local.html` directly as a file cannot load its sidecar; use `index.html` for a self-contained file.
 
 For a detailed explanation of every file, all calculations and the raw-data-to-visuals workflow, read the [repository appendix](docs/appendix/README.md). It includes worked examples, flow diagrams, a source-code guide and a complete file catalog.
 
 ## What to look at
 
-- **Exploratory differences:** select a measurement and comparison, then view the comparison or either condition mean. Area cutoff and marker controls apply to the measurements that use them. The finest calculated grid is the default. Shared linear color controls reveal smaller contrasts; saturated bins are counted, exact values remain available, and **Restore full range** shows the complete numerical range.
+- **Exploratory differences:** select a measurement and comparison, then view the comparison or either condition mean. The bin-size selector is beside these measurement controls and applies only to this tab, including its detailed window. **Auto** is the default: it uses the finest available detail for the view. Choose a fixed **100, 250, 500 or 1,000** export-unit grid for comparisons at a constant bin size. Area cutoff and marker controls apply to the measurements that use them. Shared linear color controls reveal smaller contrasts; saturated bins are counted, exact values remain available, and **Restore full range** shows the complete numerical range.
 - **Alignment review:** inspect the unchanged saved 2D placement, individual sections and all **310,024 PLA midpoint positions**. Visibility, zoom and point controls change the display, not the alignment or measurements.
 - **Observed support:** inspect the number of sections containing exported objects in each bin. Click a bin to see all six section contributions and its condition means. This diagnostic does not change the denominator.
+- **Multi-marker atlas:** choose up to four markers, one measurement and a PLA arm. Each marker has Homecage, Running and comparison maps with synchronized zoom. Inspect a coordinate window, six individual animal sections, numerators/denominators and descriptive sensitivity. The separate combination controls select up to four known marker flags on uniquely linked PLA. Download fixed **8K PNG/SVG**, bin tables or section-window tables. [The atlas guide](docs/multimarker_explorer.md) explains the controls and calculations.
+
+The atlas's **32-measurement catalog** contains the original 19, six overlap measurements, four independent partner-object measurements, two combination measurements and an explicit associated-PLA percentage. Marker-independent PLA measurements are the same population across marker panels. The legacy associated-PLA fraction remains **0–1**; the added percentage is **0–100**. The [multi-marker registry](metadata/multimarker_calculations.json) is the authority for labels, units, formulas and missing-value rules.
+
+The numerical panels are **ChAT, DAPI, GAD1, GAD65/67, GFAP, Iba1, MAP2, NDUFS1, NeuN, PV, SDHA, cFos, pTDP43, VGLUT2 and VGLUT3**. Their 182 exports include repeated PLA and two overlapping export candidates. The primary selection uses 180 completed panel-section exports, anchored to the same twelve physical sections. These measurements do not add animals. Sixteen ambiguous PLA matches are retained in their own single-marker summaries and excluded from joint-marker linkage; unknown flags are not negatives.
+
+Automatic PLA maps can use exact local **100/50/25/10/5/2/1-unit** bins as the inspected area narrows. Partner-marker detections are retained as sufficient summaries on the **100-unit grid**; partner windows expand to complete cells, with a notice. The app does not fabricate smaller partner bins or full partner-object positions. Means and distributions describe exported detections, not identified cells. Source TIFF pixels were unavailable for preview; the acquisition catalog distinguishes documented image channels from supplied numerical panels.
 
 The **Detected-object footprint** outline keeps spatial context visible when a selected statistic or ratio is undefined. It comes from the fixed 100-unit observed PLA/ChAT domain, including its gaps; it is not a tissue boundary. The outline does not fill missing measurements or alter which bins are eligible.
 
-For closer inspection, choose **Open fine detail**. Its default **25-unit bins** are recalculated from the original full-precision points; **Spatial detail: calculated bin width** offers 100, 50, 25 or 10 units. This is exact local rebinning, with no spatial interpolation. The original whole-field grids remain unchanged. Smaller bins are sparser and do not add biological replication. The app can select coarser detail bins with an explicit notice to stay within its local grid limit; reduce the window if it is still too large.
+**Zoom directly into a map for measured detail.** With **Auto** selected in Exploratory differences, progressively smaller bins are recalculated down to **1 exported-coordinate unit** as the view narrows. A fixed choice retains that bin size during zoom. The **Multi-marker atlas always selects its finest usable calculated detail automatically**, based on the selected coordinate window or zoomed viewport and the grid-size limit. Alignment review and observed support use their own finest saved **100-unit** grid and complete cached PLA-position detail; changing the Differences selector does not change those tabs. The status line reports actual bin width and object detail. These are measured-data views, not original microscope pixels or segmentation contours. Hover over a bin or detection to update its table; click to hold the selection while reading, then choose **Resume hover**. No large tooltip covers the image. Calculated cells use sharp SVG geometry at detail scales. See the [zoom guide](docs/zoom_detail.md).
 
-**Download a heatmap:** choose **Whole aligned field**, **Current map zoom** or **Fine detailed window**, then use the arm's **PNG** or **SVG** button. PNGs are fixed at **8,000 pixels wide**, preserving aspect ratio; SVGs use scalable vector geometry. To export finer calculated bins, use **Fine detailed window** after choosing their width above. The saved 600-DPI figure library remains available separately.
+**Inspect a window** opens a separate inspection window that follows the same Differences bin-size selector. **Auto** calculates the finest usable local grid. A fixed choice crops its saved grid: boundary tiles retain their whole-bin statistics, while exact dots show only positions inside the selected window. Saved whole-field grids remain unchanged. Smaller bins are sparser and do not add biological replication. Independent partner-marker maps retain their measured 100-unit summaries.
+
+**Download a heatmap:** choose **Whole aligned field**, **Current map zoom** or **Fine detailed window**, then use the arm's **PNG** or **SVG** button. PNGs are fixed at **8,000 pixels wide**, preserving aspect ratio; SVGs use scalable vector geometry. Exports follow the actual grid reported for the chosen view. Use **Auto** and zoom or narrow the detailed window for finer calculated bins. The saved 600-DPI figure library remains available separately.
 
 Download figures and bin tables from the app. The [results guide](docs/results_guide.md) explains how to read each view; the [main notebook](TDP43_COMET_analysis.ipynb) contains saved figures, checks, methods and scientific interpretation. Large notebooks may not preview on GitHub; download and open in VS Code or Jupyter to read the saved outputs. Rerunning is unnecessary for viewing.
 
@@ -51,11 +74,11 @@ Difference = Running mean − Homecage mean
 
 The **17 November calculation-functions instructions (p. 1)** define the first 13 size, area, intensity and marker-associated measurements. Six additions on **19 November** bring the total to 19: section PLA share, marker-associated PLA area fraction, median PLA intensity, PLA area interquartile range, PLA area coefficient of variation and mean PLA nearest-neighbor distance. Calculate each measurement within each section-bin, average defined section values equally by condition, then compare the two condition means. Counts and summed areas keep empty bins as zero. Object means, medians, percentiles and within-bin fractions are missing when their required objects are absent, so their defined-section N can be below three and is reported. A condition mean of section medians is not a pooled-object median.
 
-The three comparisons are `R − H`, `100 × (R − H) / H`, and `log2(R / H)`. **`absolute_difference` is signed Running − Homecage**, not the absolute value of a difference. Undefined ratios stay missing; no pseudocount is added. Only **ChAT** is currently selectable for marker-associated PLA, using the association flag on each PLA row. The configurable area cutoff defaults to **0.1 in the exported area units**; the CSV labels these µm², but calibration has not been independently verified. See [all 19 definitions and missing-value rules](docs/calculation_functions.md).
+The three comparisons are `R − H`, `100 × (R − H) / H`, and `log2(R / H)`. **`absolute_difference` is signed Running − Homecage**, not the absolute value of a difference. Undefined ratios stay missing; no pseudocount is added. The **preserved condition-difference tab uses ChAT** for marker-associated PLA; the **Multi-marker atlas supports all fifteen validated panels**, using each panel's own association flag. The configurable area cutoff defaults to **0.1 in the exported area units**; the CSV labels these µm², but calibration has not been independently verified. See [the preserved 19 definitions](docs/calculation_functions.md) and [the multi-marker calculations](docs/appendix/multimarker_extension.md#calculations-and-denominators).
 
 **Section PLA share** reports a bin's percent of the total PLA count in that same physical section, so empty bins contribute zero when the section total is positive. **Nearest-neighbor distance** finds the closest other PLA detection across the full same-section point set, then averages those distances within each bin. It uses unverified export-coordinate units and is sensitive to detection density and missing neighbors at field boundaries; it is not cell spacing or proof of colocalization. The six additions retain the same three animals per condition and do not add biological replication.
 
-There are **three animals per condition**, six animals total, with a different HK1 and PFKP section per animal. The same animals appear in both arms. The twelve completed exports contain **3,010,776 objects: 310,024 PLA and 2,700,752 ChAT**. Interrupted job 4978 is audit-only and superseded by 5403; the earlier eight exports are not added as new samples.
+There are **three animals per condition**, six animals total, with a different HK1 and PFKP section per animal. The same animals appear in both arms. The preserved twelve completed ChAT exports contain **3,010,776 objects: 310,024 PLA and 2,700,752 ChAT**. Interrupted job 4978 is audit-only and superseded by 5403; the earlier eight exports are not added as new samples. The expanded primary selection has **45,863,675 exported rows across 180 panel-section exports**, including the same PLA population repeated against different markers. VGLUT2 job4991 is an exact PLA subset of job5404 and remains audit-only; the reason for that rerun is not inferred.
 
 Positions are bounding-box midpoint proxies using the unchanged prior transforms. These are reconstructed object maps, not fluorescence images or serial 3D anatomy. The default raw-count maps are unsmoothed, uninterpolated and unnormalized; no statistical significance or causal effect is claimed. Physical-distance labels and scale bars are omitted as requested. See the [exact scientist clarifications](docs/scientist_clarifications_2026-11-14.md), [methods](docs/exploratory_methods.md), [workflow](docs/workflow.md) and [derived-data dictionary](docs/derived_data_dictionary.md).
 
@@ -81,7 +104,7 @@ python scripts/execute_notebook.py TDP43_COMET_analysis.ipynb
 
 This executes every current notebook cell, checks the calculation rules, writes immutable result runs, exports the figures, and rebuilds the app. The report reuses validated saved per-section counts and the selected PLA attribute cache by default. Allow several minutes for high-resolution exports. Reload the HTML after it finishes. The executor saves the notebook only after successful execution.
 
-The old count cache alone cannot recover area, intensity or association measurements. Keep the selected run under **`outputs/measurement_features/`** as well as **`outputs/exploratory_multiresolution/`** for a complete cached rerun. If the attribute cache is unavailable, original CSVs are needed once to extract it; opening an already-built app still needs neither cache nor raw data.
+The current selected derived caches are included for cache-based reruns; raw exports are not. The old count cache alone cannot recover area, intensity or association measurements. Keep the selected run under **`outputs/measurement_features/`** as well as **`outputs/exploratory_multiresolution/`** for the original report. The extended report also uses the selected **`outputs/multimarker/`** cache and saved **`outputs/multimarker_report/`** results. If an extraction cache is unavailable, its authorized CSVs are needed once to rebuild it; opening an already-built self-contained app still needs neither cache nor raw data.
 
 Older complete attribute caches are extended automatically with exact same-section nearest-neighbor distances when rebuilding the report or app. This writes a new cache run linked to the predecessor hash, using saved coordinates; it does not require rereading the CSVs or change the original cache.
 
@@ -90,6 +113,14 @@ To rebuild only the app presentation from the selected saved results:
 ```bash
 python scripts/build_comet_core_explorer.py
 ```
+
+After rebuilding the app, refresh the compressed Git/download copy:
+
+```bash
+python scripts/build_app_bundle.py
+```
+
+This packages the completed `index.html` and records its verification information; it does not run the analysis or collect raw input folders. See the [distribution workflow](docs/appendix/diagrams/distribution_flow.svg).
 
 Standalone calculation/export steps are:
 
@@ -109,6 +140,23 @@ python scripts/build_comet_core_explorer.py
 
 This preserves the previous alignment, grid and coverage diagnostics. The selected numerical run is recorded in `outputs/calculation_functions/latest_run.json`; the app's controls explore the same measurements without changing source-object positions.
 
+**Rebuild the multi-marker report and app from the selected intake cache:**
+
+```bash
+python scripts/build_multimarker_report.py
+python scripts/build_comet_core_explorer.py
+```
+
+**Re-extract the new numerical exports** only when input extraction needs to be repeated:
+
+```bash
+python scripts/build_multimarker_data.py --data-dir "/path/to/drive_import_2026-11-29/Data"
+python scripts/build_multimarker_report.py
+python scripts/build_comet_core_explorer.py
+```
+
+The data builder verifies the download checksums, canonical ChAT sources, actual source-image/region contents and exact PLA measurements. It streams partner detections into sparse 100-unit summaries and writes a new immutable compressed dataset, registry, availability matrix and validation. It preserves the legacy caches and frozen transforms. [The appendix extension](docs/appendix/multimarker_extension.md) explains the files and calculation flow.
+
 To run the software checks:
 
 ```bash
@@ -119,7 +167,7 @@ Some browser-rendering logic tests also require **Node.js**; those tests report 
 
 ## Recount the original CSVs
 
-Raw CSVs, microscopy files and the instruction PDF are **not included in Git**. Obtain the authorized original inputs separately. Preserve their exact filenames. Place the expanded exports in `entire Chat dataset/` under the repository, or supply their folder explicitly:
+Raw CSVs, microscopy files and the instruction PDFs are **not included in Git**. Keep new source exports and download archives under the ignored `data/` folder; the established `Initial Data/` and `entire Chat dataset/` folders are also ignored. **The public app, notebooks and selected results intentionally include derived measurements, object coordinates, metadata, tables and figures.** Ignoring raw inputs does not make those saved results data-free. Obtain the authorized original inputs separately. Preserve their exact filenames. Place the expanded exports in `entire Chat dataset/` under the repository, or supply their folder explicitly:
 
 ```bash
 python scripts/configure_local_inputs.py --data-dir "/path/to/entire Chat dataset"
@@ -143,13 +191,19 @@ Feature extraction checks every PLA object's identifier, source row, raw-file ha
 
 On PowerShell, set `$env:TDP43_RECOUNT_RAW="1"` before the execution command. Without that environment variable the notebook reuses saved counts. Full recounts check the raw input hashes, conserve counts across four grids and retain object/source provenance.
 
-The original PDF’s strict tissue-mask pipeline remains a **separate historical specification**. Its missing-mask preflight messages do not block the scientist-authorized fixed-three comparison.
+The original PDF’s strict tissue-mask pipeline remains a **separate historical specification**. It is not a selectable app mode. Its missing-mask preflight messages do not block the scientist-authorized fixed-three comparison.
 
 ## Where files live
 
 | Location | Purpose |
 |---|---|
-| [`outputs/app/index.html`](outputs/app/index.html) | Self-contained current offline app; open locally after downloading |
+| [`outputs/app/COMET_Explorer.zip`](outputs/app/COMET_Explorer.zip) | Published complete app archive; extract once, then open its `index.html` offline |
+| [`outputs/app/bundle_manifest.json`](outputs/app/bundle_manifest.json) | Archive/HTML names, byte sizes and SHA-256 values used to verify extraction |
+| `outputs/app/index.html` | Extracted or locally built full app; kept local rather than tracked as a loose Git file |
+| `outputs/app/index-local.html` + `multimarker_data.json.gz` | Optional locally built smaller-HTML edition; use a local server |
+| [`outputs/multimarker/latest_run.json`](outputs/multimarker/latest_run.json) | Selects the verified fifteen-panel intake, source registry, sparse partner grids and joint-linkage evidence |
+| [`outputs/multimarker_report/latest_run.json`](outputs/multimarker_report/latest_run.json) | Selects section/condition summaries, representative high-resolution atlases and numerical validation |
+| [`metadata/multimarker_calculations.json`](metadata/multimarker_calculations.json) | Shared Python/browser registry for the 32 measurements, formulas, units and missing-value rules |
 | [`TDP43_COMET_analysis.ipynb`](TDP43_COMET_analysis.ipynb) | Executed current scientific report |
 | [`outputs/section_means/latest_run.json`](outputs/section_means/latest_run.json) | Selects the included current numerical run, bin CSVs, matrices and 600-DPI figures |
 | [`outputs/calculation_functions/latest_run.json`](outputs/calculation_functions/latest_run.json) | Selects the added measurement/comparison numerical report and representative 600-DPI figures |

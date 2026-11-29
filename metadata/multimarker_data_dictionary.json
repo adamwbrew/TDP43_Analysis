@@ -1,0 +1,53 @@
+{
+  "schema_version": "comet-multimarker-dictionary-v1",
+  "raw_row_unit": "One exported detection of the declared Object Type; not automatically a cell, molecule or biological replicate",
+  "raw_fields": {
+    "Image Location": {"type": "string", "meaning": "Source image path; normalized only for path-separator-independent image identity"},
+    "Analysis Region": {"type": "string", "meaning": "Exported analyzed-region label, mapped to explicit historical section metadata using verified source contents"},
+    "Algorithm Name": {"type": "string", "meaning": "Recorded pairwise colocalization analysis name/version"},
+    "Object Id": {"type": "integer", "meaning": "Identifier within one export; changes across marker panels and is not a cross-panel join key"},
+    "Object Type": {"type": "string", "meaning": "PLA or partner-marker detection class; retain their populations separately"},
+    "Area in PLA and <marker> coloc": {"type": "number", "units": "exported area units", "meaning": "Pairwise overlapping portion of this detection, not its full area or union tissue area", "exact_column_names": "Per-source registry overlap_area_column"},
+    "% Area in PLA and <marker> coloc": {"type": "number", "units": "%", "meaning": "100 times exported overlap area divided by this row's object area; validated within recorded rounding tolerance", "exact_column_names": "Per-source registry overlap_percent_column"},
+    "Area (µm²)": {"type": "number", "units": "µm² as exported; coordinate calibration not independently established", "meaning": "Full measured area of this row's detection"},
+    "Inner Area (µm²)": {"type": "number", "units": "µm² as exported", "meaning": "Exported inner-area measurement; retained in raw sources, not used by the current atlas calculations"},
+    "Outer Area (µm²)": {"type": "number", "units": "µm² as exported", "meaning": "Exported outer-area measurement; retained in raw sources, not used by the current atlas calculations"},
+    "Average Intensity": {"type": "number", "units": "exported intensity units", "meaning": "Mean intensity for the row's Object Type. A PLA row reports PLA intensity, not a partner-channel intensity at that PLA"},
+    "Minimum Diameter (µm)": {"type": "number", "units": "µm as exported", "meaning": "Exported minimum object diameter; included in exact PLA correspondence key"},
+    "Maximum Diameter (µm)": {"type": "number", "units": "µm as exported", "meaning": "Exported maximum object diameter; included in exact PLA correspondence key"},
+    "Median Diameter (µm)": {"type": "number", "units": "µm as exported", "meaning": "Exported median object diameter; included in exact PLA correspondence key"},
+    "PLA - TRITC_E1 present": {"type": "binary flag", "meaning": "PLA signal association on the declared detection; partner-object rows supply the reverse-association numerator"},
+    "<partner marker> present": {"type": "binary flag or unknown", "meaning": "Selected marker association on each PLA row; only 0 or 1 are known values", "exact_column_names": "Per-source registry marker_flag_column"},
+    "XMin": {"type": "number", "units": "export-coordinate units", "meaning": "Native bounding-box minimum X"},
+    "XMax": {"type": "number", "units": "export-coordinate units", "meaning": "Native bounding-box maximum X"},
+    "YMin": {"type": "number", "units": "export-coordinate units", "meaning": "Native bounding-box minimum Y"},
+    "YMax": {"type": "number", "units": "export-coordinate units", "meaning": "Native bounding-box maximum Y"}
+  },
+  "section_metadata": {
+    "section_id": "Verified historical physical-section identity; one section per animal per PLA arm",
+    "animal_id": "Biological experimental unit; three animals per condition, shared between the two arms",
+    "condition": "Homecage or Running, from explicit cohort assignments",
+    "pla_type": "HK1 or PFKP; never pooled as independent replication",
+    "transform.matrix": "Unchanged recorded native-to-aligned affine reflection/translation matrix; no refitting",
+    "canonical_source_sha256": "Hash anchor to the completed ChAT source export"
+  },
+  "cache_fields": {
+    "x, y": "Aligned bounding-box midpoint proxies; one canonical pair per PLA, not measured centroids",
+    "native_x, native_y": "Original midpoint proxies retained alongside aligned positions",
+    "area, intensity": "Canonical PLA measured attributes in source precision",
+    "nearest_neighbor_distance": "Nearest other PLA midpoint in the full same-section population, computed before bin or window selection; uncalibrated export-coordinate units",
+    "linked_eligible": "True only for a nine-field key unique within that physical section; excludes all rows participating in collisions",
+    "markers[id].flag": "Canonical-indexed partner association, null where identity or flag is unknown",
+    "markers[id].overlap_area, overlap_percent": "Canonical-indexed pairwise overlap measurements, distinct from whole object area",
+    "markers[id].unlinked": "The panel's own collision rows, retained for independent single-marker statistics without assigning joint identity",
+    "partners[id].indices": "Occupied flat cell indices on the recorded global 100-unit grid",
+    "partners[id].count, associated_count": "Independent partner detections and their PLA-positive count in each occupied cell",
+    "partners[id].area_sum, intensity_sum": "Sums of valid partner-object measurements in each occupied cell",
+    "partners[id].bad_area, bad_intensity, bad_flag": "Counts of invalid required values; invalidate dependent statistics rather than silently dropping objects",
+    "display_domain": "Historical per-arm PLA/ChAT observed union, not verified tissue coverage. Shifted display cells retain any positive-area overlap with this domain",
+    "registry": "All 182 source records with hashes, headers, jobs, sample mapping, transforms, selection and repeat evidence"
+  },
+  "missingness": "Null means undefined or unknown, never an automatic marker-negative or biological zero. Counts and sums have assumed empty-bin zeros; object-dependent statistics require their denominators",
+  "normalization": "Metric-specific explicit denominators only; no tissue-area correction or hidden intensity normalization",
+  "calculation_authority": "metadata/multimarker_calculations.json"
+}

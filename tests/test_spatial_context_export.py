@@ -128,6 +128,43 @@ class VectorExportTests(unittest.TestCase):
         a=visible.find(".//"+SVG+"g[@id='calculated-tiles']");b=hidden.find(".//"+SVG+"g[@id='calculated-tiles']")
         self.assertEqual([r.attrib for r in a],[r.attrib for r in b])
 
+    def test_deep_object_layers_are_exact_vector_geometry_with_source_metadata(self):
+        options=self.options()
+        options['viewport']={'xmin':0,'xmax':3,'ymin':0,'ymax':5}
+        options['objectPoints']=[{'x':1.25,'y':2.75,'color':'#2166ac','section_id':'21F_Hk1','object_id':7,
+            'metadata':{'native_x':120.5,'source_row':33,'note':'literal <script>'}},
+            {'x':5,'y':1,'object_id':8}]
+        options['objectBoxes']=[{'xmin':1,'xmax':1.5,'ymin':2.5,'ymax':3,'section_id':'21F_Hk1','object_id':7}]
+        before=copy.deepcopy(options);result,svg=self.export(options)
+        circles=svg.findall(".//"+SVG+"g[@id='exact-pla-midpoint-objects']/"+SVG+'circle')
+        self.assertEqual(len(circles),1);self.assertEqual(circles[0].attrib['data-object-id'],'7')
+        self.assertAlmostEqual(float(circles[0].attrib['cx']),70+1.25*570)
+        self.assertAlmostEqual(float(circles[0].attrib['cy']),210+2.75*570)
+        self.assertIn('literal <script>',circles[0].find(SVG+'title').text)
+        boxes=svg.findall(".//"+SVG+"g[@id='exported-object-bounding-boxes']/"+SVG+'rect')
+        self.assertEqual(len(boxes),1);self.assertAlmostEqual(float(boxes[0].attrib['width']),.5*570)
+        self.assertEqual(svg.findall('.//'+SVG+'image'),[]);self.assertEqual(svg.findall('.//'+SVG+'script'),[])
+        metadata=json.loads(svg.find(SVG+'metadata').text)
+        self.assertTrue(metadata['point_glyphs_are_symbolic']);self.assertFalse(metadata['boxes_are_segmentation_contours'])
+        self.assertTrue(result['unchanged']);self.assertEqual(before,options)
+
+    def test_invalid_object_geometry_is_rejected_rather_than_fabricated(self):
+        options=self.options();options['objectBoxes']=[{'xmin':4,'xmax':1,'ymin':0,'ymax':1}]
+        with self.assertRaises(subprocess.CalledProcessError):self.export(options)
+        options=self.options();options['objectPoints']=[{'x':None,'y':1}]
+        with self.assertRaises(subprocess.CalledProcessError):self.export(options)
+
+    def test_open_context_glyphs_keep_calculated_colors_visible_in_export(self):
+        options=self.options();options.update(objectPointStyle='open',pointOpacity=.65,
+            objectPoints=[{'x':1.25,'y':2.75,'color':'#2166ac','object_id':7}])
+        _,svg=self.export(options)
+        point=svg.find(".//"+SVG+"g[@id='exact-pla-midpoint-objects']/"+SVG+'circle')
+        self.assertEqual(point.attrib['fill'],'none')
+        self.assertEqual(point.attrib['stroke'],'#2166ac')
+        self.assertEqual(point.attrib['stroke-opacity'],'0.65')
+        self.assertEqual(point.attrib['data-object-id'],'7')
+        self.assertTrue(len(svg.find(".//"+SVG+"g[@id='calculated-tiles']")))
+
     def test_color_clamps_only_display_endpoints_and_rejects_invalid_limits(self):
         program="const E=require("+json.dumps(str(ROOT/'scripts/comet_vector_export.js'))+");console.log(JSON.stringify([-9,0,9].map(v=>E.color(v,-1,1,[[0,'#000000'],[1,'#ffffff']]))));"
         result=subprocess.run([shutil.which('node'),'-e',program],capture_output=True,text=True,check=True,timeout=10)

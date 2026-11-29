@@ -42,7 +42,7 @@ The three visual families are:
 
 **Scope:** bounding-box midpoints approximate object positions. Observed support does not establish full-bin tissue coverage. These are the explicitly authorized exploratory results; the PDF's strict tissue-mask analysis remains pending.
 
-Open `outputs/app/index.html` for the connected offline explorer. It opens with the calculated maps. Use its analysis-mode selector to inspect the separate pending strict-PDF view. A minimum observed-section filter hides low-support difference bins without changing their saved means or common color scale.'''),
+Open `outputs/app/index.html` for the connected offline explorer. It opens with the calculated maps. The current app opens directly in the scientist-authorized exploratory analysis. A minimum observed-section filter hides low-support difference bins without changing their saved means or common color scale.'''),
     code('''from pathlib import Path
 import hashlib, json, os, sys
 ROOT = Path.cwd()

@@ -8,6 +8,7 @@ import tempfile
 import unittest
 from unittest.mock import Mock, patch
 
+from scripts.build_app_bundle import build_bundle
 from scripts.serve_app import AppRequestHandler, app_directory, main
 
 
@@ -22,6 +23,28 @@ class AppLauncherTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as root:
             directory = self.saved_app(root)
             self.assertEqual(app_directory(root), directory.resolve())
+
+    def test_git_checkout_bundle_is_expanded_without_analysis_inputs(self):
+        with tempfile.TemporaryDirectory() as root:
+            directory = self.saved_app(root)
+            original = (directory / 'index.html').read_bytes()
+            build_bundle(root)
+            (directory / 'index.html').unlink()
+            self.assertEqual(app_directory(root), directory.resolve())
+            self.assertEqual((directory / 'index.html').read_bytes(), original)
+
+    def test_invalid_bundle_stops_before_server_starts(self):
+        with tempfile.TemporaryDirectory() as root:
+            directory = self.saved_app(root)
+            build_bundle(root)
+            (directory / 'index.html').unlink()
+            (directory / 'COMET_Explorer.zip').write_bytes(b'changed archive')
+            output = StringIO()
+            with patch('scripts.serve_app.ThreadingHTTPServer') as server, redirect_stderr(output):
+                self.assertEqual(main(['--no-browser'], project_root=root), 1)
+            self.assertIn('archive hash or size', output.getvalue())
+            server.assert_not_called()
+            self.assertFalse((directory / 'index.html').exists())
 
     def test_missing_saved_app_explains_how_to_get_it_without_starting_server(self):
         with tempfile.TemporaryDirectory() as root, patch("scripts.serve_app.ThreadingHTTPServer") as server:
