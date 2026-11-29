@@ -1,0 +1,81 @@
+{
+  "schema_version": "comet-publication-validation-v2",
+  "recorded_utc": "2026-11-29T23:53:19.175179+00:00",
+  "scope": "Clean isolated checkout; current code/docs and selected derived results, no raw inputs",
+  "software": {
+    "command": "python -m unittest discover -s tests",
+    "tests_passed": 253,
+    "tests_skipped": 0,
+    "log_sha256": "a4107ded50297e66f313c9aa3d753d4f67ef99cb05c07252611afd8a91aa9986",
+    "runtime_seconds": 13.988,
+    "expected_blocked_messages": "Synthetic strict preflight fixtures exercise expected failures; all unittest assertions passed."
+  },
+  "raw_input_protection": {
+    "source_files_checked": 216,
+    "raw_csv_files": 203,
+    "all_216_ignored": true,
+    "raw_files_in_publication_index": 0,
+    "history_rewritten": false,
+    "original_files_moved_or_deleted": false
+  },
+  "packaging": {
+    "schema_version": "comet-offline-app-bundle-v1",
+    "archive": "COMET_Explorer.zip",
+    "archive_sha256": "a44a6b302385dbbb1a66d448d4ab9baac85f0a634a78aab64ad1a19360a3a06e",
+    "archive_bytes": 79034340,
+    "html": "index.html",
+    "html_sha256": "83a041ba431c0f15138eaf6633e0b89dd91eab5287fd63b181fc0a6b9d30c78b",
+    "html_bytes": 169340945,
+    "entries": [
+      "index.html"
+    ],
+    "raw_source_files_included": false
+  },
+  "browser": {
+    "started": "2026-11-29T23:52:14.036Z",
+    "source": "Verified ZIP extracted in clean publication checkout; no raw input directories",
+    "errors": [],
+    "tabs": [
+      {
+        "label": "Exploratory differences",
+        "visible": true,
+        "visiblePlots": 4,
+        "emptyPlots": []
+      },
+      {
+        "label": "Alignment review",
+        "visible": true,
+        "visiblePlots": 2,
+        "emptyPlots": []
+      },
+      {
+        "label": "Observed support",
+        "visible": true,
+        "visiblePlots": 10,
+        "emptyPlots": []
+      },
+      {
+        "label": "Multi-marker atlas",
+        "visible": true,
+        "visiblePlots": 10,
+        "emptyPlots": []
+      }
+    ],
+    "readiness": "All 2D views loaded \u00b7 ready to inspect",
+    "darkSwitch": "true",
+    "persistedDark": "true",
+    "viewportOverflow": false,
+    "status": "passed",
+    "finished": "2026-11-29T23:52:44.306Z"
+  },
+  "notebook": {
+    "code_cells": 11,
+    "executed_code_cells": 11,
+    "saved_png_outputs": 14,
+    "numerical_outputs_retained": true,
+    "rerun_this_publication_update": false
+  },
+  "scientific_results_changed_by_packaging_or_documentation": false,
+  "public_derived_measurements_intentionally_included": true,
+  "repository_visibility_changed": false
+}

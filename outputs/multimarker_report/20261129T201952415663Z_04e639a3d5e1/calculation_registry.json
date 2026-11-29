@@ -1,0 +1,355 @@
+{
+  "schema_version": "comet-multimarker-calculations-v1",
+  "measurements": [
+    {
+      "id": "pla_count",
+      "label": "PLA count",
+      "units": "PLA count / bin",
+      "needsMarker": false,
+      "needsCutoff": false,
+      "empty_bin_rule": "assumed_zero",
+      "formula": "n",
+      "population": "PLA"
+    },
+    {
+      "id": "large_pla_count",
+      "label": "Large PLA count",
+      "units": "PLA count / bin",
+      "needsCutoff": true,
+      "needsMarker": false,
+      "empty_bin_rule": "assumed_zero",
+      "formula": "count(A_i ≥ cutoff)",
+      "population": "PLA"
+    },
+    {
+      "id": "small_pla_count",
+      "label": "Small PLA count",
+      "units": "PLA count / bin",
+      "needsCutoff": true,
+      "needsMarker": false,
+      "empty_bin_rule": "assumed_zero",
+      "formula": "count(A_i < cutoff)",
+      "population": "PLA"
+    },
+    {
+      "id": "large_pla_fraction",
+      "label": "Large PLA fraction",
+      "units": "fraction",
+      "needsCutoff": true,
+      "needsMarker": false,
+      "empty_bin_rule": "undefined",
+      "formula": "count(A_i ≥ cutoff) / n",
+      "population": "PLA"
+    },
+    {
+      "id": "mean_pla_area",
+      "label": "Mean PLA area",
+      "units": "µm² (exported)",
+      "needsMarker": false,
+      "needsCutoff": false,
+      "empty_bin_rule": "undefined",
+      "formula": "sum(A_i) / n",
+      "population": "PLA"
+    },
+    {
+      "id": "median_pla_area",
+      "label": "Median PLA area",
+      "units": "µm² (exported)",
+      "needsMarker": false,
+      "needsCutoff": false,
+      "empty_bin_rule": "undefined",
+      "formula": "median(A_i)",
+      "population": "PLA"
+    },
+    {
+      "id": "p90_pla_area",
+      "label": "90th-percentile PLA area",
+      "units": "µm² (exported)",
+      "needsMarker": false,
+      "needsCutoff": false,
+      "empty_bin_rule": "undefined",
+      "formula": "90th percentile(A_i)",
+      "population": "PLA"
+    },
+    {
+      "id": "total_pla_area",
+      "label": "Total PLA area",
+      "units": "µm² (exported)",
+      "needsMarker": false,
+      "needsCutoff": false,
+      "empty_bin_rule": "assumed_zero",
+      "formula": "sum(A_i)",
+      "population": "PLA"
+    },
+    {
+      "id": "mean_pla_intensity",
+      "label": "Mean PLA intensity",
+      "units": "exported intensity units",
+      "needsMarker": false,
+      "needsCutoff": false,
+      "empty_bin_rule": "undefined",
+      "formula": "mean(PLA intensity)",
+      "population": "PLA"
+    },
+    {
+      "id": "marker_associated_pla_count",
+      "label": "Marker-associated PLA count",
+      "units": "PLA count / bin",
+      "needsMarker": true,
+      "needsCutoff": false,
+      "empty_bin_rule": "assumed_zero",
+      "formula": "k_m",
+      "population": "PLA"
+    },
+    {
+      "id": "marker_associated_pla_fraction",
+      "label": "Marker-associated PLA fraction",
+      "units": "fraction",
+      "needsMarker": true,
+      "needsCutoff": false,
+      "empty_bin_rule": "undefined",
+      "formula": "k_m / n",
+      "population": "PLA"
+    },
+    {
+      "id": "marker_associated_large_pla_count",
+      "label": "Marker-associated large PLA count",
+      "units": "PLA count / bin",
+      "needsMarker": true,
+      "needsCutoff": true,
+      "empty_bin_rule": "assumed_zero",
+      "formula": "count(marker-positive and A_i ≥ cutoff)",
+      "population": "PLA"
+    },
+    {
+      "id": "marker_associated_pla_mean_area",
+      "label": "Marker-associated PLA mean area",
+      "units": "µm² (exported)",
+      "needsMarker": true,
+      "needsCutoff": false,
+      "empty_bin_rule": "undefined",
+      "formula": "sum(marker-positive A_i) / k_m",
+      "population": "PLA"
+    },
+    {
+      "id": "section_pla_share",
+      "label": "Section PLA share",
+      "units": "% of section PLA",
+      "difference_units": "percentage points",
+      "needsMarker": false,
+      "needsCutoff": false,
+      "empty_bin_rule": "assumed_zero",
+      "formula": "100 × n / same-section total PLA",
+      "population": "PLA"
+    },
+    {
+      "id": "marker_associated_pla_area_fraction",
+      "label": "Marker-associated PLA area fraction",
+      "units": "fraction",
+      "needsMarker": true,
+      "needsCutoff": false,
+      "empty_bin_rule": "undefined",
+      "formula": "sum(marker-positive A_i) / sum(A_i)",
+      "population": "PLA"
+    },
+    {
+      "id": "median_pla_intensity",
+      "label": "Median PLA intensity",
+      "units": "exported intensity units",
+      "needsMarker": false,
+      "needsCutoff": false,
+      "empty_bin_rule": "undefined",
+      "formula": "median(PLA intensity)",
+      "population": "PLA"
+    },
+    {
+      "id": "pla_area_iqr",
+      "label": "PLA area interquartile range",
+      "units": "µm² (exported)",
+      "needsMarker": false,
+      "needsCutoff": false,
+      "empty_bin_rule": "undefined",
+      "formula": "Q75(A_i) − Q25(A_i)",
+      "population": "PLA"
+    },
+    {
+      "id": "pla_area_cv",
+      "label": "PLA area coefficient of variation",
+      "units": "dimensionless CV",
+      "needsMarker": false,
+      "needsCutoff": false,
+      "empty_bin_rule": "undefined",
+      "formula": "population SD(A_i) / mean(A_i), n ≥ 2",
+      "population": "PLA"
+    },
+    {
+      "id": "mean_pla_nearest_neighbor_distance",
+      "label": "Mean PLA nearest-neighbor distance",
+      "units": "exported coordinate units",
+      "needsMarker": false,
+      "needsCutoff": false,
+      "empty_bin_rule": "undefined",
+      "formula": "mean(same-section nearest-other-PLA distance)",
+      "population": "PLA"
+    },
+    {
+      "id": "overlap_total_area",
+      "label": "Total PLA–marker overlap area",
+      "units": "µm² (exported)",
+      "formula": "sum(O_i)",
+      "population": "PLA",
+      "needsMarker": true,
+      "needsCutoff": false,
+      "empty_bin_rule": "assumed_zero"
+    },
+    {
+      "id": "overlap_area_fraction",
+      "label": "Area-weighted PLA overlap percentage",
+      "units": "% of PLA area",
+      "formula": "100 × sum(O_i) / sum(A_i)",
+      "population": "PLA",
+      "needsMarker": true,
+      "needsCutoff": false,
+      "empty_bin_rule": "undefined",
+      "difference_units": "percentage points"
+    },
+    {
+      "id": "mean_overlap_percent",
+      "label": "Mean PLA overlap percentage",
+      "units": "% of PLA object area",
+      "formula": "mean(100 × O_i / A_i), all PLA",
+      "population": "PLA",
+      "needsMarker": true,
+      "needsCutoff": false,
+      "empty_bin_rule": "undefined",
+      "difference_units": "percentage points"
+    },
+    {
+      "id": "median_overlap_percent",
+      "label": "Median PLA overlap percentage",
+      "units": "% of PLA object area",
+      "formula": "median(exported overlap percent), all PLA",
+      "population": "PLA",
+      "needsMarker": true,
+      "needsCutoff": false,
+      "empty_bin_rule": "undefined",
+      "difference_units": "percentage points"
+    },
+    {
+      "id": "mean_positive_overlap_percent",
+      "label": "Mean overlap percentage, marker-positive PLA",
+      "units": "% of PLA object area",
+      "formula": "mean(exported overlap percent | marker flag = 1)",
+      "population": "PLA",
+      "needsMarker": true,
+      "needsCutoff": false,
+      "empty_bin_rule": "undefined",
+      "difference_units": "percentage points"
+    },
+    {
+      "id": "median_positive_overlap_percent",
+      "label": "Median overlap percentage, marker-positive PLA",
+      "units": "% of PLA object area",
+      "formula": "median(exported overlap percent | marker flag = 1)",
+      "population": "PLA",
+      "needsMarker": true,
+      "needsCutoff": false,
+      "empty_bin_rule": "undefined",
+      "difference_units": "percentage points"
+    },
+    {
+      "id": "partner_count",
+      "label": "Partner-marker object count",
+      "units": "partner objects / bin",
+      "formula": "N_m",
+      "population": "partner",
+      "needsMarker": true,
+      "needsCutoff": false,
+      "empty_bin_rule": "assumed_zero"
+    },
+    {
+      "id": "partner_associated_fraction",
+      "label": "Partner objects associated with PLA",
+      "units": "% of partner objects",
+      "formula": "100 × PLA-positive partner objects / N_m",
+      "population": "partner",
+      "needsMarker": true,
+      "needsCutoff": false,
+      "empty_bin_rule": "undefined",
+      "difference_units": "percentage points"
+    },
+    {
+      "id": "partner_mean_area",
+      "label": "Mean partner-marker object area",
+      "units": "µm² (exported)",
+      "formula": "sum(partner area) / N_m",
+      "population": "partner",
+      "needsMarker": true,
+      "needsCutoff": false,
+      "empty_bin_rule": "undefined"
+    },
+    {
+      "id": "partner_mean_intensity",
+      "label": "Mean partner-marker object intensity",
+      "units": "exported partner intensity units",
+      "formula": "sum(partner intensity) / N_m",
+      "population": "partner",
+      "needsMarker": true,
+      "needsCutoff": false,
+      "empty_bin_rule": "undefined"
+    },
+    {
+      "id": "combination_count",
+      "label": "Selected marker-combination PLA count",
+      "units": "eligible PLA count / bin",
+      "formula": "selected linked PLA count",
+      "population": "linked PLA",
+      "needsMarker": false,
+      "needsCutoff": false,
+      "empty_bin_rule": "assumed_zero"
+    },
+    {
+      "id": "combination_fraction",
+      "label": "Selected marker-combination PLA fraction",
+      "units": "fraction",
+      "formula": "selected linked PLA / eligible linked PLA",
+      "population": "linked PLA",
+      "needsMarker": false,
+      "needsCutoff": false,
+      "empty_bin_rule": "undefined"
+    },
+    {
+      "id": "marker_associated_pla_percent",
+      "label": "PLA associated with marker (%)",
+      "units": "% of PLA",
+      "formula": "100 × k_m / n",
+      "population": "PLA",
+      "needsMarker": true,
+      "needsCutoff": false,
+      "empty_bin_rule": "undefined",
+      "difference_units": "percentage points"
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "absolute_difference",
+      "label": "Running − Homecage",
+      "formula": "R − H"
+    },
+    {
+      "id": "percent_change",
+      "label": "Percent change relative to Homecage",
+      "formula": "100 × (R − H) / H; undefined H = 0"
+    },
+    {
+      "id": "log2_fold_change",
+      "label": "Log₂ fold change",
+      "formula": "log2(R/H); requires R,H > 0"
+    }
+  ],
+  "condition_mean": "Equal mean of defined section statistics; counts/sums have assumed-zero empty bins. Three biological sections per condition.",
+  "coverage": "Uncertain; detected-object footprint is not tissue coverage.",
+  "missing": "Invalid required measurements and unknown flags are not zero.",
+  "combination": "One-to-one linked PLA only; all selected flags must be known; maximum four markers. Explicit mode constrains every selected marker positive or negative. Unknown-only bins are undefined even for combination count; genuinely empty bins remain assumed zero.",
+  "window_edge_policy": "Selected windows are left/bottom inclusive and right/top exclusive, except recorded full-field maximum edges are inclusive."
+}

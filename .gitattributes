@@ -9,3 +9,5 @@
 *.gz binary
 outputs/** linguist-generated=true
 outputs/** -whitespace
+
+*.zip binary

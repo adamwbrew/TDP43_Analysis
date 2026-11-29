@@ -1,0 +1,572 @@
+{
+  "local_date": "2026-11-29",
+  "status": "passed",
+  "tests": 219,
+  "browser_validation": {
+    "started": "2026-11-29T21:47:40.293Z",
+    "deviceScaleFactor": 2,
+    "viewport": [
+      1250,
+      1000
+    ],
+    "page_errors": [],
+    "boot": "All 2D views loaded \u00b7 ready to inspect",
+    "main_before": {
+      "renderer": "exact-svg",
+      "vectorCells": 59416,
+      "svgLayers": 2,
+      "title": "HK1 \u00b7 PLA count\u200bRunning \u2212 Homecage \u00b7 100-unit bins \u00b7 display \u00b125 PLA count / bin\u200b\u200bN = 3; empty = 0 \u00b7 coverage uncertain \u00b7 128 saturated\u200b",
+      "rangeX": [
+        -8000,
+        17000
+      ],
+      "rangeY": [
+        12000,
+        -12000
+      ],
+      "hoverTraces": [
+        {
+          "type": "heatmap",
+          "hoverinfo": "none",
+          "hovertemplate": null
+        }
+      ],
+      "events": [
+        "plotly_relayout",
+        "plotly_relayouting",
+        "plotly_afterplot",
+        "plotly_hover",
+        "plotly_click"
+      ]
+    },
+    "main_rectangle": {
+      "renderer": "exact-svg",
+      "vectorCells": 40259,
+      "svgLayers": 2,
+      "title": "HK1 \u00b7 PLA count\u200bRunning \u2212 Homecage \u00b7 50-unit bins \u00b7 display \u00b17 PLA count / bin\u200b\u200bN = 3; empty = 0 \u00b7 coverage uncertain \u00b7 269 saturated\u200b",
+      "rangeX": [
+        -2267.515923566879,
+        6968.152866242037
+      ],
+      "rangeY": [
+        2862.5606204800297,
+        -6003.68141773653
+      ],
+      "hoverTraces": [
+        {
+          "type": "heatmap",
+          "hoverinfo": "none",
+          "hovertemplate": null
+        }
+      ],
+      "events": [
+        "plotly_relayout",
+        "plotly_relayouting",
+        "plotly_afterplot",
+        "plotly_hover",
+        "plotly_click"
+      ]
+    },
+    "rectangle_status": "HK1: 50-unit recalculated viewport bins \u00b7 PFKP: 50-unit recalculated viewport bins Zoom recalculates measurements from original coordinates, without image interpolation. Counts are per current bin; means still average animal sections.",
+    "main_wheel": {
+      "renderer": "exact-svg",
+      "vectorCells": 50909,
+      "svgLayers": 2,
+      "title": "HK1 \u00b7 PLA count\u200bRunning \u2212 Homecage \u00b7 10-unit bins \u00b7 display \u00b12.66667 PLA count / bin\u200b\u200bN = 3; empty = 0 \u00b7 coverage uncertain \u00b7 14 saturated\u200b",
+      "rangeX": [
+        1204.1510073119896,
+        3481.6388908491167
+      ],
+      "rangeY": [
+        -479.54140952605076,
+        -2665.9297777216934
+      ],
+      "hoverTraces": [
+        {
+          "type": "heatmap",
+          "hoverinfo": "none",
+          "hovertemplate": null
+        },
+        {
+          "type": "scatter",
+          "hoverinfo": "none",
+          "hovertemplate": null
+        },
+        {
+          "type": "scatter",
+          "hoverinfo": "none",
+          "hovertemplate": null
+        }
+      ],
+      "events": [
+        "plotly_relayout",
+        "plotly_relayouting",
+        "plotly_afterplot",
+        "plotly_hover",
+        "plotly_click"
+      ]
+    },
+    "wheel_status": "HK1: 10-unit recalculated viewport bins \u00b7 3,480 exact PLA objects; no sampling. Open blue rings = Homecage, orange rings = Running positions, not signed measurement values. \u00b7 PFKP: 10-unit recalculated viewport bins \u00b7 3,424 exact PLA objects; no sampling. Open blue rings = Homecage, orange rings = Running positions, not signed measurement values. Zoom recalculates measurements from original coordinates, without image interpolation. Counts are per current bin; means still average animal sections.",
+    "main_hover": "Exact PLA object \u00b7 21F_Hk1\nResume hover\n\nFollowing hover \u00b7 click a bin/object to pin it. The table records the selected grid and coordinates.\n\nCanonical source object ID\t116560\nSource CSV row\t116562\nCondition\tHomecage\nAnimal\t21F\nAligned midpoint X\t2,332.89\nAligned midpoint Y\t-1,565.61\nNative midpoint X\t33,237\nNative midpoint Y\t34,287\nPLA area\t0.163072 exported \u00b5m\u00b2\nPLA intensity\t0.055898 exported units\nChAT association flag\t1\nSource CSV\t/Users/adambrewer/Desktop/Coding/TDP43_Analysis/entire Chat dataset/20260515_173745_1_ZAbMVm_Ellie_PLA_05152026_1_backSUB.ome.ome.tiff_job4998PLA and ChaT Object Colocalization FL v3.0.0_object_results.csv\nSource SHA256\t3dc2fffe5a7369172f95578c11b5b8188e718922bcb687936ca02382463b1bd9\n\nExact exported bounding-box midpoint context, not a microscopy pixel, cell identity or signed measurement difference. No object sampling.",
+    "main_overlay_labels": 0,
+    "main_pin": "Exact PLA object \u00b7 21F_Hk1\nResume hover\n\nPinned selection \u00b7 click another bin/object to change it. The table records the selected grid and coordinates.\n\nCanonical source object ID\t116560\nSource CSV row\t116562\nCondition\tHomecage\nAnimal\t21F\nAligned midpoint X\t2,332.89\nAligned midpoint Y\t-1,565.61\nNative midpoint X\t33,237\nNative midpoint Y\t34,287\nPLA area\t0.163072 exported \u00b5m\u00b2\nPLA intensity\t0.055898 exported units\nChAT association flag\t1\nSource CSV\t/Users/adambrewer/Desktop/Coding/TDP43_Analysis/entire Chat dataset/20260515_173745_1_ZAbMVm_Ellie_PLA_05152026_1_backSUB.ome.ome.tiff_job4998PLA and ChaT Object Colocalization FL v3.0.0_object_results.csv\nSource SHA256\t3dc2fffe5a7369172f95578c11b5b8188e718922bcb687936ca02382463b1bd9\n\nExact exported bounding-box midpoint context, not a microscopy pixel, cell identity or signed measurement difference. No object sampling.",
+    "vector_export_bytes": 7547482,
+    "main_reset": {
+      "renderer": "exact-svg",
+      "vectorCells": 59416,
+      "svgLayers": 2,
+      "title": "HK1 \u00b7 PLA count\u200bRunning \u2212 Homecage \u00b7 100-unit bins \u00b7 display \u00b125 PLA count / bin\u200b\u200bN = 3; empty = 0 \u00b7 coverage uncertain \u00b7 128 saturated\u200b",
+      "rangeX": [
+        -8000,
+        17000
+      ],
+      "rangeY": [
+        12000,
+        -12000
+      ],
+      "hoverTraces": [
+        {
+          "type": "heatmap",
+          "hoverinfo": "none",
+          "hovertemplate": null
+        }
+      ],
+      "events": [
+        "plotly_relayout",
+        "plotly_relayouting",
+        "plotly_afterplot",
+        "plotly_hover",
+        "plotly_click"
+      ]
+    },
+    "support": {
+      "renderer": "exact-svg",
+      "vectorCells": 89708,
+      "svgLayers": 2,
+      "title": "Observed-object support \u00b7 HK1 \u00b7 Homecage\u200b100-export-unit bins \u00b7 categorical N sections; tissue validity unknown\u200b",
+      "rangeX": [
+        -8000,
+        17000
+      ],
+      "rangeY": [
+        12000,
+        -12000
+      ],
+      "hoverTraces": [
+        {
+          "type": "heatmap",
+          "hoverinfo": "none",
+          "hovertemplate": null
+        }
+      ],
+      "events": [
+        "plotly_hover",
+        "plotly_click",
+        "plotly_relayout",
+        "plotly_relayouting",
+        "plotly_afterplot"
+      ]
+    },
+    "support_table": "Map details\nHover to inspect \u00b7 click to hold\nResume hover\nObserved support N\t3\nContributing sections\t\n21F_Hk1\tPLA 0, ChAT 21\n23M_Hk1\tPLA 0, ChAT 1\n24M_Hk1\tPLA 0, ChAT 25\nNo detections in this bin\t\nNone\nTissue validity unknown",
+    "alignment": {
+      "renderer": "exact-svg",
+      "vectorCells": 132674,
+      "svgLayers": 6,
+      "rangeX": [
+        -7330,
+        14930
+      ],
+      "rangeY": [
+        11382.5,
+        -8882.5
+      ],
+      "hoverTraces": [
+        {
+          "type": "heatmap",
+          "hoverinfo": "none",
+          "hovertemplate": null
+        },
+        {
+          "type": "scattergl",
+          "hoverinfo": "none",
+          "hovertemplate": null
+        },
+        {
+          "type": "scatter",
+          "hoverinfo": "none",
+          "hovertemplate": null
+        },
+        {
+          "type": "scatter",
+          "hoverinfo": "none",
+          "hovertemplate": null
+        },
+        {
+          "type": "scatter",
+          "hoverinfo": "none",
+          "hovertemplate": null
+        },
+        {
+          "type": "heatmap",
+          "hoverinfo": "none",
+          "hovertemplate": null
+        },
+        {
+          "type": "scattergl",
+          "hoverinfo": "none",
+          "hovertemplate": null
+        },
+        {
+          "type": "scatter",
+          "hoverinfo": "none",
+          "hovertemplate": null
+        },
+        {
+          "type": "scatter",
+          "hoverinfo": "none",
+          "hovertemplate": null
+        },
+        {
+          "type": "scatter",
+          "hoverinfo": "none",
+          "hovertemplate": null
+        },
+        {
+          "type": "heatmap",
+          "hoverinfo": "none",
+          "hovertemplate": null
+        },
+        {
+          "type": "scattergl",
+          "hoverinfo": "none",
+          "hovertemplate": null
+        },
+        {
+          "type": "scatter",
+          "hoverinfo": "none",
+          "hovertemplate": null
+        },
+        {
+          "type": "scatter",
+          "hoverinfo": "none",
+          "hovertemplate": null
+        },
+        {
+          "type": "scatter",
+          "hoverinfo": "none",
+          "hovertemplate": null
+        },
+        {
+          "type": "heatmap",
+          "hoverinfo": "none",
+          "hovertemplate": null
+        },
+        {
+          "type": "scattergl",
+          "hoverinfo": "none",
+          "hovertemplate": null
+        },
+        {
+          "type": "scatter",
+          "hoverinfo": "none",
+          "hovertemplate": null
+        },
+        {
+          "type": "scatter",
+          "hoverinfo": "none",
+          "hovertemplate": null
+        },
+        {
+          "type": "scatter",
+          "hoverinfo": "none",
+          "hovertemplate": null
+        },
+        {
+          "type": "heatmap",
+          "hoverinfo": "none",
+          "hovertemplate": null
+        },
+        {
+          "type": "scattergl",
+          "hoverinfo": "none",
+          "hovertemplate": null
+        },
+        {
+          "type": "scatter",
+          "hoverinfo": "none",
+          "hovertemplate": null
+        },
+        {
+          "type": "scatter",
+          "hoverinfo": "none",
+          "hovertemplate": null
+        },
+        {
+          "type": "scatter",
+          "hoverinfo": "none",
+          "hovertemplate": null
+        },
+        {
+          "type": "heatmap",
+          "hoverinfo": "none",
+          "hovertemplate": null
+        },
+        {
+          "type": "scattergl",
+          "hoverinfo": "none",
+          "hovertemplate": null
+        },
+        {
+          "type": "scatter",
+          "hoverinfo": "none",
+          "hovertemplate": null
+        },
+        {
+          "type": "scatter",
+          "hoverinfo": "none",
+          "hovertemplate": null
+        },
+        {
+          "type": "scatter",
+          "hoverinfo": "none",
+          "hovertemplate": null
+        }
+      ],
+      "events": [
+        "plotly_click",
+        "plotly_relayout",
+        "plotly_relayouting",
+        "plotly_afterplot",
+        "plotly_hover"
+      ]
+    },
+    "atlas_before": {
+      "renderer": "exact-svg",
+      "vectorCells": 59416,
+      "svgLayers": 2,
+      "title": "100-unit bins \u00b7 zoom for exact PLA objects \u00b7 coverage uncertain",
+      "rangeX": [
+        -7624.188405797104,
+        15224.188405797104
+      ],
+      "rangeY": [
+        16537.04347826087,
+        -14037.04347826087
+      ],
+      "hoverTraces": [
+        {
+          "type": "heatmap",
+          "hoverinfo": "none"
+        }
+      ],
+      "events": [
+        "plotly_relayout",
+        "plotly_relayouting",
+        "plotly_afterplot",
+        "plotly_doubleclick",
+        "plotly_hover",
+        "plotly_click"
+      ]
+    },
+    "atlas_rectangle": {
+      "renderer": "exact-svg",
+      "vectorCells": 37077,
+      "svgLayers": 2,
+      "title": "10-unit bins \u00b7 zoom for exact PLA objects \u00b7 coverage uncertain",
+      "rangeX": [
+        1909.666666666666,
+        3553.434782608696
+      ],
+      "rangeY": [
+        960.8069381451351,
+        -1238.7676630434798
+      ],
+      "hoverTraces": [
+        {
+          "type": "heatmap",
+          "hoverinfo": "none"
+        }
+      ],
+      "events": [
+        "plotly_relayout",
+        "plotly_relayouting",
+        "plotly_afterplot",
+        "plotly_doubleclick",
+        "plotly_hover",
+        "plotly_click"
+      ]
+    },
+    "atlas_wheel": {
+      "renderer": "exact-svg",
+      "vectorCells": 19827,
+      "svgLayers": 2,
+      "title": "5-unit bins \u00b7 133 exact PLA dots \u00b7 coverage uncertain",
+      "rangeX": [
+        2429.1964766835868,
+        3033.9049725917753
+      ],
+      "rangeY": [
+        264.5575682011458,
+        -544.6207068990194
+      ],
+      "hoverTraces": [
+        {
+          "type": "heatmap",
+          "hoverinfo": "none"
+        },
+        {
+          "type": "scatter",
+          "hoverinfo": "none"
+        },
+        {
+          "type": "scatter",
+          "hoverinfo": "none"
+        },
+        {
+          "type": "scatter",
+          "hoverinfo": "none"
+        },
+        {
+          "type": "scatter",
+          "hoverinfo": "none"
+        },
+        {
+          "type": "scatter",
+          "hoverinfo": "none"
+        },
+        {
+          "type": "scatter",
+          "hoverinfo": "none"
+        }
+      ],
+      "events": [
+        "plotly_relayout",
+        "plotly_relayouting",
+        "plotly_afterplot",
+        "plotly_doubleclick",
+        "plotly_hover",
+        "plotly_click"
+      ]
+    },
+    "atlas_meta": "19,764 defined \u00b7 0 colour-saturated \u00b7 133 exact PLA dots",
+    "atlas_detail": "Automatic zoom detail: 5-unit bins recalculated from source coordinates. Colour limits adapt when the calculated bin width changes and remain stable while panning at that width. Per-bin measurements change with bin area; raw source values are unchanged. 798 exact PLA dots displayed across the panels. Zoom does not change the analysis-window section statistics.",
+    "atlas_table": "Selection\tCalculated spatial bin\nMeasurement\tMarker-associated PLA count\nMarker\tChAT\nPLA arm\tHK1\nDisplayed view\tcomparison\nDisplayed value\t0\nUnits\tPLA count / bin\nAligned X bounds\t[2725, 2730)\nAligned Y bounds\t[-135, -130)\nCalculated bin dimensions\t5 \u00d7 5 export units\nHomecage mean\t0\nHomecage defined section N\t3\nRunning mean\t0\nRunning defined section N\t3\nCondition comparison\t0\nCoverage\tUncertain; observed footprint is not a tissue boundary\nSection / condition\tValue\tNumerator / denominator\tPLA\tEligible / unknown\n21F_Hk1 \u00b7 Homecage\t0\t0 / 1\t0\t0 / 0\n23M_Hk1 \u00b7 Homecage\t0\t0 / 1\t0\t0 / 0\n24M_Hk1 \u00b7 Homecage\t0\t0 / 1\t0\t0 / 0\n22F_Hk1 \u00b7 Running\t0\t0 / 1\t0\t0 / 0\n21M_Hk1 \u00b7 Running\t0\t0 / 1\t0\t0 / 0\n22M_Hk1 \u00b7 Running\t0\t0 / 1\t0\t0 / 0",
+    "after_resize": {
+      "renderer": "exact-svg",
+      "vectorCells": 59416,
+      "svgLayers": 2,
+      "title": "HK1 \u00b7 PLA count\u200bRunning \u2212 Homecage \u00b7 100-unit bins \u00b7 display \u00b125 PLA count / bin\u200b\u200bN = 3; empty = 0 \u00b7 coverage uncertain \u00b7 128 saturated\u200b",
+      "rangeX": [
+        -8000,
+        17000
+      ],
+      "rangeY": [
+        12000,
+        -12000
+      ],
+      "hoverTraces": [
+        {
+          "type": "heatmap",
+          "hoverinfo": "none",
+          "hovertemplate": null
+        }
+      ],
+      "events": [
+        "plotly_relayout",
+        "plotly_relayouting",
+        "plotly_afterplot",
+        "plotly_hover",
+        "plotly_click"
+      ]
+    },
+    "passed": true,
+    "finished": "2026-11-29T21:48:41.326Z"
+  },
+  "png_dimensions": [
+    8000,
+    8126
+  ],
+  "png_sha256": "874a9980c08ba466c48db98ff82d3fae86d22d254ca259204110d7c4c398ef46",
+  "source_modules": [
+    {
+      "path": "scripts/comet_core_explorer.html",
+      "sha256": "ad2145c3a2f7247b5109cdd03d4255bfc2ee151930d80f2793f7fef36a7b7566"
+    },
+    {
+      "path": "scripts/comet_adaptive_zoom.js",
+      "sha256": "f450265927cb44e0e1ab93b0c9533681867fdd53806fc31069c41f2859128a83"
+    },
+    {
+      "path": "scripts/comet_measurement_controls.js",
+      "sha256": "40a3309e090999cb757aa1431b84a7f52a0e7b3374e81743bb24f9c1a3ae9f63"
+    },
+    {
+      "path": "scripts/comet_multimarker_ui.js",
+      "sha256": "85de923ce58cce24f368f3e89ae0bc5b50c2d489cb77908de4d26f7200ee3ca2"
+    },
+    {
+      "path": "scripts/comet_multimarker_explorer.html",
+      "sha256": "b6b7729b82e3215f4505b2002e8dd490df322681f62c25415c6ec15f0782f69f"
+    },
+    {
+      "path": "scripts/comet_crisp_maps.js",
+      "sha256": "55604e31a824112614b6ef066a7393dc7692821c6338b7d4993eb772b19edaea"
+    },
+    {
+      "path": "scripts/comet_plot_lifecycle.js",
+      "sha256": "938a71bb3d3fb3349292d79fec24168b5995b1cc78c400d774d8a2c38c795966"
+    },
+    {
+      "path": "scripts/comet_alignment_detail.js",
+      "sha256": "8f00492244d9982f2151dd1fc9274082620705b81433a3a2699dfe66a6255ff3"
+    },
+    {
+      "path": "scripts/comet_vector_export.js",
+      "sha256": "4bedd8e4ec6252b81f4725c92f264807cab529ad873551529d7a9c2a8a0bae5b"
+    },
+    {
+      "path": "scripts/build_comet_core_explorer.py",
+      "sha256": "48c48aab124380138a2b578ac4f18098981c831feb12a43ed9d19a11694502ed"
+    },
+    {
+      "path": "scripts/build_repository_appendix.py",
+      "sha256": "efa519bc6d8187d3bf61330cdfd3685407b32dff806d4a68c3d6c61ca33b2a9a"
+    }
+  ],
+  "unchanged_input_selections": [
+    {
+      "path": "metadata/cohort_selection.json",
+      "sha256": "a710f0c4617f4a4c64efdd871828c9ee5b1cb895de914e067392c49b53a90bdc"
+    },
+    {
+      "path": "metadata/selected_section_metadata.csv",
+      "sha256": "fc0c06da6656262c8b624d4309ada8a48fcfc9241261268e41767956b33e5c72"
+    },
+    {
+      "path": "outputs/measurement_features/latest_run.json",
+      "sha256": "182d25d0f873e2213fa4626c81f0267270fe69fb0abb3885c129feef35621327"
+    },
+    {
+      "path": "outputs/exploratory_multiresolution/latest_run.json",
+      "sha256": "cd90f681c7378a31597b572d3389e6259b17648b506f981731de759d0bb4e177"
+    },
+    {
+      "path": "outputs/multimarker/latest_run.json",
+      "sha256": "803b9774212320e17523d920cfc5e98093b128131401e070b9134e0ef1e126ec"
+    },
+    {
+      "path": "outputs/object_geometry/latest_run.json",
+      "sha256": "4f18b059fcbfbc3f7f3c3c0ad4117bb076725fe4dd542dbe8a7b5cfb1075e58d"
+    },
+    {
+      "path": "outputs/app/multimarker_data.json.gz",
+      "sha256": "f0da19053fbe2b1e352558c7e960238369f88d3852b7eee36a349855b021f414"
+    }
+  ],
+  "changes": "Below-image inspection; final-gesture rebinning; stable graph nodes; exact SVG cell drawing; smaller source inspection allocations. No source measurements or biological calculations changed.",
+  "notebook_reexecuted": false,
+  "numerical_notebook_outputs_preserved": true,
+  "negative_test_fixture_messages": "BLOCKED/READY statements in the unit-test log come from deliberate strict-input fixtures, not browser failures.",
+  "raw_inputs_modified": false,
+  "published": false
+}

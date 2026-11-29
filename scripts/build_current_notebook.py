@@ -5,6 +5,81 @@ import nbformat as nb
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def zoom_detail_cell():
+    return nb.v4.new_markdown_cell('''## Automatic measured detail while zooming
+
+The app defaults to **Finest available · automatic** detail, recalculating visible PLA bins as you zoom from 100 down to 1 exported-coordinate unit. The sole adjustable bin-width setting is in the **Exploratory differences** measurement controls; choosing a fixed saved width also applies it to that tab’s detail window and exports. Alignment and Observed support keep their finest saved grids independently; the marker atlas always chooses supported automatic detail. Partner-object and PLA-or-ChAT support summaries retain their measured 100-unit limits.
+
+Use the **Light/Dark switch** in the app header. Display options, methods and exports open on demand; object/bin details remain in tables below images. Theme changes preserve scientific colour scales and values. Close views expose the exact PLA midpoint positions, source identifiers, native coordinates and object measurements. An optional layer shows actual exported bounding rectangles transformed with the unchanged alignment matrices. Rectangles are not segmentation contours; numerical bin width does not establish optical resolution.
+
+Counts remain counts per current bin, so smaller bin areas change their magnitudes. Object-dependent statistics retain their required denominators and defined-section N; three animals per condition remain three at every zoom. Display-only contrast can adapt at a new detail level, with explicit color limits and saturated-bin counts. Current-view PNG/SVG and CSV exports use the finer calculated grid and enabled source-object layers. Partner objects remain limited to the measured100-unit summaries.
+
+The whole-field figures and numerical results above remain unchanged. The geometry cache verifies source hashes, object IDs, CSV rows, point order and all four box corners for310,024PLA. Read `docs/zoom_detail.md` and `metadata/adaptive_zoom_policy.json` for behavior and limitations. This is a presentation extension using the existing measured inputs; no raw source or alignment transform is altered.''')
+
+
+def multimarker_cells():
+    return [nb.v4.new_markdown_cell('''## Multi-marker atlas · 29 November 2026
+
+**Question.** How do the spatial associations of the same PLA detections with fifteen exported marker panels vary between the three Running and three Homecage animals, separately in each PLA arm?
+
+The new intake adds marker measurements to the existing cohort. It contains182exports and46,244,788detection rows, including repeated PLA populations and two overlapping exports. The extraction validates actual source hashes, source-image/region identities and exact repeated PLA attributes. It retains180completed panel-section counterparts, excludes the documented ChAT4978repeat and overlapping VGLUT24991subset, and preserves both audit trails. No new animals are introduced.
+
+**Linkage.** Object IDs change between panels. A shared canonical population contains310,024PLA;310,008rows have unique exact measured keys within their section. The16rows involved in key collisions remain in independent single-marker summaries but cannot be assigned joint-marker flags. Unknown linkage is not negative staining.
+
+**How to read the atlas.** Each row is one selected marker, with Homecage mean, Running mean and Running-minus-Homecage. Warm positive differences indicate higher Running values; cool negative differences indicate lower values. All counts average the three section values equally, including assumed empty-bin zeros. The neutral footprint/outline preserves detected PLA/ChAT context and is not a tissue mask. Display caps reveal detail; saturated bins are counted and uncapped values remain in the tables.
+
+The app adds the complete marker gallery, exact finer PLA rebinning, partner-object summaries, selected-coordinate windows and joint-marker filters. These describe exported object association, not validated cell identity, binding or causal effects. Source images remain unreviewed: all three large TIFF previews failed; acquisition metadata documents additional targets without supplied quantitative panels. No tissue coverage, calibration or3D anatomy is inferred.'''),
+    nb.v4.new_code_cell('''from comet_spatial.multimarker_data import load_multimarker
+from scripts.build_multimarker_report import build as build_multimarker_report
+from comet_spatial.multimarker_measurements import region as marker_region, REGISTRY as marker_registry
+multimarker_run = build_multimarker_report(ROOT)
+multimarker_report = json.loads((multimarker_run/'report.json').read_text())
+multimarker_data = load_multimarker(ROOT)
+assert len(multimarker_data['markers']) == 15
+assert len(multimarker_data['sections']) == 12
+assert sum(len(s['x']) for s in multimarker_data['sections']) == 310024
+display(pd.DataFrame([{'marker':m['label'],'numerical_panel':'available'} for m in multimarker_data['markers']]))
+print('Source validation:', multimarker_data['validation'])
+print('Current calculation catalog:', len(marker_registry['measurements']), 'measurements')
+print('Extraction and report:', ROOT/'outputs/multimarker/latest_run.json', multimarker_run)
+section_marker_summary = pd.read_csv(multimarker_run/'tables/section_marker_summary.csv')
+condition_marker_summary = pd.read_csv(multimarker_run/'tables/condition_marker_summary.csv')
+display(condition_marker_summary.query("measurement == 'marker_associated_pla_fraction'"))'''),
+    nb.v4.new_code_cell('''for figure in multimarker_report['figures']:
+    display(Markdown('**'+figure['caption']+'**'))
+    display(Image(filename=str(multimarker_run/figure['png']), width=1350))
+    print('Full-resolution PNG:', multimarker_run/figure['png'])
+    print('SVG companion:', multimarker_run/figure['svg'])'''),
+    nb.v4.new_markdown_cell('''### Overlap, reverse associations and joint signals
+
+The new registry distinguishes the fraction of PLA detections carrying a marker flag, the fraction of PLA area belonging to those detections, and the actual exported overlapping portions. For example, if ten PLA have total area5, four marker-positive PLA have total area3, and their measured overlaps sum to1.5: count-associated fraction=4/10=0.4, positive-object area fraction=3/5=0.6, and area-weighted overlap=100×1.5/5=30%. An average of object overlap percentages weights objects equally and need not equal30%.
+
+Partner rows supply a separate population. Six PLA-associated partner objects among thirty partner objects gives20%, with a different denominator from the fraction of PLA associated with that marker. PLA-row intensity is not partner-channel intensity. Summed overlap is not union tissue area.
+
+**What the evidence supports.** Cross-panel exact correspondence supports exploring joint exported marker associations for uniquely linked PLA. Joint fractions use only eligible linked objects with known selected flags. Missing/ambiguous links are reported. Section-level values are averaged before comparison; no object-level pseudoreplication or significance testing is introduced.
+
+**Next investigations.** Compare each apparent difference with all six section values and both condition means; inspect observed support and missing measurements; use a smaller coordinate window to determine whether a pattern persists across animals. Leave-one-animal-out sensitivity describes dependence on individual animals, not a confidence interval. Acquisition-documented targets without numerical exports are listed separately and receive no invented maps. See `docs/multimarker_explorer.md` for formulas, interpretation and the complete workflow.'''),
+    nb.v4.new_code_cell('''joint = marker_region(multimarker_data, {'measurement':'combination_fraction',
+    'combination':{'markers':['chat','ptdp43'],'mode':'all'}})
+display(pd.DataFrame([{k:r.get(k) for k in ['section_id','animal_id','condition','pla_type','value','numerator','denominator','unknown_count']} for r in joint['sections']]))
+display(pd.DataFrame(joint['arms']).T)
+print('Joint result is inclusive ChAT AND pTDP43; other markers are unconstrained.')
+print('Ambiguous/unavailable links are excluded from its denominator, not coded negative.')
+from scripts.build_comet_core_explorer import build as rebuild_multimarker_app
+multimarker_app = rebuild_multimarker_app(ROOT)
+print('Updated offline app:', multimarker_app)
+validation_path = ROOT/'outputs/validation.json'
+validation = json.loads(validation_path.read_text())
+validation['multimarker'] = {'source_pointer':'outputs/multimarker/latest_run.json',
+    'report_run':str(multimarker_run), 'markers':len(multimarker_data['markers']),
+    'measurement_catalog_count':len(marker_registry['measurements']),
+    'canonical_pla_count':310024, 'joint_unique_pla_rows':310008,
+    'ambiguous_pla_rows':16, 'arms_separate':True, 'coverage_verified':False,
+    'source_validation':multimarker_data['validation']}
+validation_path.write_text(json.dumps(validation,indent=2)+'\\n')
+del multimarker_data''')]
+
+
 def measurement_cells():
     return [nb.v4.new_markdown_cell('''## Spatial calculation functions · scientist update, 17 November 2026
 
@@ -230,6 +305,12 @@ validation.update(current_analysis='Nineteen per-section spatial measurements, d
 validation_path.write_text(json.dumps(validation,indent=2)+'\\n')''')]
     position=next(i for i,c in enumerate(cells) if c.cell_type=='markdown' and c.source.startswith('## Scientific scope, provenance and rerun'))
     cells[position:position]=measurement_cells()
+    cells.extend(multimarker_cells())
+    cells.append(zoom_detail_cell())
+    for cell in cells:
+        if cell.cell_type == 'markdown':
+            cell.source = cell.source.replace('ChAT is the only available non-PLA marker flag;', 'The preserved baseline below uses ChAT; the multi-marker extension at the end adds fourteen panels.')
+            cell.source = cell.source.replace('8,000- or 12,000-pixel PNG', 'fixed8,000-pixel PNG').replace('vector or 8k/12k exports','vector or fixed8k exports')
     notebook=nb.v4.new_notebook(cells=cells)
     notebook.metadata={'kernelspec':{'display_name':'Python 3 (TDP43)','language':'python','name':'python3'},
                        'language_info':{'name':'python','version':'3.12'},

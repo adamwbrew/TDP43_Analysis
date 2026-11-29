@@ -1,0 +1,14 @@
+{
+  "all_19_measurements_saved": true,
+  "measurement_count": 19,
+  "all_3_comparisons_saved": true,
+  "all_4_resolutions_saved": true,
+  "existing_PLA_count_results_unchanged": true,
+  "large_small_partition_conserved": true,
+  "full_pla_point_count": 310024,
+  "geometry_and_coverage_unchanged": true,
+  "pseudocounts_added": false,
+  "raw_features_reused": true,
+  "raw_sources_modified": false,
+  "source_spatial_payload_sha256": "d69e4e60877107bb507a36aae848bd6af1602d74f9ea09fa219f2b15d5bf4438"
+}

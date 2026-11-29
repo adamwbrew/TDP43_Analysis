@@ -1,0 +1,27 @@
+{
+  "run_directory": "/Users/adambrewer/Documents/ChatGPT/TDP43_Analysis/outputs/multimarker/20261129T200703511341Z_f0da19053fbe",
+  "payload_file": "dataset.json.gz",
+  "schema_version": "comet-multimarker-v1",
+  "payload_sha256": "f0da19053fbe2b1e352558c7e960238369f88d3852b7eee36a349855b021f414",
+  "uncompressed_sha256": "63c8dccfbbffdc1a571f7056c6490c450cdbae3debf2f743f7ac35f05320666f",
+  "compressed_bytes": 56656073,
+  "uncompressed_bytes": 235362821,
+  "validation": {
+    "status": "completed",
+    "source_hashes_verified_before_after": true,
+    "historical_chAT_hash_anchors_verified": true,
+    "exact_measured_PLA_population_all_selected": true,
+    "native_aligned_coordinates_unchanged": true,
+    "fixed_transforms_unchanged": true,
+    "canonical_pla_count": 310024,
+    "uniquely_linked_pla_count": 310008,
+    "ambiguous_pla_rows": 16,
+    "raw_export_count": 182,
+    "selected_export_count": 180,
+    "raw_rows_including_repeat_candidates": 46244788,
+    "selected_export_rows": 45863675,
+    "raw_inputs_modified": false,
+    "elapsed_seconds": 102.633,
+    "overlap_percent_validation_passed": true
+  }
+}

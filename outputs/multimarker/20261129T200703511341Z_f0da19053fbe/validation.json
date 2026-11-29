@@ -1,0 +1,18 @@
+{
+  "status": "completed",
+  "source_hashes_verified_before_after": true,
+  "historical_chAT_hash_anchors_verified": true,
+  "exact_measured_PLA_population_all_selected": true,
+  "native_aligned_coordinates_unchanged": true,
+  "fixed_transforms_unchanged": true,
+  "canonical_pla_count": 310024,
+  "uniquely_linked_pla_count": 310008,
+  "ambiguous_pla_rows": 16,
+  "raw_export_count": 182,
+  "selected_export_count": 180,
+  "raw_rows_including_repeat_candidates": 46244788,
+  "selected_export_rows": 45863675,
+  "raw_inputs_modified": false,
+  "elapsed_seconds": 102.633,
+  "overlap_percent_validation_passed": true
+}

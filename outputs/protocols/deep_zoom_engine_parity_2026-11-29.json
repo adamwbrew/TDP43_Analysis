@@ -1,0 +1,14 @@
+{
+  "window": {
+    "xmin": 10046,
+    "xmax": 10106,
+    "ymin": -119,
+    "ymax": -59
+  },
+  "bin_width": 1,
+  "metric_count": 19,
+  "arms": 2,
+  "means_and_difference_checked": true,
+  "failures": [],
+  "status": "passed"
+}

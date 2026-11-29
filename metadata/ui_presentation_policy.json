@@ -1,0 +1,14 @@
+{
+  "local_date": "2026-11-29",
+  "authority": "User requested a less wordy interface, a light/dark switch, and finest-supported grids with a single Differences-only bin control",
+  "primary_controls": "Measurement, comparison and view first; advanced display, exports, methods and provenance use disclosures",
+  "inspection": "Tables below images; hover preview, click to hold, resume to follow; long tables scroll",
+  "theme": "Explicit light/dark switch, stored locally when browser storage permits; otherwise follows system preference",
+  "scientific_palettes_modified": false,
+  "tissue_coverage_claimed": false,
+  "experimental_unit": "Animal; three per condition per separately displayed PLA arm",
+  "publication_authorized": false,
+  "saved_scientific_results_modified": false,
+  "display_binning": "Finest supported by default; explicit fixed widths apply only to Differences",
+  "notebook_change": "Viewing instructions only; every code cell, execution count and saved output preserved"
+}

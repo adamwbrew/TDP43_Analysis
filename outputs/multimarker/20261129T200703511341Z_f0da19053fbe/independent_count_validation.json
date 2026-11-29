@@ -1,0 +1,1270 @@
+{
+  "status": "completed",
+  "compared_to": "Independent original182filefullscan outputs/data_review_2026-11-29/extra_data_scope_review.json",
+  "selected_panel_sections": 180,
+  "all_single_panel_PLA_positive_counts_match": true,
+  "all_partner_object_counts_match": true,
+  "canonical_plus_unlinked_counts_conserved": true,
+  "records": [
+    {
+      "panel_id": "chat",
+      "section_id": "22F_Hk1",
+      "pla_count": 12644,
+      "marker_positive_PLA": 3437,
+      "partner_count": 150905
+    },
+    {
+      "panel_id": "chat",
+      "section_id": "21F_Hk1",
+      "pla_count": 33438,
+      "marker_positive_PLA": 19574,
+      "partner_count": 289644
+    },
+    {
+      "panel_id": "chat",
+      "section_id": "21F_Pfkp",
+      "pla_count": 23857,
+      "marker_positive_PLA": 17639,
+      "partner_count": 216845
+    },
+    {
+      "panel_id": "chat",
+      "section_id": "22F_Pfkp",
+      "pla_count": 11589,
+      "marker_positive_PLA": 5287,
+      "partner_count": 179326
+    },
+    {
+      "panel_id": "chat",
+      "section_id": "22M_Pfkp",
+      "pla_count": 8412,
+      "marker_positive_PLA": 4893,
+      "partner_count": 176272
+    },
+    {
+      "panel_id": "chat",
+      "section_id": "24M_Pfkp",
+      "pla_count": 7733,
+      "marker_positive_PLA": 5470,
+      "partner_count": 287944
+    },
+    {
+      "panel_id": "chat",
+      "section_id": "22M_Hk1",
+      "pla_count": 14984,
+      "marker_positive_PLA": 6402,
+      "partner_count": 222160
+    },
+    {
+      "panel_id": "chat",
+      "section_id": "24M_Hk1",
+      "pla_count": 41237,
+      "marker_positive_PLA": 22710,
+      "partner_count": 308539
+    },
+    {
+      "panel_id": "chat",
+      "section_id": "21M_Pfkp",
+      "pla_count": 18160,
+      "marker_positive_PLA": 8729,
+      "partner_count": 175392
+    },
+    {
+      "panel_id": "chat",
+      "section_id": "23M_Pfkp",
+      "pla_count": 45123,
+      "marker_positive_PLA": 33814,
+      "partner_count": 303858
+    },
+    {
+      "panel_id": "chat",
+      "section_id": "21M_Hk1",
+      "pla_count": 20478,
+      "marker_positive_PLA": 5085,
+      "partner_count": 155945
+    },
+    {
+      "panel_id": "chat",
+      "section_id": "23M_Hk1",
+      "pla_count": 72369,
+      "marker_positive_PLA": 34121,
+      "partner_count": 233922
+    },
+    {
+      "panel_id": "dapi",
+      "section_id": "22F_Pfkp",
+      "pla_count": 11589,
+      "marker_positive_PLA": 3470,
+      "partner_count": 38787
+    },
+    {
+      "panel_id": "dapi",
+      "section_id": "21F_Pfkp",
+      "pla_count": 23857,
+      "marker_positive_PLA": 8848,
+      "partner_count": 32726
+    },
+    {
+      "panel_id": "dapi",
+      "section_id": "22F_Hk1",
+      "pla_count": 12644,
+      "marker_positive_PLA": 6055,
+      "partner_count": 40661
+    },
+    {
+      "panel_id": "dapi",
+      "section_id": "21F_Hk1",
+      "pla_count": 33438,
+      "marker_positive_PLA": 16710,
+      "partner_count": 40378
+    },
+    {
+      "panel_id": "dapi",
+      "section_id": "22M_Pfkp",
+      "pla_count": 8412,
+      "marker_positive_PLA": 4363,
+      "partner_count": 31681
+    },
+    {
+      "panel_id": "dapi",
+      "section_id": "24M_Pfkp",
+      "pla_count": 7733,
+      "marker_positive_PLA": 2896,
+      "partner_count": 30590
+    },
+    {
+      "panel_id": "dapi",
+      "section_id": "22M_Hk1",
+      "pla_count": 14984,
+      "marker_positive_PLA": 7296,
+      "partner_count": 43852
+    },
+    {
+      "panel_id": "dapi",
+      "section_id": "24M_Hk1",
+      "pla_count": 41237,
+      "marker_positive_PLA": 27139,
+      "partner_count": 42505
+    },
+    {
+      "panel_id": "dapi",
+      "section_id": "21M_Pfkp",
+      "pla_count": 18160,
+      "marker_positive_PLA": 10840,
+      "partner_count": 37327
+    },
+    {
+      "panel_id": "dapi",
+      "section_id": "23M_Pfkp",
+      "pla_count": 45123,
+      "marker_positive_PLA": 22221,
+      "partner_count": 38743
+    },
+    {
+      "panel_id": "dapi",
+      "section_id": "21M_Hk1",
+      "pla_count": 20478,
+      "marker_positive_PLA": 13107,
+      "partner_count": 39968
+    },
+    {
+      "panel_id": "dapi",
+      "section_id": "23M_Hk1",
+      "pla_count": 72369,
+      "marker_positive_PLA": 42892,
+      "partner_count": 42088
+    },
+    {
+      "panel_id": "gad1",
+      "section_id": "22F_Pfkp",
+      "pla_count": 11589,
+      "marker_positive_PLA": 1297,
+      "partner_count": 256795
+    },
+    {
+      "panel_id": "gad1",
+      "section_id": "21F_Pfkp",
+      "pla_count": 23857,
+      "marker_positive_PLA": 2152,
+      "partner_count": 195621
+    },
+    {
+      "panel_id": "gad1",
+      "section_id": "22F_Hk1",
+      "pla_count": 12644,
+      "marker_positive_PLA": 1294,
+      "partner_count": 314022
+    },
+    {
+      "panel_id": "gad1",
+      "section_id": "21F_Hk1",
+      "pla_count": 33438,
+      "marker_positive_PLA": 3541,
+      "partner_count": 247100
+    },
+    {
+      "panel_id": "gad1",
+      "section_id": "22M_Pfkp",
+      "pla_count": 8412,
+      "marker_positive_PLA": 1139,
+      "partner_count": 205768
+    },
+    {
+      "panel_id": "gad1",
+      "section_id": "24M_Pfkp",
+      "pla_count": 7733,
+      "marker_positive_PLA": 1075,
+      "partner_count": 182024
+    },
+    {
+      "panel_id": "gad1",
+      "section_id": "22M_Hk1",
+      "pla_count": 14984,
+      "marker_positive_PLA": 1840,
+      "partner_count": 239091
+    },
+    {
+      "panel_id": "gad1",
+      "section_id": "24M_Hk1",
+      "pla_count": 41237,
+      "marker_positive_PLA": 4488,
+      "partner_count": 235530
+    },
+    {
+      "panel_id": "gad1",
+      "section_id": "21M_Pfkp",
+      "pla_count": 18160,
+      "marker_positive_PLA": 1355,
+      "partner_count": 239542
+    },
+    {
+      "panel_id": "gad1",
+      "section_id": "23M_Pfkp",
+      "pla_count": 45123,
+      "marker_positive_PLA": 4969,
+      "partner_count": 205261
+    },
+    {
+      "panel_id": "gad1",
+      "section_id": "21M_Hk1",
+      "pla_count": 20478,
+      "marker_positive_PLA": 2178,
+      "partner_count": 269522
+    },
+    {
+      "panel_id": "gad1",
+      "section_id": "23M_Hk1",
+      "pla_count": 72369,
+      "marker_positive_PLA": 6903,
+      "partner_count": 231326
+    },
+    {
+      "panel_id": "gad65_67",
+      "section_id": "22F_Pfkp",
+      "pla_count": 11589,
+      "marker_positive_PLA": 1212,
+      "partner_count": 249406
+    },
+    {
+      "panel_id": "gad65_67",
+      "section_id": "21F_Pfkp",
+      "pla_count": 23857,
+      "marker_positive_PLA": 2254,
+      "partner_count": 202856
+    },
+    {
+      "panel_id": "gad65_67",
+      "section_id": "21F_Hk1",
+      "pla_count": 33438,
+      "marker_positive_PLA": 4023,
+      "partner_count": 258556
+    },
+    {
+      "panel_id": "gad65_67",
+      "section_id": "22F_Hk1",
+      "pla_count": 12644,
+      "marker_positive_PLA": 1051,
+      "partner_count": 286943
+    },
+    {
+      "panel_id": "gad65_67",
+      "section_id": "22M_Pfkp",
+      "pla_count": 8412,
+      "marker_positive_PLA": 1023,
+      "partner_count": 176154
+    },
+    {
+      "panel_id": "gad65_67",
+      "section_id": "24M_Pfkp",
+      "pla_count": 7733,
+      "marker_positive_PLA": 1077,
+      "partner_count": 172324
+    },
+    {
+      "panel_id": "gad65_67",
+      "section_id": "22M_Hk1",
+      "pla_count": 14984,
+      "marker_positive_PLA": 1629,
+      "partner_count": 216538
+    },
+    {
+      "panel_id": "gad65_67",
+      "section_id": "24M_Hk1",
+      "pla_count": 41237,
+      "marker_positive_PLA": 4737,
+      "partner_count": 234929
+    },
+    {
+      "panel_id": "gad65_67",
+      "section_id": "21M_Pfkp",
+      "pla_count": 18160,
+      "marker_positive_PLA": 1319,
+      "partner_count": 219061
+    },
+    {
+      "panel_id": "gad65_67",
+      "section_id": "23M_Pfkp",
+      "pla_count": 45123,
+      "marker_positive_PLA": 4745,
+      "partner_count": 205078
+    },
+    {
+      "panel_id": "gad65_67",
+      "section_id": "21M_Hk1",
+      "pla_count": 20478,
+      "marker_positive_PLA": 1918,
+      "partner_count": 250507
+    },
+    {
+      "panel_id": "gad65_67",
+      "section_id": "23M_Hk1",
+      "pla_count": 72369,
+      "marker_positive_PLA": 6013,
+      "partner_count": 235445
+    },
+    {
+      "panel_id": "gfap",
+      "section_id": "22F_Pfkp",
+      "pla_count": 11589,
+      "marker_positive_PLA": 395,
+      "partner_count": 25452
+    },
+    {
+      "panel_id": "gfap",
+      "section_id": "21F_Pfkp",
+      "pla_count": 23857,
+      "marker_positive_PLA": 8762,
+      "partner_count": 31987
+    },
+    {
+      "panel_id": "gfap",
+      "section_id": "22F_Hk1",
+      "pla_count": 12644,
+      "marker_positive_PLA": 258,
+      "partner_count": 28402
+    },
+    {
+      "panel_id": "gfap",
+      "section_id": "21F_Hk1",
+      "pla_count": 33438,
+      "marker_positive_PLA": 3622,
+      "partner_count": 40789
+    },
+    {
+      "panel_id": "gfap",
+      "section_id": "22M_Pfkp",
+      "pla_count": 8412,
+      "marker_positive_PLA": 994,
+      "partner_count": 25568
+    },
+    {
+      "panel_id": "gfap",
+      "section_id": "24M_Pfkp",
+      "pla_count": 7733,
+      "marker_positive_PLA": 810,
+      "partner_count": 35007
+    },
+    {
+      "panel_id": "gfap",
+      "section_id": "22M_Hk1",
+      "pla_count": 14984,
+      "marker_positive_PLA": 841,
+      "partner_count": 32166
+    },
+    {
+      "panel_id": "gfap",
+      "section_id": "24M_Hk1",
+      "pla_count": 41237,
+      "marker_positive_PLA": 5199,
+      "partner_count": 48644
+    },
+    {
+      "panel_id": "gfap",
+      "section_id": "21M_Pfkp",
+      "pla_count": 18160,
+      "marker_positive_PLA": 2364,
+      "partner_count": 40268
+    },
+    {
+      "panel_id": "gfap",
+      "section_id": "23M_Pfkp",
+      "pla_count": 45123,
+      "marker_positive_PLA": 5828,
+      "partner_count": 56160
+    },
+    {
+      "panel_id": "gfap",
+      "section_id": "21M_Hk1",
+      "pla_count": 20478,
+      "marker_positive_PLA": 1570,
+      "partner_count": 50293
+    },
+    {
+      "panel_id": "gfap",
+      "section_id": "23M_Hk1",
+      "pla_count": 72369,
+      "marker_positive_PLA": 6301,
+      "partner_count": 40768
+    },
+    {
+      "panel_id": "iba1",
+      "section_id": "22F_Pfkp",
+      "pla_count": 11589,
+      "marker_positive_PLA": 1349,
+      "partner_count": 105740
+    },
+    {
+      "panel_id": "iba1",
+      "section_id": "21F_Pfkp",
+      "pla_count": 23857,
+      "marker_positive_PLA": 1959,
+      "partner_count": 113647
+    },
+    {
+      "panel_id": "iba1",
+      "section_id": "22F_Hk1",
+      "pla_count": 12644,
+      "marker_positive_PLA": 1083,
+      "partner_count": 105948
+    },
+    {
+      "panel_id": "iba1",
+      "section_id": "21F_Hk1",
+      "pla_count": 33438,
+      "marker_positive_PLA": 2350,
+      "partner_count": 144639
+    },
+    {
+      "panel_id": "iba1",
+      "section_id": "22M_Pfkp",
+      "pla_count": 8412,
+      "marker_positive_PLA": 1016,
+      "partner_count": 72345
+    },
+    {
+      "panel_id": "iba1",
+      "section_id": "24M_Pfkp",
+      "pla_count": 7733,
+      "marker_positive_PLA": 1363,
+      "partner_count": 113961
+    },
+    {
+      "panel_id": "iba1",
+      "section_id": "22M_Hk1",
+      "pla_count": 14984,
+      "marker_positive_PLA": 1619,
+      "partner_count": 101669
+    },
+    {
+      "panel_id": "iba1",
+      "section_id": "24M_Hk1",
+      "pla_count": 41237,
+      "marker_positive_PLA": 2588,
+      "partner_count": 134696
+    },
+    {
+      "panel_id": "iba1",
+      "section_id": "21M_Pfkp",
+      "pla_count": 18160,
+      "marker_positive_PLA": 1318,
+      "partner_count": 100564
+    },
+    {
+      "panel_id": "iba1",
+      "section_id": "23M_Pfkp",
+      "pla_count": 45123,
+      "marker_positive_PLA": 2793,
+      "partner_count": 109681
+    },
+    {
+      "panel_id": "iba1",
+      "section_id": "21M_Hk1",
+      "pla_count": 20478,
+      "marker_positive_PLA": 1582,
+      "partner_count": 113126
+    },
+    {
+      "panel_id": "iba1",
+      "section_id": "23M_Hk1",
+      "pla_count": 72369,
+      "marker_positive_PLA": 3023,
+      "partner_count": 107248
+    },
+    {
+      "panel_id": "map2",
+      "section_id": "22F_Pfkp",
+      "pla_count": 11589,
+      "marker_positive_PLA": 3266,
+      "partner_count": 194043
+    },
+    {
+      "panel_id": "map2",
+      "section_id": "21F_Pfkp",
+      "pla_count": 23857,
+      "marker_positive_PLA": 8235,
+      "partner_count": 161094
+    },
+    {
+      "panel_id": "map2",
+      "section_id": "22F_Hk1",
+      "pla_count": 12644,
+      "marker_positive_PLA": 2877,
+      "partner_count": 243941
+    },
+    {
+      "panel_id": "map2",
+      "section_id": "21F_Hk1",
+      "pla_count": 33438,
+      "marker_positive_PLA": 14382,
+      "partner_count": 204812
+    },
+    {
+      "panel_id": "map2",
+      "section_id": "22M_Pfkp",
+      "pla_count": 8412,
+      "marker_positive_PLA": 1426,
+      "partner_count": 153061
+    },
+    {
+      "panel_id": "map2",
+      "section_id": "22M_Hk1",
+      "pla_count": 14984,
+      "marker_positive_PLA": 3888,
+      "partner_count": 203713
+    },
+    {
+      "panel_id": "map2",
+      "section_id": "24M_Hk1",
+      "pla_count": 41237,
+      "marker_positive_PLA": 11637,
+      "partner_count": 204930
+    },
+    {
+      "panel_id": "map2",
+      "section_id": "24M_Pfkp",
+      "pla_count": 7733,
+      "marker_positive_PLA": 3041,
+      "partner_count": 132473
+    },
+    {
+      "panel_id": "map2",
+      "section_id": "21M_Pfkp",
+      "pla_count": 18160,
+      "marker_positive_PLA": 3224,
+      "partner_count": 173342
+    },
+    {
+      "panel_id": "map2",
+      "section_id": "23M_Pfkp",
+      "pla_count": 45123,
+      "marker_positive_PLA": 16129,
+      "partner_count": 153345
+    },
+    {
+      "panel_id": "map2",
+      "section_id": "21M_Hk1",
+      "pla_count": 20478,
+      "marker_positive_PLA": 5169,
+      "partner_count": 185415
+    },
+    {
+      "panel_id": "map2",
+      "section_id": "23M_Hk1",
+      "pla_count": 72369,
+      "marker_positive_PLA": 20721,
+      "partner_count": 172464
+    },
+    {
+      "panel_id": "ndufs1",
+      "section_id": "22F_Pfkp",
+      "pla_count": 11589,
+      "marker_positive_PLA": 3651,
+      "partner_count": 685599
+    },
+    {
+      "panel_id": "ndufs1",
+      "section_id": "21F_Pfkp",
+      "pla_count": 23857,
+      "marker_positive_PLA": 5348,
+      "partner_count": 970420
+    },
+    {
+      "panel_id": "ndufs1",
+      "section_id": "22F_Hk1",
+      "pla_count": 12644,
+      "marker_positive_PLA": 2857,
+      "partner_count": 794932
+    },
+    {
+      "panel_id": "ndufs1",
+      "section_id": "21F_Hk1",
+      "pla_count": 33438,
+      "marker_positive_PLA": 6671,
+      "partner_count": 1129080
+    },
+    {
+      "panel_id": "ndufs1",
+      "section_id": "22M_Pfkp",
+      "pla_count": 8412,
+      "marker_positive_PLA": 2713,
+      "partner_count": 722659
+    },
+    {
+      "panel_id": "ndufs1",
+      "section_id": "24M_Pfkp",
+      "pla_count": 7733,
+      "marker_positive_PLA": 2878,
+      "partner_count": 956445
+    },
+    {
+      "panel_id": "ndufs1",
+      "section_id": "22M_Hk1",
+      "pla_count": 14984,
+      "marker_positive_PLA": 4190,
+      "partner_count": 850524
+    },
+    {
+      "panel_id": "ndufs1",
+      "section_id": "24M_Hk1",
+      "pla_count": 41237,
+      "marker_positive_PLA": 8762,
+      "partner_count": 1236603
+    },
+    {
+      "panel_id": "ndufs1",
+      "section_id": "21M_Pfkp",
+      "pla_count": 18160,
+      "marker_positive_PLA": 4613,
+      "partner_count": 1087795
+    },
+    {
+      "panel_id": "ndufs1",
+      "section_id": "21M_Hk1",
+      "pla_count": 20478,
+      "marker_positive_PLA": 5366,
+      "partner_count": 1274319
+    },
+    {
+      "panel_id": "ndufs1",
+      "section_id": "23M_Hk1",
+      "pla_count": 72369,
+      "marker_positive_PLA": 11900,
+      "partner_count": 1203723
+    },
+    {
+      "panel_id": "ndufs1",
+      "section_id": "23M_Pfkp",
+      "pla_count": 45123,
+      "marker_positive_PLA": 8069,
+      "partner_count": 1041046
+    },
+    {
+      "panel_id": "neun",
+      "section_id": "22F_Pfkp",
+      "pla_count": 11589,
+      "marker_positive_PLA": 8311,
+      "partner_count": 49442
+    },
+    {
+      "panel_id": "neun",
+      "section_id": "21F_Pfkp",
+      "pla_count": 23857,
+      "marker_positive_PLA": 16008,
+      "partner_count": 47609
+    },
+    {
+      "panel_id": "neun",
+      "section_id": "22F_Hk1",
+      "pla_count": 12644,
+      "marker_positive_PLA": 9141,
+      "partner_count": 55766
+    },
+    {
+      "panel_id": "neun",
+      "section_id": "21F_Hk1",
+      "pla_count": 33438,
+      "marker_positive_PLA": 21003,
+      "partner_count": 61266
+    },
+    {
+      "panel_id": "neun",
+      "section_id": "22M_Pfkp",
+      "pla_count": 8412,
+      "marker_positive_PLA": 3966,
+      "partner_count": 36007
+    },
+    {
+      "panel_id": "neun",
+      "section_id": "24M_Pfkp",
+      "pla_count": 7733,
+      "marker_positive_PLA": 5063,
+      "partner_count": 41033
+    },
+    {
+      "panel_id": "neun",
+      "section_id": "22M_Hk1",
+      "pla_count": 14984,
+      "marker_positive_PLA": 9597,
+      "partner_count": 40213
+    },
+    {
+      "panel_id": "neun",
+      "section_id": "24M_Hk1",
+      "pla_count": 41237,
+      "marker_positive_PLA": 29708,
+      "partner_count": 49184
+    },
+    {
+      "panel_id": "neun",
+      "section_id": "21M_Pfkp",
+      "pla_count": 18160,
+      "marker_positive_PLA": 1342,
+      "partner_count": 14708
+    },
+    {
+      "panel_id": "neun",
+      "section_id": "23M_Pfkp",
+      "pla_count": 45123,
+      "marker_positive_PLA": 24191,
+      "partner_count": 45626
+    },
+    {
+      "panel_id": "neun",
+      "section_id": "21M_Hk1",
+      "pla_count": 20478,
+      "marker_positive_PLA": 1346,
+      "partner_count": 13017
+    },
+    {
+      "panel_id": "neun",
+      "section_id": "23M_Hk1",
+      "pla_count": 72369,
+      "marker_positive_PLA": 21495,
+      "partner_count": 25446
+    },
+    {
+      "panel_id": "pv",
+      "section_id": "22F_Pfkp",
+      "pla_count": 11589,
+      "marker_positive_PLA": 2041,
+      "partner_count": 133764
+    },
+    {
+      "panel_id": "pv",
+      "section_id": "21F_Pfkp",
+      "pla_count": 23857,
+      "marker_positive_PLA": 4027,
+      "partner_count": 109149
+    },
+    {
+      "panel_id": "pv",
+      "section_id": "22F_Hk1",
+      "pla_count": 12644,
+      "marker_positive_PLA": 1698,
+      "partner_count": 150236
+    },
+    {
+      "panel_id": "pv",
+      "section_id": "21F_Hk1",
+      "pla_count": 33438,
+      "marker_positive_PLA": 4414,
+      "partner_count": 134407
+    },
+    {
+      "panel_id": "pv",
+      "section_id": "22M_Pfkp",
+      "pla_count": 8412,
+      "marker_positive_PLA": 2148,
+      "partner_count": 112163
+    },
+    {
+      "panel_id": "pv",
+      "section_id": "24M_Pfkp",
+      "pla_count": 7733,
+      "marker_positive_PLA": 1878,
+      "partner_count": 94737
+    },
+    {
+      "panel_id": "pv",
+      "section_id": "22M_Hk1",
+      "pla_count": 14984,
+      "marker_positive_PLA": 2853,
+      "partner_count": 137359
+    },
+    {
+      "panel_id": "pv",
+      "section_id": "24M_Hk1",
+      "pla_count": 41237,
+      "marker_positive_PLA": 7154,
+      "partner_count": 125221
+    },
+    {
+      "panel_id": "pv",
+      "section_id": "21M_Pfkp",
+      "pla_count": 18160,
+      "marker_positive_PLA": 2563,
+      "partner_count": 150828
+    },
+    {
+      "panel_id": "pv",
+      "section_id": "23M_Pfkp",
+      "pla_count": 45123,
+      "marker_positive_PLA": 6865,
+      "partner_count": 134586
+    },
+    {
+      "panel_id": "pv",
+      "section_id": "21M_Hk1",
+      "pla_count": 20478,
+      "marker_positive_PLA": 2353,
+      "partner_count": 156253
+    },
+    {
+      "panel_id": "pv",
+      "section_id": "23M_Hk1",
+      "pla_count": 72369,
+      "marker_positive_PLA": 9470,
+      "partner_count": 146487
+    },
+    {
+      "panel_id": "sdha",
+      "section_id": "22F_Pfkp",
+      "pla_count": 11589,
+      "marker_positive_PLA": 3713,
+      "partner_count": 502875
+    },
+    {
+      "panel_id": "sdha",
+      "section_id": "21F_Pfkp",
+      "pla_count": 23857,
+      "marker_positive_PLA": 4737,
+      "partner_count": 645489
+    },
+    {
+      "panel_id": "sdha",
+      "section_id": "22F_Hk1",
+      "pla_count": 12644,
+      "marker_positive_PLA": 3068,
+      "partner_count": 626324
+    },
+    {
+      "panel_id": "sdha",
+      "section_id": "21F_Hk1",
+      "pla_count": 33438,
+      "marker_positive_PLA": 5846,
+      "partner_count": 753790
+    },
+    {
+      "panel_id": "sdha",
+      "section_id": "22M_Pfkp",
+      "pla_count": 8412,
+      "marker_positive_PLA": 2700,
+      "partner_count": 453851
+    },
+    {
+      "panel_id": "sdha",
+      "section_id": "24M_Pfkp",
+      "pla_count": 7733,
+      "marker_positive_PLA": 2666,
+      "partner_count": 603348
+    },
+    {
+      "panel_id": "sdha",
+      "section_id": "22M_Hk1",
+      "pla_count": 14984,
+      "marker_positive_PLA": 4166,
+      "partner_count": 538897
+    },
+    {
+      "panel_id": "sdha",
+      "section_id": "24M_Hk1",
+      "pla_count": 41237,
+      "marker_positive_PLA": 7793,
+      "partner_count": 811760
+    },
+    {
+      "panel_id": "sdha",
+      "section_id": "21M_Pfkp",
+      "pla_count": 18160,
+      "marker_positive_PLA": 4209,
+      "partner_count": 765727
+    },
+    {
+      "panel_id": "sdha",
+      "section_id": "23M_Pfkp",
+      "pla_count": 45123,
+      "marker_positive_PLA": 6391,
+      "partner_count": 624524
+    },
+    {
+      "panel_id": "sdha",
+      "section_id": "21M_Hk1",
+      "pla_count": 20478,
+      "marker_positive_PLA": 4791,
+      "partner_count": 844148
+    },
+    {
+      "panel_id": "sdha",
+      "section_id": "23M_Hk1",
+      "pla_count": 72369,
+      "marker_positive_PLA": 9246,
+      "partner_count": 700990
+    },
+    {
+      "panel_id": "cfos",
+      "section_id": "22F_Pfkp",
+      "pla_count": 11589,
+      "marker_positive_PLA": 182,
+      "partner_count": 4126
+    },
+    {
+      "panel_id": "cfos",
+      "section_id": "21F_Pfkp",
+      "pla_count": 23857,
+      "marker_positive_PLA": 255,
+      "partner_count": 6183
+    },
+    {
+      "panel_id": "cfos",
+      "section_id": "22F_Hk1",
+      "pla_count": 12644,
+      "marker_positive_PLA": 332,
+      "partner_count": 4306
+    },
+    {
+      "panel_id": "cfos",
+      "section_id": "21F_Hk1",
+      "pla_count": 33438,
+      "marker_positive_PLA": 317,
+      "partner_count": 3982
+    },
+    {
+      "panel_id": "cfos",
+      "section_id": "22M_Pfkp",
+      "pla_count": 8412,
+      "marker_positive_PLA": 751,
+      "partner_count": 40514
+    },
+    {
+      "panel_id": "cfos",
+      "section_id": "24M_Pfkp",
+      "pla_count": 7733,
+      "marker_positive_PLA": 453,
+      "partner_count": 21881
+    },
+    {
+      "panel_id": "cfos",
+      "section_id": "22M_Hk1",
+      "pla_count": 14984,
+      "marker_positive_PLA": 1402,
+      "partner_count": 52864
+    },
+    {
+      "panel_id": "cfos",
+      "section_id": "24M_Hk1",
+      "pla_count": 41237,
+      "marker_positive_PLA": 4315,
+      "partner_count": 33969
+    },
+    {
+      "panel_id": "cfos",
+      "section_id": "21M_Pfkp",
+      "pla_count": 18160,
+      "marker_positive_PLA": 3971,
+      "partner_count": 130832
+    },
+    {
+      "panel_id": "cfos",
+      "section_id": "23M_Pfkp",
+      "pla_count": 45123,
+      "marker_positive_PLA": 13933,
+      "partner_count": 111854
+    },
+    {
+      "panel_id": "cfos",
+      "section_id": "21M_Hk1",
+      "pla_count": 20478,
+      "marker_positive_PLA": 4965,
+      "partner_count": 127625
+    },
+    {
+      "panel_id": "cfos",
+      "section_id": "23M_Hk1",
+      "pla_count": 72369,
+      "marker_positive_PLA": 24564,
+      "partner_count": 186818
+    },
+    {
+      "panel_id": "ptdp43",
+      "section_id": "22F_Pfkp",
+      "pla_count": 11589,
+      "marker_positive_PLA": 2320,
+      "partner_count": 167243
+    },
+    {
+      "panel_id": "ptdp43",
+      "section_id": "21F_Pfkp",
+      "pla_count": 23857,
+      "marker_positive_PLA": 6033,
+      "partner_count": 125174
+    },
+    {
+      "panel_id": "ptdp43",
+      "section_id": "22F_Hk1",
+      "pla_count": 12644,
+      "marker_positive_PLA": 4417,
+      "partner_count": 185978
+    },
+    {
+      "panel_id": "ptdp43",
+      "section_id": "21F_Hk1",
+      "pla_count": 33438,
+      "marker_positive_PLA": 13403,
+      "partner_count": 155765
+    },
+    {
+      "panel_id": "ptdp43",
+      "section_id": "22M_Pfkp",
+      "pla_count": 8412,
+      "marker_positive_PLA": 1437,
+      "partner_count": 164186
+    },
+    {
+      "panel_id": "ptdp43",
+      "section_id": "24M_Pfkp",
+      "pla_count": 7733,
+      "marker_positive_PLA": 2126,
+      "partner_count": 125705
+    },
+    {
+      "panel_id": "ptdp43",
+      "section_id": "22M_Hk1",
+      "pla_count": 14984,
+      "marker_positive_PLA": 4907,
+      "partner_count": 212696
+    },
+    {
+      "panel_id": "ptdp43",
+      "section_id": "24M_Hk1",
+      "pla_count": 41237,
+      "marker_positive_PLA": 22278,
+      "partner_count": 179952
+    },
+    {
+      "panel_id": "ptdp43",
+      "section_id": "21M_Pfkp",
+      "pla_count": 18160,
+      "marker_positive_PLA": 3641,
+      "partner_count": 186496
+    },
+    {
+      "panel_id": "ptdp43",
+      "section_id": "23M_Pfkp",
+      "pla_count": 45123,
+      "marker_positive_PLA": 20513,
+      "partner_count": 147288
+    },
+    {
+      "panel_id": "ptdp43",
+      "section_id": "21M_Hk1",
+      "pla_count": 20478,
+      "marker_positive_PLA": 5650,
+      "partner_count": 206092
+    },
+    {
+      "panel_id": "ptdp43",
+      "section_id": "23M_Hk1",
+      "pla_count": 72369,
+      "marker_positive_PLA": 36810,
+      "partner_count": 177826
+    },
+    {
+      "panel_id": "vglut2",
+      "section_id": "22F_Pfkp",
+      "pla_count": 11589,
+      "marker_positive_PLA": 606,
+      "partner_count": 254996
+    },
+    {
+      "panel_id": "vglut2",
+      "section_id": "21F_Pfkp",
+      "pla_count": 23857,
+      "marker_positive_PLA": 2528,
+      "partner_count": 235034
+    },
+    {
+      "panel_id": "vglut2",
+      "section_id": "22F_Hk1",
+      "pla_count": 12644,
+      "marker_positive_PLA": 571,
+      "partner_count": 309692
+    },
+    {
+      "panel_id": "vglut2",
+      "section_id": "21F_Hk1",
+      "pla_count": 33438,
+      "marker_positive_PLA": 3704,
+      "partner_count": 267867
+    },
+    {
+      "panel_id": "vglut2",
+      "section_id": "22M_Pfkp",
+      "pla_count": 8412,
+      "marker_positive_PLA": 549,
+      "partner_count": 216723
+    },
+    {
+      "panel_id": "vglut2",
+      "section_id": "24M_Pfkp",
+      "pla_count": 7733,
+      "marker_positive_PLA": 481,
+      "partner_count": 188011
+    },
+    {
+      "panel_id": "vglut2",
+      "section_id": "24M_Hk1",
+      "pla_count": 41237,
+      "marker_positive_PLA": 2223,
+      "partner_count": 283306
+    },
+    {
+      "panel_id": "vglut2",
+      "section_id": "22M_Hk1",
+      "pla_count": 14984,
+      "marker_positive_PLA": 879,
+      "partner_count": 275649
+    },
+    {
+      "panel_id": "vglut2",
+      "section_id": "21M_Pfkp",
+      "pla_count": 18160,
+      "marker_positive_PLA": 913,
+      "partner_count": 273894
+    },
+    {
+      "panel_id": "vglut2",
+      "section_id": "23M_Pfkp",
+      "pla_count": 45123,
+      "marker_positive_PLA": 3134,
+      "partner_count": 231285
+    },
+    {
+      "panel_id": "vglut2",
+      "section_id": "21M_Hk1",
+      "pla_count": 20478,
+      "marker_positive_PLA": 1221,
+      "partner_count": 295592
+    },
+    {
+      "panel_id": "vglut2",
+      "section_id": "23M_Hk1",
+      "pla_count": 72369,
+      "marker_positive_PLA": 4227,
+      "partner_count": 236234
+    },
+    {
+      "panel_id": "vglut3",
+      "section_id": "22F_Pfkp",
+      "pla_count": 11589,
+      "marker_positive_PLA": 186,
+      "partner_count": 37564
+    },
+    {
+      "panel_id": "vglut3",
+      "section_id": "21F_Pfkp",
+      "pla_count": 23857,
+      "marker_positive_PLA": 492,
+      "partner_count": 56559
+    },
+    {
+      "panel_id": "vglut3",
+      "section_id": "22F_Hk1",
+      "pla_count": 12644,
+      "marker_positive_PLA": 101,
+      "partner_count": 41886
+    },
+    {
+      "panel_id": "vglut3",
+      "section_id": "21F_Hk1",
+      "pla_count": 33438,
+      "marker_positive_PLA": 748,
+      "partner_count": 48239
+    },
+    {
+      "panel_id": "vglut3",
+      "section_id": "22M_Pfkp",
+      "pla_count": 8412,
+      "marker_positive_PLA": 173,
+      "partner_count": 63841
+    },
+    {
+      "panel_id": "vglut3",
+      "section_id": "24M_Pfkp",
+      "pla_count": 7733,
+      "marker_positive_PLA": 145,
+      "partner_count": 38610
+    },
+    {
+      "panel_id": "vglut3",
+      "section_id": "22M_Hk1",
+      "pla_count": 14984,
+      "marker_positive_PLA": 316,
+      "partner_count": 64773
+    },
+    {
+      "panel_id": "vglut3",
+      "section_id": "24M_Hk1",
+      "pla_count": 41237,
+      "marker_positive_PLA": 913,
+      "partner_count": 66865
+    },
+    {
+      "panel_id": "vglut3",
+      "section_id": "21M_Pfkp",
+      "pla_count": 18160,
+      "marker_positive_PLA": 462,
+      "partner_count": 118517
+    },
+    {
+      "panel_id": "vglut3",
+      "section_id": "23M_Pfkp",
+      "pla_count": 45123,
+      "marker_positive_PLA": 1586,
+      "partner_count": 99363
+    },
+    {
+      "panel_id": "vglut3",
+      "section_id": "21M_Hk1",
+      "pla_count": 20478,
+      "marker_positive_PLA": 638,
+      "partner_count": 109736
+    },
+    {
+      "panel_id": "vglut3",
+      "section_id": "23M_Hk1",
+      "pla_count": 72369,
+      "marker_positive_PLA": 2467,
+      "partner_count": 99491
+    }
+  ]
+}

@@ -26,35 +26,48 @@ function createPlotLifecycle(env) {
  }
  function dimensions(el){const r=el.getBoundingClientRect();if(!(r.width>0&&r.height>0))throw Error('Plot '+(el.id||'(unnamed)')+' has no measurable drawing area');return {width:Math.max(1,Math.round(r.width)),height:Math.max(1,Math.round(r.height))};}
  function axisRanges(layout){const out={};for(const key of Object.keys(layout||{}))if(/^[xy]axis\d*$/.test(key)&&Array.isArray(layout[key]?.range))out[key]=layout[key].range.slice();return out;}
- function saveEvents(r){const el=r.el;if(el.__cometEventsWrapped||typeof el.on!=='function')return;el.__cometEventsWrapped=true;const on=el.on,remove=el.removeAllListeners;
+ function saveEvents(r){const el=r.el;if(el.__cometEventsWrapped||typeof el.on!=='function')return;el.__cometEventsWrapped=true;const on=el.on,remove=el.removeAllListeners,removeOne=el.removeListener;
   el.on=function(name,fn){if(!r.restoring){if(!r.events.has(name))r.events.set(name,[]);if(!r.events.get(name).includes(fn))r.events.get(name).push(fn);}return on.call(this,name,fn);};
   if(remove)el.removeAllListeners=function(name){if(!r.restoring){if(name)r.events.delete(name);else r.events.clear();}return remove.call(this,name);};
+  if(removeOne)el.removeListener=function(name,fn){if(!r.restoring&&r.events.has(name))r.events.set(name,r.events.get(name).filter(f=>f!==fn));return removeOne.call(this,name,fn);};
  }
- async function fit(r,initial){if(r.suspended||!r.el.isConnected||!r.el.data||!r.el.layout)return;const dims=dimensions(r.el),update={width:dims.width,height:dims.height,autosize:false};
+ function releaseHover(el,disposing=false){
+  // Plotly throttles pointer inspection by layout UID. Its public unhover
+  // cancels that work before purge deletes the layout it would later read.
+  if(el?._fullLayout&&P.Fx?.unhover)P.Fx.unhover(el);
+  if(disposing&&el?.querySelectorAll)for(const node of el.querySelectorAll('.draglayer, .draglayer *, .hoverlayer, .hoverlayer *')){
+   // Old native mouseout handlers can fire between purge and DOM detachment.
+   // They belong to the discarded graph; the next Plotly plot installs new ones.
+   node.onmousemove=null;node.onmouseout=null;node.onmouseover=null;
+  }
+ }
+ async function fit(r,initial){if(r.suspended||r.el.__cometMainGestureActive||r.el.__cometAtlasGestureActive||!r.el.isConnected||!r.el.data||!r.el.layout)return;const dims=dimensions(r.el),update={width:dims.width,height:dims.height,autosize:false};
   const ranges=initial?r.ranges:axisRanges(r.el.layout||r.layout);for(const [axis,value]of Object.entries(ranges)){update[axis+'.range']=value.slice();update[axis+'.autorange']=false;}
-  r.fitting=true;try{await original.relayout(r.el,update);}finally{r.fitting=false;}r.lastWidth=dims.width;r.lastHeight=dims.height;
+  r.fitting=true;try{await original.relayout(r.el,update);}finally{r.fitting=false;}r.lastWidth=dims.width;r.lastHeight=dims.height;env.COMET_CRISP_MAPS?.draw(r.el);
  }
  function record(el){let r=records.get(el);if(!r){r={el,events:new Map(),chain:Promise.resolve(),suspended:false,preview:null,shell:null,ranges:{},version:0};records.set(el,r);observed?.observe(el);}return r;}
- function render(kind,value,data,layout,config){const el=target(value);if(!inMain(el))return original[kind](value,data,layout,config);const r=record(el),version=++r.version;
-  r.data=data;r.layout=layout||{};r.config=config||{};r.ranges=axisRanges(layout);r.suspended=false;
+ function render(kind,value,data,layout,config){const el=target(value);if(!inMain(el))return original[kind](value,data,layout,config);const r=record(el),version=++r.version;el.__cometCrispRevision=version;
+  r.data=data;r.sourceData=data;r.layout=layout||{};r.config=config||{};r.ranges=axisRanges(layout);r.suspended=false;
   const job=r.chain.catch(()=>{}).then(()=>withPanel(panelOf(el),async()=>{if(!el.isConnected||version!==r.version)return el;const dims=dimensions(el),next={...(layout||{}),...dims,autosize:false};
    if(kind==='newPlot'){r.events.clear();delete el.__cometEventsWrapped;}
-   await original[kind](el,data,next,config);if(!el.isConnected||version!==r.version)return el;r.suspended=false;saveEvents(r);await frames();await fit(r,true);if(r.preview)r.preview.hidden=true;return el;
+   releaseHover(el,kind==='newPlot');const themedData=env.COMET_UI_THEME?.prepareData(data)||data,displayData=env.COMET_CRISP_MAPS?.prepare(el.id,themedData)||themedData,displayLayout=env.COMET_UI_THEME?.prepareLayout(next)||next;
+   await original[kind](el,displayData,displayLayout,config);if(!el.isConnected||version!==r.version)return el;r.suspended=false;saveEvents(r);await frames();await fit(r,true);env.COMET_CRISP_MAPS?.decorate(el,r.sourceData,kind);env.COMET_UI_THEME?.decoratePlot(el);if(r.preview)r.preview.hidden=true;return el;
   }));r.chain=job;return track(job);
  }
  function removePreview(r){if(r.preview)r.preview.remove();r.preview=null;}
- function purge(el,forget=true){const r=records.get(el);if(r){r.version++;observed?.unobserve(el);removePreview(r);if(forget)records.delete(el);}original.purge(el);}
+ function purge(el,forget=true){const r=records.get(el);if(r){r.version++;observed?.unobserve(el);removePreview(r);if(forget)records.delete(el);}releaseHover(el,true);original.purge(el);}
  function purgeTree(root){if(!root?.contains)return;for(const el of [...records.keys()])if(el!==root&&root.contains(el))purge(el);}
  async function suspend(r){if(r.hydrationPromise)await r.hydrationPromise;if(r.suspended||!r.el.isConnected||!r.el.data?.some(t=>/gl$|^surface$|^mesh3d$|^scatter3d$/.test(t.type||'')))return;
   const version=r.version;try{const url=await P.toImage(r.el,{format:'png',width:r.lastWidth,height:r.lastHeight,scale:1});if(version!==r.version||!r.el.isConnected)return;
    if(!r.shell){const shell=doc.createElement('div');shell.className='comet-plot-shell';r.el.parentNode.insertBefore(shell,r.el);shell.appendChild(r.el);r.shell=shell;}
    if(!r.preview){r.preview=doc.createElement('img');r.preview.className='comet-loaded-preview';r.preview.alt='Loaded scientific plot preview; interactive controls become available when this view opens.';r.preview.setAttribute('aria-hidden','true');r.shell.appendChild(r.preview);}
-   r.preview.src=url;r.preview.hidden=false;if(r.preview.decode)await r.preview.decode();r.data=r.el.data;r.layout=r.el.layout;r.ranges=axisRanges(r.el.layout);r.suspended=true;r.restoring=true;try{original.purge(r.el);}finally{r.restoring=false;}delete r.el.__cometEventsWrapped;
+   r.preview.src=url;r.preview.hidden=false;if(r.preview.decode)await r.preview.decode();r.data=r.el.data;r.layout=r.el.layout;r.ranges=axisRanges(r.el.layout);r.suspended=true;r.restoring=true;try{releaseHover(r.el,true);original.purge(r.el);}finally{r.restoring=false;}delete r.el.__cometEventsWrapped;
   }catch(error){errors.push('Preview '+r.el.id+': '+String(error?.message||error));}
  }
  function hydrate(r){if(r.hydrationPromise)return r.hydrationPromise;if(!r.suspended||!r.el.isConnected)return Promise.resolve();
   const version=r.version,job=r.chain.catch(()=>{}).then(()=>withPanel(panelOf(r.el),async()=>{if(!r.el.isConnected||version!==r.version)return;r.suspended=false;
-   await original.newPlot(r.el,r.data,{...r.layout,...dimensions(r.el),autosize:false},r.config);saveEvents(r);r.restoring=true;try{for(const [name,callbacks]of r.events)for(const callback of callbacks)r.el.on(name,callback);}finally{r.restoring=false;}await frames();await fit(r,true);if(r.preview)r.preview.hidden=true;
+   const restoredLayout={...r.layout,...dimensions(r.el),autosize:false};
+   await original.newPlot(r.el,env.COMET_UI_THEME?.prepareData(r.data)||r.data,env.COMET_UI_THEME?.prepareLayout(restoredLayout)||restoredLayout,r.config);saveEvents(r);r.restoring=true;try{for(const [name,callbacks]of r.events)for(const callback of callbacks)r.el.on(name,callback);}finally{r.restoring=false;}await frames();await fit(r,true);env.COMET_UI_THEME?.decoratePlot(r.el);if(r.preview)r.preview.hidden=true;
   }));r.chain=job;r.hydrationPromise=job;job.then(()=>{r.hydrationPromise=null;},()=>{r.hydrationPromise=null;});return job;
  }
  async function whenIdle(){for(let pass=0;pass<30;pass++){const batch=[...pending];if(batch.length)await Promise.allSettled(batch);await frames();if(!pending.size)return;}throw Error('Plots did not reach a settled state');}

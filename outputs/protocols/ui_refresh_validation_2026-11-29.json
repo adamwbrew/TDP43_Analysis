@@ -1,0 +1,185 @@
+{
+  "status": "passed",
+  "local_date": "2026-11-29",
+  "tests_passed": 230,
+  "browser": {
+    "started": "2026-11-29T22:54:16.579Z",
+    "errors": [],
+    "steps": [
+      {
+        "label": "Light mode and default detail",
+        "time": "2026-11-29T22:54:28.577Z",
+        "value": {
+          "fingerprint": 2108998072,
+          "paper": "#ffffff",
+          "font": "#20394b",
+          "binWidth": 100
+        }
+      },
+      {
+        "label": "Dark mode preserves scientific map",
+        "time": "2026-11-29T22:54:29.924Z",
+        "value": {
+          "fingerprint": 2108998072,
+          "paper": "#18232d",
+          "font": "#e4edf4",
+          "binWidth": 100
+        }
+      },
+      {
+        "label": "Alignment stays fine",
+        "time": "2026-11-29T22:54:32.085Z",
+        "value": {
+          "finest": "100",
+          "current": "1000",
+          "width": [
+            -8000,
+            -7900
+          ],
+          "points": 195150,
+          "paper": "#18232d"
+        }
+      },
+      {
+        "label": "Support stays measured finest",
+        "time": "2026-11-29T22:54:34.251Z",
+        "value": {
+          "paper": "#18232d",
+          "width": [
+            -8000,
+            -7900
+          ]
+        }
+      },
+      {
+        "label": "Atlas finest automatic",
+        "time": "2026-11-29T22:54:35.743Z",
+        "value": {
+          "selected": [
+            "chat",
+            "gfap",
+            "ptdp43"
+          ],
+          "window": [
+            -8000,
+            17000,
+            -12000,
+            12000
+          ],
+          "viewport": null,
+          "actualMapOptions": {
+            "marker": "chat",
+            "measurement": "marker_associated_pla_count",
+            "comparison": "absolute_difference",
+            "width": 100,
+            "window": [
+              -8000,
+              17000,
+              -12000,
+              12000
+            ],
+            "areaCutoff": 0.1,
+            "area_cutoff": 0.1,
+            "_displayPlan": {
+              "window": [
+                -8000,
+                17000,
+                -12000,
+                12000
+              ],
+              "width": 100,
+              "plannedWidth": 100,
+              "coarsened": false,
+              "zoomed": false,
+              "pointDetail": false,
+              "analysisWindow": [
+                -8000,
+                17000,
+                -12000,
+                12000
+              ]
+            }
+          },
+          "width": 100,
+          "ready": true,
+          "datasetLoaded": true,
+          "renderGeneration": 1,
+          "plots": 9
+        }
+      },
+      {
+        "label": "Automatic finest zoom remains active",
+        "time": "2026-11-29T22:54:40.400Z",
+        "value": {
+          "fingerprint": 419688341,
+          "paper": "#18232d",
+          "font": "#e4edf4",
+          "binWidth": 10
+        }
+      },
+      {
+        "label": "Narrow layout",
+        "time": "2026-11-29T22:54:41.967Z",
+        "value": {
+          "inner": 900,
+          "scroll": 900
+        }
+      },
+      {
+        "label": "Keyboard switch returns to light",
+        "time": "2026-11-29T22:54:43.124Z",
+        "value": {
+          "fingerprint": 2108998072,
+          "paper": "#ffffff",
+          "font": "#20394b",
+          "binWidth": 100
+        }
+      },
+      {
+        "label": "Preference persists after reload",
+        "time": "2026-11-29T22:54:55.608Z",
+        "value": {
+          "theme": "dark"
+        }
+      }
+    ],
+    "status": "passed",
+    "finished": "2026-11-29T22:54:55.609Z"
+  },
+  "scope": "Interface hierarchy, local light/dark preference, and independent finest-supported grid policy; Differences alone offers fixed widths.",
+  "unchanged_inputs": [
+    {
+      "path": "metadata/cohort_selection.json",
+      "sha256": "a710f0c4617f4a4c64efdd871828c9ee5b1cb895de914e067392c49b53a90bdc"
+    },
+    {
+      "path": "metadata/selected_section_metadata.csv",
+      "sha256": "fc0c06da6656262c8b624d4309ada8a48fcfc9241261268e41767956b33e5c72"
+    },
+    {
+      "path": "outputs/measurement_features/latest_run.json",
+      "sha256": "182d25d0f873e2213fa4626c81f0267270fe69fb0abb3885c129feef35621327"
+    },
+    {
+      "path": "outputs/exploratory_multiresolution/latest_run.json",
+      "sha256": "cd90f681c7378a31597b572d3389e6259b17648b506f981731de759d0bb4e177"
+    },
+    {
+      "path": "outputs/multimarker/latest_run.json",
+      "sha256": "803b9774212320e17523d920cfc5e98093b128131401e070b9134e0ef1e126ec"
+    },
+    {
+      "path": "outputs/object_geometry/latest_run.json",
+      "sha256": "4f18b059fcbfbc3f7f3c3c0ad4117bb076725fe4dd542dbe8a7b5cfb1075e58d"
+    },
+    {
+      "path": "outputs/app/multimarker_data.json.gz",
+      "sha256": "f0da19053fbe2b1e352558c7e960238369f88d3852b7eee36a349855b021f414"
+    }
+  ],
+  "notebook_code_cells_and_outputs_identical": 11,
+  "notebook_markdown_only": true,
+  "saved_results_modified": false,
+  "theme_changes_measurement_palettes": false,
+  "published": false
+}

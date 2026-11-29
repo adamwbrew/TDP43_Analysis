@@ -1,0 +1,12 @@
+{
+  "started": "2026-11-29T22:17:15.743Z",
+  "errors": [],
+  "tabs": [
+    "differences",
+    "alignment",
+    "coverage",
+    "multimarker"
+  ],
+  "status": "passed",
+  "finished": "2026-11-29T22:17:32.745Z"
+}

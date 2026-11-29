@@ -78,7 +78,10 @@
   const selectedByJob=new Map((app.data.cohort_selection?.sections||[]).map(s=>[String(s.job),s]));
   let detailSection='';
 
-  const payload=()=>app.resolutions[String(app.resolution)];
+  // Alignment always uses the finest saved count grid; the differences control
+  // must never coarsen these source tiles or the unsampled object coordinates.
+  const sourceResolution=()=>String(app.finestResolution??Object.keys(app.resolutions||{}).filter(k=>Number.isFinite(Number(k))&&Number(k)>0).sort((a,b)=>Number(a)-Number(b))[0]??app.resolution);
+  const payload=()=>app.finestCurrent||app.resolutions[sourceResolution()];
   const color=s=>s.snapshot?.color||palette[Math.max(0,animalOrder.indexOf(s.section.animal_id))%palette.length];
   const sectionLabel=s=>s.section.animal_id+' · '+s.section.condition;
   function joinRows(state){
@@ -92,7 +95,7 @@
     }).filter(Boolean);
   }
   function activeCache(entry,frame){
-    const key=app.resolution+'|'+Q('align-arm').value+'|'+frame;
+    const key=sourceResolution()+'|'+Q('align-arm').value+'|'+frame;
     if(cacheKey!==key){cacheKey=key;cache=new Map();}
     const sid=entry.section.section_id;
     if(!cache.has(sid))cache.set(sid,{tile:nativeTileGrid(entry.section,payload().grid,frame)});
@@ -168,12 +171,16 @@
   function installWorkspace(){
     if(Q('alignment-detail-workspace'))return;
     const controls=Q('align-content').closest('.controls');
-    const range=document.createElement('label');range.innerHTML='Linear PLA-count colour range<select id="align-count-range"><option value="full">Full observed section range</option><option value="100">0–100 counts</option><option value="50">0–50 counts</option><option value="25">0–25 counts</option><option value="10">0–10 counts</option></select>';
-    controls.insertBefore(range,controls.querySelector('.buttons'));
-    const points=document.createElement('label');points.innerHTML='Exact-point size<input id="align-point-size" type="range" min=".5" max="4" step=".25" value="1.7">';
-    controls.insertBefore(points,controls.querySelector('.buttons'));
+    const range=document.createElement('label');range.innerHTML='Count colour range<select id="align-count-range"><option value="full">Full observed range</option><option value="100">0–100 counts</option><option value="50">0–50 counts</option><option value="25">0–25 counts</option><option value="10">0–10 counts</option></select>';
+    const points=document.createElement('label');points.innerHTML='Point size<input id="align-point-size" type="range" min=".5" max="4" step=".25" value="1.7">';
+    const display=document.createElement('details');display.className='review-options';display.innerHTML='<summary>Map style</summary>';
+    const displayControls=document.createElement('div');displayControls.className='controls';displayControls.append(range,points);display.appendChild(displayControls);controls.insertBefore(display,controls.querySelector('.buttons'));
     const article=document.createElement('article');article.id='alignment-detail-workspace';article.className='card';article.style.marginTop='18px';
-    article.innerHTML='<div class="padded" style="padding-bottom:0"><h2>Inspect each section in two dimensions.</h2><p style="font-size:12px;color:#61798b">The atlas separates the six animals. Click the overlay for a local window, or inspect one section in detail. Every exported PLA midpoint in the window is retained; fine-bin tiles show exact full-bin PLA counts. Original coordinates remain on hover; no physical scale bar is implied.</p></div><div class="controls" style="border-left:0;border-right:0;border-radius:0;margin:0"><label>Section view<select id="align-detail-layout"><option value="atlas">All six individual sections</option><option value="single">One section · larger view</option></select></label><label>Selected section<select id="align-detail-section"></select></label><label>Click window<select id="align-detail-width"><option value="2000">Close detail</option><option value="4000" selected>Local region</option><option value="8000">Broad region</option></select></label><label style="flex-direction:row;align-items:center;padding-bottom:7px"><input id="align-detail-tiles" type="checkbox" checked>Exact count tiles</label><label style="flex-direction:row;align-items:center;padding-bottom:7px"><input id="align-detail-points" type="checkbox" checked>All PLA midpoint points</label><button id="align-detail-viewport">Use overlay viewport</button><button id="align-detail-reset">Full field · six sections</button></div><div id="alignment-detail-summary" class="readout" style="margin:12px 18px"></div><div id="alignment-detail-plot" style="height:920px"></div><div id="alignment-detail-object" class="caption">Hover a point for its exact section, object ID and source row. Dots represent detections, not microscopy pixels or literal molecules.</div><div class="caption">All six panels share one linear raw-count colour scale and preserve the saved orientation. The view fits exported-object extents without fitting or changing alignment. Native tiles are exact inverse-mapped rectangles under saved translations/reflections. Coverage is uncertain; blank object bins are not proof of absent tissue. The frozen original alignment check remains unchanged.</div>';
+    article.innerHTML=`<div class="padded" style="padding-bottom:0"><h2>Individual sections</h2><p class="mini">Click the overlay to inspect a window, or choose a section below.</p></div>
+    <div class="controls" style="border-left:0;border-right:0;border-radius:0;margin:0"><label>View<select id="align-detail-layout"><option value="atlas">Six sections</option><option value="single">One section</option></select></label><label>Section<select id="align-detail-section"></select></label><label>Window<select id="align-detail-width"><option value="2000">Close</option><option value="4000" selected>Local</option><option value="8000">Broad</option></select></label><button id="align-detail-viewport">Use map zoom</button><button id="align-detail-reset">Reset to full field</button><details class="review-options"><summary>Layers</summary><div class="controls"><label style="flex-direction:row;align-items:center"><input id="align-detail-tiles" type="checkbox" checked>Count tiles</label><label style="flex-direction:row;align-items:center"><input id="align-detail-points" type="checkbox" checked>PLA points</label></div></details></div>
+    <div id="alignment-detail-summary" class="readout" style="margin:12px 18px"></div><div id="alignment-detail-plot" style="height:920px"></div>
+    <details class="review-help"><summary>Source object details</summary><div id="alignment-detail-object" class="caption">Inspect a PLA point to read its section, object ID, native coordinates and source row. Full values also appear in the table below the map.</div></details>
+    <details class="review-help"><summary>How to read alignment</summary><div class="caption"><p>All exported PLA midpoints in each selected window are retained. Dots are detection locations, not microscopy pixels, measured centroids or literal molecules. The finest saved count grid is used automatically.</p><p>Count tiles retain exact full-bin PLA counts. All twelve sections share a linear section-count colour range; clipped colours leave the numerical values unchanged. Overlay colour blending is not a condition mean. Use the condition-comparison tab for calculated group means and differences.</p><p>Native tiles are exact inverse-mapped rectangles under the saved translations/reflections. The viewport fits object extents without changing alignment. Saved anchors, cues and the original alignment check remain unchanged. Coverage is uncertain: exported detections and blank object bins do not establish tissue boundaries or tissue absence. No physical scale bar or serial-section depth is implied.</p></div></details>`;
     Q('alignment-content').querySelector('.alignment-layout').insertAdjacentElement('afterend',article);
     for(const id of ['align-count-range','align-point-size'])Q(id).oninput=()=>{pointSize=Number(Q('align-point-size').value);app.renderAlignment();};
     for(const id of ['align-detail-layout','align-detail-section','align-detail-width','align-detail-tiles','align-detail-points'])Q(id).oninput=()=>{detailSection=Q('align-detail-section').value;renderDetail();};
@@ -186,11 +193,11 @@
       roi={...(Q('align-frame').value==='native'?forwardRect(entry,rect):rect),arm:Q('align-arm').value};renderDetail();
     };
     const sidebar=Q('alignment-content').querySelector('.sidebar > div');
-    if(sidebar)sidebar.innerHTML='<h3>Two-dimensional section review</h3><p>Fine-grid raw counts and every exported PLA midpoint are shown in the saved orientation. All twelve sections share one count-colour range at each selected level of detail.</p><p><strong>Overlay is for comparison.</strong> Blending colours is not a condition mean. The separate section panels expose individual contributions; the comparison tab contains the calculated condition averages.</p><p><strong>Coverage is uncertain.</strong> Observed detections are not a tissue boundary. No serial-section or physical-depth reconstruction is used.</p>';
+    if(sidebar)sidebar.innerHTML='<h3>Sections</h3><p class="mini">Choose layers to compare their placement. Click the map for individual-section detail.</p>';
     const downloads=document.createElement('div');downloads.className='downloads';downloads.style.paddingTop='12px';
     for(const figure of app.data.review_figures||[])if(figure.id?.startsWith('alignment_detail_')&&figure.data_url){
       const link=document.createElement('a');link.href=figure.data_url;link.download=figure.filename||figure.id+'.png';link.textContent='Download full-point '+(figure.id.includes('pfkp')?'PFKP':'HK1')+' atlas · 600 DPI';downloads.appendChild(link);
-    }if(downloads.children.length)article.appendChild(downloads);
+    }if(downloads.children.length){const saved=document.createElement('details');saved.className='review-help';saved.innerHTML='<summary>Saved figures</summary>';saved.appendChild(downloads);article.appendChild(saved);}
   }
   function currentEntries(){return joinRows(app.getAlignmentState()).sort((a,b)=>animalOrder.indexOf(a.section.animal_id)-animalOrder.indexOf(b.section.animal_id));}
   function forwardRect(entry,rect){
@@ -221,7 +228,7 @@
     const single=Q('align-detail-layout').value==='single',chosen=single?entries.filter(e=>e.section.section_id===detailSection):entries;
     const frame=Q('align-frame').value,limits=countLimit(),traces=[],annotations=[],layout={
       template:'plotly_white',paper_bgcolor:'white',plot_bgcolor:'#e7edf2',font:{family:'Arial',size:10,color:'#466a83'},
-      margin:{l:20,r:85,b:20,t:48},showlegend:false,dragmode:'zoom',uirevision:'detail-'+app.resolution+'-'+Q('align-arm').value+'-'+frame+'-'+JSON.stringify(roi)+'-'+single};
+      margin:{l:20,r:85,b:20,t:48},showlegend:false,dragmode:'zoom',uirevision:'detail-'+sourceResolution()+'-'+Q('align-arm').value+'-'+frame+'-'+JSON.stringify(roi)+'-'+single};
     let shown=0,clipped=0;
     chosen.forEach((entry,index)=>{
       const axis=index===0?'':String(index+1),xref='x'+axis,yref='y'+axis;
@@ -239,12 +246,12 @@
       annotations.push({xref:'paper',yref:'paper',x:(dx[0]+dx[1])/2,y:dy[1]+.045,text:'<b>'+esc(sectionLabel(entry))+'</b> · '+num(indexes.length)+' PLA points',showarrow:false,font:{size:11},xanchor:'center'});
     });
     layout.annotations=annotations;Q('alignment-detail-plot').style.height=single?'700px':'940px';
-    Q('alignment-detail-summary').textContent=num(shown)+' exact PLA midpoint proxies in '+(roi?'the selected aligned window':'the full field')+' · '+(single?'one section':'six separate sections')+' · '+(Q('align-detail-tiles').checked&&limits.limit<limits.maximum?num(clipped)+' full-field section-bins beyond colour range; exact hover values retained':'full linear section-count range')+'. '+(roi?'Tiles retain their full-bin counts; points are selected by viewport.':'No point sampling.');
+    Q('alignment-detail-summary').textContent=num(shown)+' PLA midpoints · '+(single?'1 section':'6 sections')+' · '+sourceResolution()+'-unit count bins · '+(roi?'selected window':'full field')+' · no sampling · coverage uncertain'+(Q('align-detail-tiles').checked&&limits.limit<limits.maximum?' · '+num(clipped)+' full-field bins colour-clipped':'');
     await Plotly.react('alignment-detail-plot',traces,layout,config);
     if(generation!==detailGeneration)return;
-    const plot=Q('alignment-detail-plot');plot.removeAllListeners?.('plotly_hover');
-    plot.on('plotly_hover',event=>{const p=event.points?.[0];if(p?.data?.meta?.kind==='points')Q('alignment-detail-object').textContent=p.data.meta.section_id+' · Object Id '+p.customdata[0]+' · source row '+p.customdata[1]+' · native ('+num(p.customdata[2])+', '+num(p.customdata[3])+') · current bin PLA '+p.customdata[4]+', ChAT '+p.customdata[5]+'. Bounding-box midpoint proxy; not a measured centroid.';});
+    const plot=Q('alignment-detail-plot');plot.removeListener?.('plotly_hover',inspectDetailPoint);plot.on('plotly_hover',inspectDetailPoint);
   }
+  function inspectDetailPoint(event){const p=event.points?.[0];if(p?.data?.meta?.kind==='points')Q('alignment-detail-object').textContent=p.data.meta.section_id+' · Object Id '+p.customdata[0]+' · source row '+p.customdata[1]+' · native ('+num(p.customdata[2])+', '+num(p.customdata[3])+') · current bin PLA '+p.customdata[4]+', ChAT '+p.customdata[5]+'. Bounding-box midpoint proxy; not a measured centroid.';}
   async function renderAlignmentNow(generation){
     const current=payload(),state=app.getAlignmentState(),entries=joinRows(state);
     if(!current||!entries.length||entries.length!==state.rows.length||entries.some(e=>!e.points))return false;
@@ -279,7 +286,7 @@
     }
     const pair=axisPair(frame,extent,'x'),layout={template:'plotly_white',paper_bgcolor:'white',plot_bgcolor:'#e7edf2',font:{family:'Arial',size:11,color:'#446a84'},
       margin:{l:20,r:95,b:20,t:25},showlegend:false,dragmode:'zoom',
-      xaxis:pair.x,yaxis:pair.y,uirevision:'alignment-detail-'+app.resolution+'-'+Q('align-arm').value+'-'+frame+'-'+flat+'-'+state.cameraRevision,
+      xaxis:pair.x,yaxis:pair.y,uirevision:'alignment-detail-'+sourceResolution()+'-'+Q('align-arm').value+'-'+frame+'-'+flat+'-'+state.cameraRevision,
       scene:{xaxis:{title:{text:(frame==='native'?'Native':'Fixed aligned')+' X · export units'},range:pair.x.range,nticks:5},
         yaxis:{title:{text:(frame==='native'?'Native':'Fixed aligned')+' Y · preserved direction'},range:pair.y.range,nticks:5},
         zaxis:{title:{text:'Layer separation · display only'},showticklabels:false},aspectmode:'manual',
@@ -290,13 +297,13 @@
     Q('alignment-plot').style.height=flat?'760px':'780px';
     Q('opacity-label').textContent=Math.round(opacity*100)+'%';Q('spacing-control').hidden=flat;
     Q('alignment-title').textContent='TDP43–'+Q('align-arm').value+' · detailed '+(frame==='native'?'native coordinates':'unchanged fixed frame');
-    Q('alignment-subtitle').textContent=chosen.length+' / '+entries.length+' sections'+(dots?' · all '+num(visiblePointCount)+' visible-section PLA points':'')+' · two-dimensional view · no sampling';
-    Q('alignment-tag').textContent='Fine grid + source objects';
-    Q('alignment-caption').textContent=(dots?'Every PLA midpoint in the visible sections is shown. ':'')+(tiles?'Tiles retain exact section counts; ChAT-only bins contain PLA=0. ':'')+(support?'Section colours identify observed detections. ':'')+(limits.limit<limits.maximum&&tiles&&!support?num(clipped)+' visible-section bins exceed the linear display range 0–'+num(limits.limit)+'; hover values remain uncapped. ':'')+'Overlay blending is not a condition mean. Saved anchors and cues remain unchanged. The viewport fits exported objects without changing coordinates. Coverage is uncertain. Click for the linked section window below.';
+    Q('alignment-subtitle').textContent=chosen.length+' / '+entries.length+' sections'+(dots?' · all '+num(visiblePointCount)+' visible-section PLA points':'')+' · coverage uncertain';
+    Q('alignment-tag').textContent=sourceResolution()+'-unit bins + exact objects';
+    Q('alignment-caption').textContent=(support?'Colours identify sections. ':'')+(tiles?sourceResolution()+'-unit section counts. ':'')+(dots?'All visible-section PLA points; no sampling. ':'')+(limits.limit<limits.maximum&&tiles&&!support?num(clipped)+' bins colour-clipped at '+num(limits.limit)+'; values retained. ':'')+'Placement overlay · coverage uncertain · click to inspect.';
     await Plotly.react('alignment-plot',traces,layout,config);
     if(generation!==mainGeneration)return true;
-    const plot=Q('alignment-plot');plot.removeAllListeners?.('plotly_click');plot.on('plotly_click',selectPoint);
-    lastRenderContext=app.mode+'|'+app.resolution+'|'+Q('align-arm').value;
+    const plot=Q('alignment-plot');plot.removeListener?.('plotly_click',selectPoint);plot.on('plotly_click',selectPoint);
+    lastRenderContext=app.mode+'|'+sourceResolution()+'|'+Q('align-arm').value;
     await renderDetail();return true;
   }
   function detailedAlignment(){
@@ -314,7 +321,7 @@
   app.alignmentRenderer=detailedAlignment;
   Object.assign(pure,{render:detailedAlignment,renderDetail,get roi(){return roi;}});
   document.addEventListener('comet:viewchange',event=>{if(event.detail?.tab==='alignment'){
-    const context=app.mode+'|'+app.resolution+'|'+Q('align-arm').value;
+    const context=app.mode+'|'+sourceResolution()+'|'+Q('align-arm').value;
     if(context!==lastRenderContext||!Q('alignment-plot')?.data||!Q('alignment-detail-plot')?.data)app.renderAlignment();
     else Plotly.Plots.resize('alignment-detail-plot');
   }});

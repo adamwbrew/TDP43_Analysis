@@ -1,6 +1,6 @@
-"""Build the exploratory maps and separately retained strict PDF views.
+"""Build the current exploratory maps and preserved alignment review.
 
-The numerical core payload supplies differences and tissue-valid section counts.
+Historical strict-method payloads are retained as provenance, not selectable app views.
 A separately traced historical snapshot may reproduce saved transforms for review;
 its approval and study scope stay visible and it never supplies a tissue mask.
 """
@@ -8,6 +8,7 @@ from pathlib import Path
 import base64
 import hashlib
 import json
+import re
 from plotly.offline import get_plotlyjs
 import sys
 
@@ -15,6 +16,74 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from comet_spatial.measurement_features import ensure_spatial_feature_cache
 from comet_spatial.context_geometry import build_context_geometry
+
+
+def compact_object_geometry(root, points):
+    """Keep measured box dimensions once, indexed to the verified midpoint cache.
+
+    The complete original/aligned extrema remain in the immutable geometry run.
+    In the app a rectangle is reconstructed around its corresponding midpoint;
+    a bounding box is never treated as a segmented object contour.
+    """
+    pointer=Path(root)/'outputs/object_geometry/latest_run.json'
+    if not pointer.is_file():
+        return None
+    import numpy as np
+    from comet_spatial.object_geometry import load_object_geometry
+    geometry=load_object_geometry(root)
+    by_id={p['section_id']:p for p in points}
+    compact=[]
+    for g in geometry['sections']:
+        p=by_id.get(g['section_id'])
+        if p is None or p.get('source_sha256')!=g['source_sha256']:
+            raise ValueError('Exported geometry does not match the selected point source')
+        x0,x1,y0,y1=[np.asarray(g[key],float) for key in ('xmin','xmax','ymin','ymax')]
+        if any(len(a)!=len(p['x']) for a in (x0,x1,y0,y1)):
+            raise ValueError('Exported geometry must index every selected PLA exactly once')
+        if not (np.allclose((x0+x1)/2,p['x'],rtol=0,atol=1e-9) and np.allclose((y0+y1)/2,p['y'],rtol=0,atol=1e-9)):
+            raise ValueError('Exported bounding-box midpoints differ from the preserved coordinates')
+        compact.append({'section_id':g['section_id'],'source_sha256':g['source_sha256'],
+            'width':(x1-x0).tolist(),'height':(y1-y0).tolist(),
+            'native_width':(np.asarray(g['native_xmax'])-np.asarray(g['native_xmin'])).tolist(),
+            'native_height':(np.asarray(g['native_ymax'])-np.asarray(g['native_ymin'])).tolist()})
+    return {'schema_version':'comet-object-dimensions-v1','sections':compact,
+        'validation':geometry['validation'],'representation':'Actual exported box dimensions centered on the matching midpoint; not segmentation contours'}
+
+
+def multimarker_extension(root):
+    """Attach the selected, hash-verified local atlas without changing old data.
+
+    Gzip is retained until the browser opens the atlas. Coordinates are shared
+    once in that bundle; partner detections use sufficient spatial summaries.
+    No raw inputs or cloud requests are needed when viewing the saved app.
+    """
+    pointer = Path(root) / 'outputs/multimarker/latest_run.json'
+    if not pointer.is_file():
+        return '', '', ''
+    from comet_spatial.multimarker_data import load_multimarker
+    dataset = load_multimarker(root)
+    import gzip
+    raw = json.dumps(dataset, ensure_ascii=False, allow_nan=False,
+                     separators=(',', ':')).encode('utf-8')
+    encoded = base64.b64encode(gzip.compress(raw, compresslevel=6, mtime=0)).decode('ascii')
+    scripts = Path(__file__).parent
+    registry = (scripts.parent / 'metadata/multimarker_calculations.json').read_text().replace('<', '\\u003c')
+    fragment = (scripts / 'comet_multimarker_explorer.html').read_text()
+    tab = '<button id="tab-multimarker" data-tab="multimarker" role="tab" aria-selected="false" aria-controls="panel-multimarker">Multi-marker atlas</button>'
+    javascript = ('<script type="application/json" id="comet-multimarker-registry">' + registry + '</script>'
+        '<script type="application/octet-stream" id="comet-multimarker-data">' + encoded + '</script>'
+        '<script>' + (scripts / 'comet_multimarker_engine.js').read_text() + '</script>'
+        '<script>' + (scripts / 'comet_multimarker_ui.js').read_text() + '</script>'
+        '<script>window.COMET_MULTIMARKER_READY=window.COMET_MULTIMARKER_UI.init({contextGeometry:window.COMET_CORE_EXPLORER.data.context_geometry,objectGeometry:window.COMET_CORE_EXPLORER.data.object_geometry});'
+        'window.COMET_MULTIMARKER_READY.catch(error=>console.error("Multi-marker atlas:",error));'
+        'const mmOriginalHeading=document.getElementById("page-heading").textContent;'
+        'const mmOriginalDescription=document.getElementById("page-description").textContent;'
+        'document.addEventListener("comet:viewchange",event=>{const active=event.detail.tab==="multimarker";'
+        'document.getElementById("legacy-global-controls").hidden=active;'
+        'document.getElementById("page-heading").textContent=mmOriginalHeading;'
+        'document.getElementById("page-description").textContent=mmOriginalDescription;'
+        'if(active)window.COMET_MULTIMARKER_UI.onVisible();});</script>')
+    return tab, fragment, javascript
 
 
 def load_exploratory(root):
@@ -202,6 +271,7 @@ def build(root=ROOT):
     feature_pointer=root/'outputs/measurement_features/latest_run.json'
     feature_payload_sha256=json.loads(feature_pointer.read_text()).get('payload_sha256') if measurement_features else None
     context_geometry = build_context_geometry(multiresolution)
+    object_geometry = compact_object_geometry(root, multiresolution.get('pla_points', []))
     if context_geometry:
         context_path=root/'outputs/comet_core/context_geometry.json'
         context_path.parent.mkdir(parents=True,exist_ok=True)
@@ -225,14 +295,21 @@ def build(root=ROOT):
             "measurement_features": measurement_features,
             "measurement_feature_payload_sha256": feature_payload_sha256,
             "context_geometry": context_geometry,
+            "object_geometry": object_geometry,
             "alignment_replay_validation": {**replay_validation, "display_claim_verified": replay_verified},
             "asset_audit": {k: v for k, v in audit.items() if k != "saved_app_snapshot"}}
     encoded = json.dumps(data, ensure_ascii=False, allow_nan=False,
                          separators=(",", ":")).replace("<", "\\u003c")
     source = (Path(__file__).parent / "comet_core_explorer.html").read_text()
+    source = source.replace('</head>', '<style id="comet-ui-theme-css">' +
+        (Path(__file__).parent / 'comet_ui_theme.css').read_text() + '</style></head>', 1)
+    source = source.replace('<script id="comet-plot-lifecycle-js">',
+        '<script id="comet-ui-theme-js">__UI_THEME_JS__</script><script id="comet-plot-lifecycle-js">')
+    source = source.replace('<script id="comet-plot-lifecycle-js">',
+        '<script id="comet-crisp-maps-js">__CRISP_MAPS_JS__</script><script id="comet-plot-lifecycle-js">')
     # Independent modules are embedded before the core script and need no network.
     source=source.replace('<script id="comet-measurement-engine-js">__MEASUREMENT_ENGINE_JS__</script>',
-        '<script id="comet-measurement-engine-js">__MEASUREMENT_ENGINE_JS__</script><script id="comet-vector-export-js">__VECTOR_EXPORT_JS__</script><script id="comet-detail-grid-js">__DETAIL_GRID_JS__</script>')
+        '<script id="comet-measurement-engine-js">__MEASUREMENT_ENGINE_JS__</script><script id="comet-vector-export-js">__VECTOR_EXPORT_JS__</script><script id="comet-detail-grid-js">__DETAIL_GRID_JS__</script><script id="comet-adaptive-zoom-js">__ADAPTIVE_ZOOM_JS__</script>')
     page = source.replace("__PLOTLY__", get_plotlyjs()).replace("__PAYLOAD__", encoded)
     # Embed the local review renderers so the exported app remains fully offline.
     # These modules reuse saved numerical payloads; they never recalculate counts
@@ -240,20 +317,40 @@ def build(root=ROOT):
     for token, filename in (("__MEASUREMENT_ENGINE_JS__", "comet_measurements.js"),
                             ("__VECTOR_EXPORT_JS__", "comet_vector_export.js"),
                             ("__DETAIL_GRID_JS__", "comet_detail_grid.js"),
+                            ("__ADAPTIVE_ZOOM_JS__", "comet_adaptive_zoom.js"),
+                            ("__CRISP_MAPS_JS__", "comet_crisp_maps.js"),
+                            ("__UI_THEME_JS__", "comet_ui_theme.js"),
                             ("__MEASUREMENT_CONTROLS_JS__", "comet_measurement_controls.js"),
                             ("__PLOT_LIFECYCLE_JS__", "comet_plot_lifecycle.js"),
                             ("__SUPPORT_DETAIL_JS__", "comet_support_detail.js"),
                             ("__ALIGNMENT_DETAIL_JS__", "comet_alignment_detail.js")):
         if token in page:
             page = page.replace(token, (Path(__file__).parent / filename).read_text())
+    tab, fragment, extension_js = multimarker_extension(root)
+    if tab:
+        page = page.replace('</nav>', tab + '</nav>', 1)
+        page = page.replace('<footer class="footer">', fragment + '<footer class="footer">', 1)
+        page = page.replace('</body>', extension_js + '</body>', 1)
     output = root / "outputs/app/index.html"
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(page)
+    # Optional lower-HTML-memory launch through the existing loopback server.
+    # The ordinary index remains fully self-contained for double-click viewing.
+    match = re.search(r'<script type="application/octet-stream" id="comet-multimarker-data">([A-Za-z0-9+/=]+)</script>', page)
+    if match:
+        (output.parent/'multimarker_data.json.gz').write_bytes(base64.b64decode(match.group(1)))
+        local_script = '<script type="application/octet-stream" id="comet-multimarker-data" data-src="multimarker_data.json.gz"></script>'
+        local_page = page[:match.start()] + local_script + page[match.end():]
+        (output.parent/'index-local.html').write_text(local_page)
+    from scripts.build_app_bundle import build_bundle
+    bundle = build_bundle(root)
     current_resolution = multiresolution.get("resolutions", {}).get(str(multiresolution.get("default_resolution", 100)), {})
-    current_status = current_resolution.get("status") or exploratory.get("status") or core["status"]
+    current_status = current_resolution.get("status") or exploratory.get("status") or "blocked"
     return {"path": str(output), "bytes": output.stat().st_size,
             "status": current_status, "strict_pdf_status": core["status"], "saved_alignment_sections": len(snapshot.get("sections", [])),
-            "resolutions": sorted(multiresolution.get("resolutions", {}), key=int)}
+            "resolutions": sorted(multiresolution.get("resolutions", {}), key=int),
+            "app_bundle": bundle["archive"], "app_bundle_bytes": bundle["archive_bytes"],
+            "multimarker_available": bool(tab), "local_data_app": "outputs/app/index-local.html" if tab else None}
 
 
 if __name__ == "__main__":

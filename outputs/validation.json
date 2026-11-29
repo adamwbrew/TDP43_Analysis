@@ -1,18 +1,18 @@
 {
   "recorded_utc": "2026-11-19T22:25:53.233819+00:00",
-  "current_analysis": "Nineteen per-section spatial measurements with persistent metric-independent object-footprint context, exact finer ROI bins and vector/8k/12k exports.",
+  "current_analysis": "Nineteen per-section spatial measurements, defined-section condition means, three comparisons and fixed object-footprint context; coverage uncertain.",
   "scientific_policy": "metadata/calculation_functions_policy.json",
   "status": "completed_spatial_extensions_and_resolution",
   "fixed_section_denominator": {
     "counts_sums_and_section_share": 3,
-    "object_statistics_and_fractions": "Number of defined section measurements, 0–3"
+    "object_statistics_and_fractions": "Number of defined section measurements, 0\u20133"
   },
   "empty_bin_policy": {
     "counts_sums_and_section_share": "assumed_zero; section share requires a positive section total",
     "object_statistics_and_fractions": "undefined"
   },
   "tissue_coverage_verified": false,
-  "current_run_directory": "/Users/adambrewer/Documents/ChatGPT/TDP43_Analysis/outputs/calculation_functions/20261119T222024277618Z_4adcf19fac8f",
+  "current_run_directory": "/Users/adambrewer/Documents/ChatGPT/TDP43_Analysis/outputs/calculation_functions/20261129T201808293772Z_d69e4e608771",
   "source_totals": {
     "source_rows": 3010776,
     "pla_objects": 310024,
@@ -46,8 +46,8 @@
     "note": "Expected BLOCKED messages exercise historical strict-input rejection fixtures, not current analysis failures."
   },
   "notebook_execution": "passed",
-  "executed_code_cells": 8,
-  "saved_notebook_png_outputs": 12,
+  "executed_code_cells": 11,
+  "saved_notebook_png_outputs": 14,
   "notebook_scope": "All eight current code cells executed using validated saved counts, matched PLA attributes and exact precomputed same-section spacing. Twelve saved PNG outputs. Final SVG-download status wording was a presentation-only app refresh; no measurements changed.",
   "high_resolution_png_dpi": 600,
   "scientist_questions_pending": 0,
@@ -124,7 +124,7 @@
   "historical_count_source_sha256": "ab4d15ecc15b5bea405c2ede70283765ef86a1434832c2c02a439c35ef8ea368",
   "current_notebook_scope": "All current report cells executed using validated saved raw counts and matched object attributes, including exact same-section nearest-neighbor spacing; full raw recount is optional.",
   "saved_notebook": "/Users/adambrewer/Documents/ChatGPT/TDP43_Analysis/TDP43_COMET_analysis.ipynb",
-  "count_run_directory": "/Users/adambrewer/Documents/ChatGPT/TDP43_Analysis/outputs/section_means/20261119T221951584723Z_ab4d15ecc15b",
+  "count_run_directory": "/Users/adambrewer/Documents/ChatGPT/TDP43_Analysis/outputs/section_means/20261129T201735593351Z_ab4d15ecc15b",
   "feature_run_directory": "/Users/adambrewer/Documents/ChatGPT/TDP43_Analysis/outputs/measurement_features/20261119T221023384317Z_ab4d15ecc15b",
   "raw_measurement_attributes_extracted_this_update": false,
   "added_scientific_figures_exported": 22,
@@ -216,25 +216,127 @@
   "repository_appendix": {
     "status": "passed",
     "entry": "docs/appendix/README.md",
-    "files_documented": 527,
-    "source_files_explained": 49,
+    "files_documented": 769,
+    "source_files_explained": 65,
     "all_19_measurements_explained": true,
-    "flow_diagrams": 7,
-    "local_links_checked": 1247,
-    "record": "outputs/protocols/repository_appendix_validation_2026-11-19.json"
+    "flow_diagrams": 9,
+    "local_links_checked": 1870,
+    "record": "outputs/protocols/publication_validation_2026-11-29.json",
+    "all_32_measurements_explained": true
   },
   "publication_preflight": {
     "status": "passed",
+    "local_date": "2026-11-29",
     "raw_inputs_and_instruction_pdfs_excluded": true,
     "repository_visibility_observed": "public",
     "visibility_changed_by_this_update": false,
-    "clean_snapshot_tests_passed": 171,
-    "app_rebuild_without_raw_data": "passed",
-    "portability_record": "outputs/protocols/publication_portability_2026-11-19.json",
+    "clean_snapshot_tests_passed": 253,
+    "clean_snapshot_tests_skipped": 0,
+    "portable_bundle_extraction": "passed",
+    "browser_all_four_tabs": "passed",
+    "portability_record": "outputs/protocols/publication_portability_2026-11-29.json",
+    "validation_record": "outputs/protocols/publication_validation_2026-11-29.json",
     "publication_manifest": "outputs/publication_manifest.json"
   },
   "publication_state": {
     "record": "outputs/publication_manifest.json",
     "meaning": "Pre-push validation record; the GitHub branch or merged commit establishes the actual publication outcome."
+  },
+  "multimarker": {
+    "source_pointer": "outputs/multimarker/latest_run.json",
+    "report_run": "/Users/adambrewer/Documents/ChatGPT/TDP43_Analysis/outputs/multimarker_report/20261129T201952415663Z_04e639a3d5e1",
+    "markers": 15,
+    "measurement_catalog_count": 32,
+    "canonical_pla_count": 310024,
+    "joint_unique_pla_rows": 310008,
+    "ambiguous_pla_rows": 16,
+    "arms_separate": true,
+    "coverage_verified": false,
+    "source_validation": {
+      "status": "completed",
+      "source_hashes_verified_before_after": true,
+      "historical_chAT_hash_anchors_verified": true,
+      "exact_measured_PLA_population_all_selected": true,
+      "native_aligned_coordinates_unchanged": true,
+      "fixed_transforms_unchanged": true,
+      "canonical_pla_count": 310024,
+      "uniquely_linked_pla_count": 310008,
+      "ambiguous_pla_rows": 16,
+      "raw_export_count": 182,
+      "selected_export_count": 180,
+      "raw_rows_including_repeat_candidates": 46244788,
+      "selected_export_rows": 45863675,
+      "raw_inputs_modified": false,
+      "elapsed_seconds": 102.633,
+      "overlap_percent_validation_passed": true
+    }
+  },
+  "adaptive_zoom": {
+    "schema_version": "comet-adaptive-zoom-browser-validation-v1",
+    "local_date": "2026-11-29",
+    "timezone": "America/New_York",
+    "tested_via": "Local HTTP app; installed copies checked separately by hashes",
+    "main_zoom_observed_widths": [
+      100,
+      25,
+      2,
+      1
+    ],
+    "main_five_unit_example": {
+      "HK1_objects": 77,
+      "PFKP_objects": 83,
+      "sampled": false
+    },
+    "one_unit_export": {
+      "bin_width": 1,
+      "exact_points": 12,
+      "exported_boxes": 12,
+      "csv_rows": 9212,
+      "png_dimensions": [
+        8000,
+        8126
+      ],
+      "comparison_values_match_condition_means": true
+    },
+    "exact_object_readout": {
+      "section": "21F_Hk1",
+      "object_id": 152756,
+      "source_row": 152758,
+      "native_x": 35432.5,
+      "native_y": 35823.5,
+      "area": 0.482944,
+      "PLA_intensity": 0.073894,
+      "ChAT_flag": 1
+    },
+    "atlas_zoom_observed_widths": [
+      100,
+      25,
+      1
+    ],
+    "atlas_analysis_window_statistics_unchanged_during_zoom": true,
+    "main_whole_field_reset_verified": true,
+    "atlas_reset_preserves_analysis_roi_verified": true,
+    "final_browser_console_errors": [],
+    "plotly_modebar_reset_replacement": "Original whole-field/current-analysis-window callbacks; main reset deferred until Plotly button bookkeeping completes",
+    "geometry_validation": {
+      "status": "completed",
+      "point_count": 310024,
+      "section_count": 12,
+      "source_hashes_verified_before_after": true,
+      "object_ids_and_source_rows_match": true,
+      "native_and_aligned_midpoints_unchanged": true,
+      "feature_order_verified": true,
+      "all_four_box_corners_transformed": true,
+      "fixed_transforms_unchanged": true,
+      "raw_sources_modified": false,
+      "elapsed_seconds": 4.112
+    },
+    "tests": 201,
+    "test_log": "outputs/test_log_adaptive_zoom_2026-11-29.txt",
+    "scientific_engine_one_unit_parity": "outputs/protocols/deep_zoom_engine_parity_2026-11-29.json",
+    "raw_sources_modified": false,
+    "historical_whole_field_results_recomputed": false,
+    "notebook": "Executed numerical cells/outputs retained; methods markdown updated only",
+    "published": false
   }
 }

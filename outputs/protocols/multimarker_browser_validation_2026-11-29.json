@@ -1,0 +1,43 @@
+{
+  "schema_version": "comet-multimarker-browser-validation-v1",
+  "local_date": "2026-11-29",
+  "timezone": "America/New_York",
+  "browser": "ChatGPT in-app browser",
+  "portable_url": "http://127.0.0.1:8052/index.html",
+  "sidecar_url": "http://127.0.0.1:8052/index-local.html",
+  "verified": {
+    "portable_atlas_ready_without_zoom_gesture": true,
+    "sidecar_atlas_ready_without_zoom_gesture": true,
+    "rapid_arm_measurement_switch_no_console_errors_after_fix": true,
+    "numeric_rectangular_window_and_native_section_bounds": true,
+    "exact_10_unit_pla_window": true,
+    "partner_100_unit_notice": true,
+    "joint_all_and_explicit_positive_negative_filters": true,
+    "joint_hk1_full_field_eligible": 195138,
+    "joint_hk1_full_field_excluded": 12,
+    "legacy_alignment_visible_dimensions": [
+      1143,
+      760
+    ],
+    "legacy_four_support_maps_visible_dimensions": [
+      726,
+      490
+    ],
+    "browser_png_dimensions": [
+      8000,
+      8382
+    ],
+    "browser_svg_exact_rectangles": 30764,
+    "browser_svg_outline_present": true,
+    "region_csv_six_section_values_and_settings": true
+  },
+  "scope": "Numeric window selection, controls and exports exercised in the browser. Rectangle-drawing interaction is implemented but was not physically dragged in this test.",
+  "evidence": "outputs/multimarker/browser_atlas_2026-11-29.jpg",
+  "execution_workspace": "/Users/adambrewer/Documents/ChatGPT/TDP43_Analysis",
+  "scientific_limitations": [
+    "Coverage uncertain",
+    "16 ambiguous PLA excluded only from joint linkage",
+    "Partner detail limited to measured100-unit sufficient summaries",
+    "No fluorescence pixels reviewed"
+  ]
+}

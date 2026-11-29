@@ -23,7 +23,9 @@ outputs/*
 !outputs/publication_manifest.json
 !outputs/app/
 outputs/app/*
-!outputs/app/index.html
+outputs/app/index.html
+!outputs/app/COMET_Explorer.zip
+!outputs/app/bundle_manifest.json
 !outputs/app/native_explorer.html
 !outputs/inventory/
 !outputs/core_view/
@@ -82,3 +84,53 @@ outputs/calculation_functions/*
 !outputs/section_means/20261119T221951584723Z_ab4d15ecc15b/
 !outputs/measurement_features/20261119T221023384317Z_ab4d15ecc15b/
 !outputs/calculation_functions/20261119T222024277618Z_4adcf19fac8f/
+
+# Raw source files remain local even when copied outside the usual input folders.
+*_object_results.csv
+*_object_results.csv.gz
+*_object_results.csv.zip
+*.tif
+*.tiff
+*.TIF
+*.TIFF
+*.czi
+*.nd2
+*.vsi
+*.svs
+*.ims
+*.lif
+*.ome.zarr/
+*.pdf
+*.PDF
+*.zip
+*.7z
+*.rar
+*.tar
+*.tar.gz
+*.tgz
+
+# The one intentionally published archive contains the saved derived-data app,
+# never source CSVs, microscopy files or instruction PDFs.
+!outputs/app/COMET_Explorer.zip
+
+# Current selected derived snapshots for cache-only reproduction; raw inputs stay ignored.
+!outputs/section_means/
+outputs/section_means/*
+!outputs/section_means/latest_run.json
+!outputs/section_means/20261129T201735593351Z_ab4d15ecc15b/
+!outputs/multimarker/
+outputs/multimarker/*
+!outputs/multimarker/latest_run.json
+!outputs/multimarker/20261129T200703511341Z_f0da19053fbe/
+!outputs/object_geometry/
+outputs/object_geometry/*
+!outputs/object_geometry/latest_run.json
+!outputs/object_geometry/20261129T204358106254Z_8cb6ac438c1b/
+!outputs/calculation_functions/
+outputs/calculation_functions/*
+!outputs/calculation_functions/latest_run.json
+!outputs/calculation_functions/20261129T201808293772Z_d69e4e608771/
+!outputs/multimarker_report/
+outputs/multimarker_report/*
+!outputs/multimarker_report/latest_run.json
+!outputs/multimarker_report/20261129T201952415663Z_04e639a3d5e1/

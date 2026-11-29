@@ -1,0 +1,207 @@
+{
+  "status": "passed",
+  "legacy_measurements": 19,
+  "arm_metric_checks": [
+    {
+      "measurement": "pla_count",
+      "arm": "HK1",
+      "status": "passed"
+    },
+    {
+      "measurement": "pla_count",
+      "arm": "PFKP",
+      "status": "passed"
+    },
+    {
+      "measurement": "large_pla_count",
+      "arm": "HK1",
+      "status": "passed"
+    },
+    {
+      "measurement": "large_pla_count",
+      "arm": "PFKP",
+      "status": "passed"
+    },
+    {
+      "measurement": "small_pla_count",
+      "arm": "HK1",
+      "status": "passed"
+    },
+    {
+      "measurement": "small_pla_count",
+      "arm": "PFKP",
+      "status": "passed"
+    },
+    {
+      "measurement": "large_pla_fraction",
+      "arm": "HK1",
+      "status": "passed"
+    },
+    {
+      "measurement": "large_pla_fraction",
+      "arm": "PFKP",
+      "status": "passed"
+    },
+    {
+      "measurement": "mean_pla_area",
+      "arm": "HK1",
+      "status": "passed"
+    },
+    {
+      "measurement": "mean_pla_area",
+      "arm": "PFKP",
+      "status": "passed"
+    },
+    {
+      "measurement": "median_pla_area",
+      "arm": "HK1",
+      "status": "passed"
+    },
+    {
+      "measurement": "median_pla_area",
+      "arm": "PFKP",
+      "status": "passed"
+    },
+    {
+      "measurement": "p90_pla_area",
+      "arm": "HK1",
+      "status": "passed"
+    },
+    {
+      "measurement": "p90_pla_area",
+      "arm": "PFKP",
+      "status": "passed"
+    },
+    {
+      "measurement": "total_pla_area",
+      "arm": "HK1",
+      "status": "passed"
+    },
+    {
+      "measurement": "total_pla_area",
+      "arm": "PFKP",
+      "status": "passed"
+    },
+    {
+      "measurement": "mean_pla_intensity",
+      "arm": "HK1",
+      "status": "passed"
+    },
+    {
+      "measurement": "mean_pla_intensity",
+      "arm": "PFKP",
+      "status": "passed"
+    },
+    {
+      "measurement": "marker_associated_pla_count",
+      "arm": "HK1",
+      "status": "passed"
+    },
+    {
+      "measurement": "marker_associated_pla_count",
+      "arm": "PFKP",
+      "status": "passed"
+    },
+    {
+      "measurement": "marker_associated_pla_fraction",
+      "arm": "HK1",
+      "status": "passed"
+    },
+    {
+      "measurement": "marker_associated_pla_fraction",
+      "arm": "PFKP",
+      "status": "passed"
+    },
+    {
+      "measurement": "marker_associated_large_pla_count",
+      "arm": "HK1",
+      "status": "passed"
+    },
+    {
+      "measurement": "marker_associated_large_pla_count",
+      "arm": "PFKP",
+      "status": "passed"
+    },
+    {
+      "measurement": "marker_associated_pla_mean_area",
+      "arm": "HK1",
+      "status": "passed"
+    },
+    {
+      "measurement": "marker_associated_pla_mean_area",
+      "arm": "PFKP",
+      "status": "passed"
+    },
+    {
+      "measurement": "section_pla_share",
+      "arm": "HK1",
+      "status": "passed"
+    },
+    {
+      "measurement": "section_pla_share",
+      "arm": "PFKP",
+      "status": "passed"
+    },
+    {
+      "measurement": "marker_associated_pla_area_fraction",
+      "arm": "HK1",
+      "status": "passed"
+    },
+    {
+      "measurement": "marker_associated_pla_area_fraction",
+      "arm": "PFKP",
+      "status": "passed"
+    },
+    {
+      "measurement": "median_pla_intensity",
+      "arm": "HK1",
+      "status": "passed"
+    },
+    {
+      "measurement": "median_pla_intensity",
+      "arm": "PFKP",
+      "status": "passed"
+    },
+    {
+      "measurement": "pla_area_iqr",
+      "arm": "HK1",
+      "status": "passed"
+    },
+    {
+      "measurement": "pla_area_iqr",
+      "arm": "PFKP",
+      "status": "passed"
+    },
+    {
+      "measurement": "pla_area_cv",
+      "arm": "HK1",
+      "status": "passed"
+    },
+    {
+      "measurement": "pla_area_cv",
+      "arm": "PFKP",
+      "status": "passed"
+    },
+    {
+      "measurement": "mean_pla_nearest_neighbor_distance",
+      "arm": "HK1",
+      "status": "passed"
+    },
+    {
+      "measurement": "mean_pla_nearest_neighbor_distance",
+      "arm": "PFKP",
+      "status": "passed"
+    }
+  ],
+  "comparison": "absolute_difference",
+  "grid_width": 100,
+  "source_hashes_unchanged": {
+    "outputs/section_means/20261119T221951584723Z_ab4d15ecc15b/view_payload.json": "4adcf19fac8f6ad5257b2262ff0bdf3d72493b9cc987be160fa4351f698939b5",
+    "outputs/measurement_features/20261119T221023384317Z_ab4d15ecc15b/features.json": "0a77acc0b18d9eeecd40248138d0c2e2bcdb794a05ffe0da36f8d7c1d149882a"
+  },
+  "tolerance": {
+    "rtol": 1e-11,
+    "atol": 1e-11
+  },
+  "elapsed_seconds": 102.91609912499916
+}

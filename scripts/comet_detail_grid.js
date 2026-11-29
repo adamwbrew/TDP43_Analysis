@@ -3,7 +3,7 @@
 (function(scope){
 'use strict';
 const Measurements=(typeof module==='object'&&module.exports)?require('./comet_measurements.js'):scope.COMET_MEASUREMENTS;
-const WIDTHS=[10,25,50,100],MAX_SIDE=400;
+const WIDTHS=[1,2,5,10,25,50,100],MAX_SIDE=400;
 const finite=value=>typeof value==='number'&&Number.isFinite(value);
 
 function uniqueBySection(records,label){
@@ -17,7 +17,7 @@ function uniqueBySection(records,label){
 }
 
 function detailGrid(base,window,width){
- if(!WIDTHS.includes(width))throw Error('Detail bin width must be 10, 25, 50 or 100 export units');
+ if(!WIDTHS.includes(width))throw Error('Detail bin width must be 1, 2, 5, 10, 25, 50 or 100 export units');
  if(!window||!['xmin','xmax','ymin','ymax'].every(key=>finite(window[key]))||window.xmax<=window.xmin||window.ymax<=window.ymin)
   throw Error('The detailed window must have finite, increasing X and Y bounds');
  const x0=Math.floor(window.xmin/width)*width,x1=Math.ceil(window.xmax/width)*width;
@@ -75,7 +75,9 @@ function calculate(options){
   for(let i=0;i<length;i++){
    const x=point.x[i],y=point.y[i];
    if(!finite(x)||!finite(y))throw Error('Every source PLA midpoint must have finite coordinates');
-   if(x>=grid.x_edges[0]&&x<=grid.x_edges[nx]&&y>=grid.y_edges[0]&&y<=grid.y_edges[ny])indices.push(i);
+   const xInside=x>=grid.x_edges[0]&&(options.halfOpen?x<grid.x_edges[nx]||(grid.x_edges[nx]===base.grid.x_edges[base.grid.x_edges.length-1]&&x<=grid.x_edges[nx]):x<=grid.x_edges[nx]);
+   const yInside=y>=grid.y_edges[0]&&(options.halfOpen?y<grid.y_edges[ny]||(grid.y_edges[ny]===base.grid.y_edges[base.grid.y_edges.length-1]&&y<=grid.y_edges[ny]):y<=grid.y_edges[ny]);
+   if(xInside&&yInside)indices.push(i);
   }
   const selected=selectedRecord(point,indices,length,'Point cache');
   selected.point_count=indices.length;selected.full_section_point_count=length;selected.roi_filtered=true;
@@ -104,7 +106,7 @@ function calculate(options){
  const localCache={...features,sections:localFeatures};
  const calculation=Measurements.calculate(payload,localCache,id,{areaCutoff,marker,comparison});
  calculation.eligibility_policy='Fine-bin centers project the unchanged 100-unit observed-object domain; this is context, not verified tissue coverage';
- return {grid,calculation};
+ return {grid,calculation,sourceSections:sections};
 }
 
 const api={calculate,WIDTHS:WIDTHS.slice(),MAX_SIDE};

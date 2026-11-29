@@ -1,0 +1,23 @@
+{
+  "run_directory": "/Users/adambrewer/Documents/ChatGPT/TDP43_Analysis/outputs/object_geometry/20261129T204358106254Z_8cb6ac438c1b",
+  "payload_file": "geometry.json.gz",
+  "schema_version": "comet-object-geometry-v1",
+  "payload_sha256": "8cb6ac438c1be17bbc5a46de5f730efcd32ba8dac0ca1789cbaefb769685f60d",
+  "uncompressed_sha256": "03ca0673eb5efcd13b24a4a6d88a975b8df2c7ebf2702b00817901f81b7888b5",
+  "compressed_bytes": 5237532,
+  "uncompressed_bytes": 32859256,
+  "point_count": 310024,
+  "validation": {
+    "status": "completed",
+    "point_count": 310024,
+    "section_count": 12,
+    "source_hashes_verified_before_after": true,
+    "object_ids_and_source_rows_match": true,
+    "native_and_aligned_midpoints_unchanged": true,
+    "feature_order_verified": true,
+    "all_four_box_corners_transformed": true,
+    "fixed_transforms_unchanged": true,
+    "raw_sources_modified": false,
+    "elapsed_seconds": 4.112
+  }
+}

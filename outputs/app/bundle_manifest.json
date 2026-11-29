@@ -1,0 +1,13 @@
+{
+  "schema_version": "comet-offline-app-bundle-v1",
+  "archive": "COMET_Explorer.zip",
+  "archive_sha256": "a44a6b302385dbbb1a66d448d4ab9baac85f0a634a78aab64ad1a19360a3a06e",
+  "archive_bytes": 79034340,
+  "html": "index.html",
+  "html_sha256": "83a041ba431c0f15138eaf6633e0b89dd91eab5287fd63b181fc0a6b9d30c78b",
+  "html_bytes": 169340945,
+  "entries": [
+    "index.html"
+  ],
+  "raw_source_files_included": false
+}

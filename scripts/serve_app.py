@@ -14,6 +14,11 @@ from pathlib import Path
 import sys
 import webbrowser
 
+try:
+    from .build_app_bundle import AppBundleError, ensure_app_html
+except ImportError:  # Direct ``python3 scripts/serve_app.py`` invocation.
+    from build_app_bundle import AppBundleError, ensure_app_html
+
 
 DEFAULT_PORT = 8050
 
@@ -22,13 +27,15 @@ def app_directory(project_root=None):
     """Find the saved viewer independently of the caller's working directory."""
     root = Path(project_root) if project_root is not None else Path(__file__).resolve().parents[1]
     directory = (root / "outputs" / "app").resolve()
-    if not (directory / "index.html").is_file():
+    try:
+        ensure_app_html(directory)
+    except FileNotFoundError as error:
         raise FileNotFoundError(
             "The saved app is missing: %s\n"
             "Use the complete repository checkout or download the saved Explorer "
             "bundle described in README.md. Raw data are not needed to view it."
             % (directory / "index.html")
-        )
+        ) from error
     return directory
 
 
@@ -72,7 +79,7 @@ def main(argv=None, *, project_root=None):
     args = parser.parse_args(argv)
     try:
         directory = app_directory(project_root)
-    except FileNotFoundError as error:
+    except (FileNotFoundError, AppBundleError, OSError) as error:
         print(str(error), file=sys.stderr)
         return 1
 
