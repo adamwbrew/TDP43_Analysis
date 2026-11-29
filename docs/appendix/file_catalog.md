@@ -3838,7 +3838,7 @@ Historical native report/figure/workflow build; can rewrite shared output names 
 
 Rebuilds this complete selected-file catalog and its static workflow SVG, then checks coverage and Markdown links.
 
-**Named code items:** [paths_for](../../scripts/build_repository_appendix.py#L161), [symbols](../../scripts/build_repository_appendix.py#L177), [artifact_purpose](../../scripts/build_repository_appendix.py#L191), [describe](../../scripts/build_repository_appendix.py#L283), [link](../../scripts/build_repository_appendix.py#L311), [render_catalog](../../scripts/build_repository_appendix.py#L314), [workflow_svg](../../scripts/build_repository_appendix.py#L338), [check_links](../../scripts/build_repository_appendix.py#L364), [build](../../scripts/build_repository_appendix.py#L389).
+**Named code items:** [paths_for](../../scripts/build_repository_appendix.py#L161), [symbols](../../scripts/build_repository_appendix.py#L178), [artifact_purpose](../../scripts/build_repository_appendix.py#L192), [describe](../../scripts/build_repository_appendix.py#L284), [link](../../scripts/build_repository_appendix.py#L312), [render_catalog](../../scripts/build_repository_appendix.py#L315), [workflow_svg](../../scripts/build_repository_appendix.py#L339), [check_links](../../scripts/build_repository_appendix.py#L365), [build](../../scripts/build_repository_appendix.py#L390).
 
 ### [build_review_figures.py](../../scripts/build_review_figures.py)
 

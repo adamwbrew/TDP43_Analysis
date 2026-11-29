@@ -222,12 +222,12 @@
     {
       "path": "docs/appendix/file_catalog.md",
       "bytes": 483986,
-      "sha256": "94d0cc1e9d160598a08ba05398322c31455313985fd9b46ee0b6a3f185f9e4a3"
+      "sha256": "623e71a5655f9df527949dd2e4a87417249c25cd3ef8ac5602e4e768154f9f6b"
     },
     {
       "path": "docs/appendix/file_inventory.json",
       "bytes": 587455,
-      "sha256": "38b6f1f8b67d3551e5f1854ac2b7f355823b782707e34dc9f17ef6a62d1d20e2"
+      "sha256": "cf60c6fc8419c97b0111fbdf8aab8b4dce104fac50610b1f42c241c2050542c7"
     },
     {
       "path": "docs/appendix/multimarker_extension.md",
@@ -3556,8 +3556,8 @@
     },
     {
       "path": "scripts/build_repository_appendix.py",
-      "bytes": 49179,
-      "sha256": "803bc49b7cf1508a41c624f9812edf13b948b22987253dd0806244c6bbf21b7a"
+      "bytes": 49222,
+      "sha256": "0b83828cc87b630f826c8fa359e315a40fa8661a5306a644507dff9eda692469"
     },
     {
       "path": "scripts/build_review_figures.py",
@@ -3884,5 +3884,6 @@
       "bytes": 8334,
       "sha256": "254ebc0c36a3dacb6a47b8bc219cd1a97132aaa30e15c2c8e2a76e0bdb07511f"
     }
-  ]
+  ],
+  "appendix_inventory_scope": "Git-tracked public files plus deliberately registered appendix assets; unrelated untracked local scratch files are excluded."
 }
