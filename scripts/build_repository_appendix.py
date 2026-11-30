@@ -159,7 +159,8 @@ PURPOSES.update(MULTIMARKER_FILES)
 
 
 def paths_for(root, repository):
-    command=['git','-C',str(repository),'ls-files','--cached','--others','--exclude-standard','--deduplicate','-z']
+    # Local scratch copies are not part of the public repository appendix.
+    command=['git','-C',str(repository),'ls-files','--cached','--deduplicate','-z']
     try:result=subprocess.run(command,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
     except OSError:result=None
     if result is not None and result.returncode==0:

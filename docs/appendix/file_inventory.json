@@ -12171,42 +12171,42 @@
         },
         {
           "name": "symbols",
-          "line": 177,
+          "line": 178,
           "kind": "function"
         },
         {
           "name": "artifact_purpose",
-          "line": 191,
+          "line": 192,
           "kind": "function"
         },
         {
           "name": "describe",
-          "line": 283,
+          "line": 284,
           "kind": "function"
         },
         {
           "name": "link",
-          "line": 311,
+          "line": 312,
           "kind": "function"
         },
         {
           "name": "render_catalog",
-          "line": 314,
+          "line": 315,
           "kind": "function"
         },
         {
           "name": "workflow_svg",
-          "line": 338,
+          "line": 339,
           "kind": "function"
         },
         {
           "name": "check_links",
-          "line": 364,
+          "line": 365,
           "kind": "function"
         },
         {
           "name": "build",
-          "line": 389,
+          "line": 390,
           "kind": "function"
         }
       ]
